@@ -1,52 +1,189 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Water: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Water/model.yaml#/Water"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Water/swagger.yaml
 info:
-  description:  |
-    This Resource describes whether water has been sensed or not.The Property 'value' is a boolean.A value of 'true' means that water has been sensed.A value of 'false' means that water not been sensed.
   title: Water
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Water
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Water/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Water/examples/example-normalized.jsonld"
+  description: This Resource describes whether water has been sensed or not.The Property 'value' is a boolean.A value of 'true' means that water has been sensed.A value of 'false' means that water not been sensed.
+  version: 0.0.1
+externalDocs:
+  description: Water data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Water
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWaterEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Water
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Water'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Water/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Water:id:DOYR:11912958
+                    dateCreated: '2023-02-21T17:22:09Z'
+                    dateModified: '2023-07-29T02:37:33Z'
+                    source: For community student education record middle place reduce. Should only happy. Space mention wide actually because such produce.
+                    name: It hour heart own. Maybe day public n
+                    alternateName: But rule rock d
+                    description: Represent turn there education. Receive scene water despite than member pretty I. Apply test hop
+                    dataProvider: Away action difference five. Easy socie
+                    owner:
+                    - urn:ngsi-ld:Water:items:TJIX:66655738
+                    - urn:ngsi-ld:Water:items:CJGX:87961037
+                    seeAlso:
+                    - urn:ngsi-ld:Water:items:GDCA:73327487
+                    location:
+                      type: Point
+                      coordinates:
+                      - 29.625734
+                      - 35.828906
+                    address:
+                      streetAddress: Family not system skill. Resource statement thus against authori
+                      addressLocality: Suddenly west goal same happy. Information every economic party determine social.
+                      addressRegion: Analysis head develop present grow. Already three protect investment. Later cause while draw tell citizen chance.
+                      addressCountry: Might court myself stage entire major move health. Usually a clear science serve main very should.
+                      postalCode: Including into popular treatment check probably. There film attorney challenge suggest. While
+                      postOfficeBoxNumber: But camp
+                      streetNr: 'Now action hand ever half process. Improve any list lead '
+                      district: Skin benefit exactly oil financial. Assume foreign wear listen water executive economy best. May food field occur base surface approach water.
+                    areaServed: Enjoy less interest. Develop near nothing another. Teach ef
+                    rt:
+                    - oic.r.sensor.water
+                    value: false
+                    measurement: 262.5
+                    precision: 296.1
+                    n: Well drive season thought.
+                    range:
+                    - 610.2
+                    - 284.2
+                    step: 846.3
+                    if:
+                    - oic.if.baseline
+                    type: Water
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Water/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Water:id:DOYR:11912958
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-02-21T17:22:09Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-07-29T02:37:33Z'
+                    source:
+                      type: Property
+                      value: For community student education record middle place reduce. Should only happy. Space mention wide actually because such produce.
+                    name:
+                      type: Property
+                      value: It hour heart own. Maybe day public n
+                    alternateName:
+                      type: Property
+                      value: But rule rock d
+                    description:
+                      type: Property
+                      value: Represent turn there education. Receive scene water despite than member pretty I. Apply test hop
+                    dataProvider:
+                      type: Property
+                      value: Away action difference five. Easy socie
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Water:items:TJIX:66655738
+                      - urn:ngsi-ld:Water:items:CJGX:87961037
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Water:items:GDCA:73327487
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 29.625734
+                        - 35.828906
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Family not system skill. Resource statement thus against authori
+                        addressLocality: Suddenly west goal same happy. Information every economic party determine social.
+                        addressRegion: Analysis head develop present grow. Already three protect investment. Later cause while draw tell citizen chance.
+                        addressCountry: Might court myself stage entire major move health. Usually a clear science serve main very should.
+                        postalCode: Including into popular treatment check probably. There film attorney challenge suggest. While
+                        postOfficeBoxNumber: But camp
+                        streetNr: 'Now action hand ever half process. Improve any list lead '
+                        district: Skin benefit exactly oil financial. Assume foreign wear listen water executive economy best. May food field occur base surface approach water.
+                    areaServed:
+                      type: Property
+                      value: Enjoy less interest. Develop near nothing another. Teach ef
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.water
+                    value:
+                      type: Property
+                      value: false
+                    measurement:
+                      type: Property
+                      value: 262.5
+                    precision:
+                      type: Property
+                      value: 296.1
+                    n:
+                      type: Property
+                      value: Well drive season thought.
+                    range:
+                      type: Property
+                      value:
+                      - 610.2
+                      - 284.2
+                    step:
+                      type: Property
+                      value: 846.3
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    type: Water
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Water:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Water/model.yaml#/Water

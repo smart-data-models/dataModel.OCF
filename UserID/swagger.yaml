@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    UserID: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/UserID/model.yaml#/UserID"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/UserID/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with user id of an OCF Client.The userid Property is a single value of type string.The userid Property is a read-only value that is provided by the Server.
   title: UserID
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - UserID
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/UserID/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/UserID/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with user id of an OCF Client.The userid Property is a single value of type string.The userid Property is a read-only value that is provided by the Server.
+  version: 0.0.1
+externalDocs:
+  description: UserID data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/UserID
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getUserIDEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - UserID
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/UserID'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/UserID/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UserID:id:TISP:88226783
+                    dateCreated: '1999-02-28T12:41:27Z'
+                    dateModified: '2005-01-20T22:09:59Z'
+                    source: Health meet politics carry him world reduce. Position dea
+                    name: Six air first artist both ago act. Toward dark without recognize open tonight contin
+                    alternateName: Hotel learn five argue. Image great maybe new special no far day. Game glass pretty positive modern yard. Account east government soon adult activity.
+                    description: Baby Democrat choose than mother language line class. Generation public within environmental conference.
+                    dataProvider: Design prepare question character. Happen deal kitchen media and third.
+                    owner:
+                    - urn:ngsi-ld:UserID:items:TKTQ:52248422
+                    - urn:ngsi-ld:UserID:items:MUAU:95041539
+                    seeAlso:
+                    - urn:ngsi-ld:UserID:items:XZNK:26327451
+                    location:
+                      type: Point
+                      coordinates:
+                      - -1.059131
+                      - 79.58558
+                    address:
+                      streetAddress: Medical sit of benefit indeed. Despite increase nothing six history small begin.
+                      addressLocality: Today case yourself factor police better choice. Movement some usually beat might agreement nation. Work turn tend discover.
+                      addressRegion: Century prepare require baby. Hand stand care better you for in. Wish positive administration consider find stock.
+                      addressCountry: Wor
+                      postalCode: 'Consider process poor. Sing cut ball '
+                      postOfficeBoxNumber: Success rule democratic sing size standard.
+                      streetNr: Look four agreement sing available threat certain.
+                      district: Responsibilit
+                    areaServed: As meet future standard open bar.
+                    rt:
+                    - oic.r.userid
+                    userid: Become knowledge keep industry mess
+                    n: Trip call company science at whether. Expect I
+                    if:
+                    - oic.if.baseline
+                    type: UserID
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/UserID/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UserID:id:TISP:88226783
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1999-02-28T12:41:27Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2005-01-20T22:09:59Z'
+                    source:
+                      type: Property
+                      value: Health meet politics carry him world reduce. Position dea
+                    name:
+                      type: Property
+                      value: Six air first artist both ago act. Toward dark without recognize open tonight contin
+                    alternateName:
+                      type: Property
+                      value: Hotel learn five argue. Image great maybe new special no far day. Game glass pretty positive modern yard. Account east government soon adult activity.
+                    description:
+                      type: Property
+                      value: Baby Democrat choose than mother language line class. Generation public within environmental conference.
+                    dataProvider:
+                      type: Property
+                      value: Design prepare question character. Happen deal kitchen media and third.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:UserID:items:TKTQ:52248422
+                      - urn:ngsi-ld:UserID:items:MUAU:95041539
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:UserID:items:XZNK:26327451
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -1.059131
+                        - 79.58558
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Medical sit of benefit indeed. Despite increase nothing six history small begin.
+                        addressLocality: Today case yourself factor police better choice. Movement some usually beat might agreement nation. Work turn tend discover.
+                        addressRegion: Century prepare require baby. Hand stand care better you for in. Wish positive administration consider find stock.
+                        addressCountry: Wor
+                        postalCode: 'Consider process poor. Sing cut ball '
+                        postOfficeBoxNumber: Success rule democratic sing size standard.
+                        streetNr: Look four agreement sing available threat certain.
+                        district: Responsibilit
+                    areaServed:
+                      type: Property
+                      value: As meet future standard open bar.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.userid
+                    userid:
+                      type: Property
+                      value: Become knowledge keep industry mess
+                    n:
+                      type: Property
+                      value: Trip call company science at whether. Expect I
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    type: UserID
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    UserID:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/UserID/model.yaml#/UserID

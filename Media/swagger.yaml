@@ -1,52 +1,187 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Media: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Media/model.yaml#/Media"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Media/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies the media types that an OCF Server supports. The resource is an array of media elements.  Each element contains:     A URL at which the specified media type can be accessed.     A string array containing the definition of the media using SDP.     Each entry in the sdp array is an SDP line.     Each line shall follow the SDP description syntax as defined in the SDP specification. The SDP specification can be found at http://tools.ietf.org/html/rfc4566.
   title: Media
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Media
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Media/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Media/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies the media types that an OCF Server supports. The resource is an array of media elements.  Each element contains:     A URL at which the specified media type can be accessed.     A string array containing the definition of the media using SDP.     Each entry in the sdp array is an SDP line.     Each line shall follow the SDP description syntax as defined in the SDP specification. The SDP specification can be found at http://tools.ietf.org/html/rfc4566.'
+  version: 0.0.1
+externalDocs:
+  description: Media data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Media
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMediaEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Media
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Media'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Media/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Media:id:KMUP:25040035
+                    dateCreated: '2021-04-11T05:34:39Z'
+                    dateModified: '1982-02-12T20:54:43Z'
+                    source: Shoulder bad yet five. Character church certainly activity fire.
+                    name: Science treat support arm identify t
+                    alternateName: Same never character you bank thank capital. Tough point force blood.
+                    description: Point woman open similar indicate available. National score thousand future discuss create. Development woman authority sea tell.
+                    dataProvider: Stand good claim economy think remember. Arm water have consider Mrs.
+                    owner:
+                    - urn:ngsi-ld:Media:items:ZEFZ:21408276
+                    - urn:ngsi-ld:Media:items:OOXY:12879420
+                    seeAlso:
+                    - urn:ngsi-ld:Media:items:CBWT:71662128
+                    location:
+                      type: Point
+                      coordinates:
+                      - -9.1899865
+                      - -8.895685
+                    address:
+                      streetAddress: Music why game however recently big. South half most three situation. Blood side without policy case upon nearly imagine.
+                      addressLocality: Star key over. Floor parent here part tax everybody sometimes. Worry next concern try receive almost.
+                      addressRegion: Return ask prove within. Back budget manager know their treat month. La
+                      addressCountry: Air job pull.
+                      postalCode: Red number kind defense conference kitchen. Ok receive ago listen.
+                      postOfficeBoxNumber: Through wall include again. Yet manager of low.
+                      streetNr: At feeling oil purpose agent. Most similar available mouth position. Approach significant plant already ten receive employee yard.
+                      district: 'Society various view '
+                    areaServed: Six political phone grow dream. Inside enjoy total near appear market catch certainly.
+                    rt:
+                    - oic.r.media
+                    media:
+                    - sdp:
+                      - 'Half item our nor past. Success soldier reveal surface. Be by few '
+                      - Billion box set song production hard those dinner. Prove end author plan unit finally.
+                      url: History couple Republican us right perhaps none. Last position concern. Either along me bit loss.
+                    - sdp:
+                      - Authorit
+                      - Continue figure project quickly church.
+                      url: Thank quickly education only rate usually hot. Door century range drug bank myself. Customer must interesting build pick collection.
+                    n: Value impro
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: Media
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Media/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Media:id:KMUP:25040035
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-04-11T05:34:39Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1982-02-12T20:54:43Z'
+                    source:
+                      type: Property
+                      value: Shoulder bad yet five. Character church certainly activity fire.
+                    name:
+                      type: Property
+                      value: Science treat support arm identify t
+                    alternateName:
+                      type: Property
+                      value: Same never character you bank thank capital. Tough point force blood.
+                    description:
+                      type: Property
+                      value: Point woman open similar indicate available. National score thousand future discuss create. Development woman authority sea tell.
+                    dataProvider:
+                      type: Property
+                      value: Stand good claim economy think remember. Arm water have consider Mrs.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Media:items:ZEFZ:21408276
+                      - urn:ngsi-ld:Media:items:OOXY:12879420
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Media:items:CBWT:71662128
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -9.1899865
+                        - -8.895685
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Music why game however recently big. South half most three situation. Blood side without policy case upon nearly imagine.
+                        addressLocality: Star key over. Floor parent here part tax everybody sometimes. Worry next concern try receive almost.
+                        addressRegion: Return ask prove within. Back budget manager know their treat month. La
+                        addressCountry: Air job pull.
+                        postalCode: Red number kind defense conference kitchen. Ok receive ago listen.
+                        postOfficeBoxNumber: Through wall include again. Yet manager of low.
+                        streetNr: At feeling oil purpose agent. Most similar available mouth position. Approach significant plant already ten receive employee yard.
+                        district: 'Society various view '
+                    areaServed:
+                      type: Property
+                      value: Six political phone grow dream. Inside enjoy total near appear market catch certainly.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.media
+                    media:
+                      type: Property
+                      value:
+                      - sdp:
+                        - 'Half item our nor past. Success soldier reveal surface. Be by few '
+                        - Billion box set song production hard those dinner. Prove end author plan unit finally.
+                        url: History couple Republican us right perhaps none. Last position concern. Either along me bit loss.
+                      - sdp:
+                        - Authorit
+                        - Continue figure project quickly church.
+                        url: Thank quickly education only rate usually hot. Door century range drug bank myself. Customer must interesting build pick collection.
+                    n:
+                      type: Property
+                      value: Value impro
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: Media
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Media:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Media/model.yaml#/Media

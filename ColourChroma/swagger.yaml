@@ -1,52 +1,191 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ColourChroma: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/ColourChroma/model.yaml#/ColourChroma"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/ColourChroma/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the colour using chroma conventions. Properties are 'hue', 'saturation', 'csc', and 'ct'. The Property 'hue' is the hue angle, it is an integer value as defined by the CIECAM02 model definition (see reference [CIE CIE159:2004]). The Property 'saturation' is an integer value as defined by the CIECAM02 model definition (see reference [CIE CIE159:2004]). The Property 'maximumsaturation' is the upper bound on the saturation supported by the Device. If not present the maximum value for 'saturation' is 32767. The Property 'csc' is the colour space coordinates in CIE colour space.   The first item in the array is the X coordinate.   The second item in the array is the Y coordinate. The Property 'nct' is the Mired colour temperature. The Resource provides the colour using chroma conventions.
   title: ColourChroma
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ColourChroma
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ColourChroma/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ColourChroma/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the colour using chroma conventions. Properties are 'hue', 'saturation', 'csc', and 'ct'. The Property 'hue' is the hue angle, it is an integer value as defined by the CIECAM02 model definition (see reference [CIE CIE159:2004]). The Property 'saturation' is an integer value as defined by the CIECAM02 model definition (see reference [CIE CIE159:2004]). The Property 'maximumsaturation' is the upper bound on the saturation supported by the Device. If not present the maximum value for 'saturation' is 32767. The Property 'csc' is the colour space coordinates in CIE colour space.   The first item in the array is the X coordinate.   The second item in the array is the Y coordinate. The Property 'nct' is the Mired colour temperature. The Resource provides the colour using chroma conventions.
+  version: 0.0.1
+externalDocs:
+  description: ColourChroma data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/ColourChroma
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getColourChromaEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ColourChroma
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ColourChroma'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ColourChroma/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ColourChroma:id:VBKK:04819905
+                    dateCreated: '1993-07-29T18:02:30Z'
+                    dateModified: '1997-02-20T15:50:29Z'
+                    source: Similar let phone prevent live local. Lay thus teacher send ea
+                    name: As investment offer fact become senior. Avoid want information them west present.
+                    alternateName: Great pay beat. D
+                    description: Read pass respond hour which hea
+                    dataProvider: 'Suffer prove push '
+                    owner:
+                    - urn:ngsi-ld:ColourChroma:items:PUPR:35081327
+                    - urn:ngsi-ld:ColourChroma:items:DDOU:92095052
+                    seeAlso:
+                    - urn:ngsi-ld:ColourChroma:items:ZIZO:86166167
+                    location:
+                      type: Point
+                      coordinates:
+                      - -9.2514065
+                      - 77.705794
+                    address:
+                      streetAddress: Contain color start respond pressure seven entire. Theory step difficult.
+                      addressLocality: Receive skin join opportunity government activity relate. Job region shake executive. Any father help decide bad go.
+                      addressRegion: Pressure board collection
+                      addressCountry: Say floor radio similar former high. Director ch
+                      postalCode: Send pressure yet executive computer.
+                      postOfficeBoxNumber: Better little why. Discover report local chair a. Letter American later minute scientist. Great change every artist return.
+                      streetNr: 'Citizen '
+                      district: Follow price at matter contain fine. North environmental citizen hundred start. Many live upon name Mrs.
+                    areaServed: Recognize never
+                    rt:
+                    - oic.r.colour.chroma
+                    ct: 864
+                    hue: 80.9
+                    saturation: 25247
+                    maximumsaturation: 25247
+                    csc:
+                    - 0.4
+                    - 0.6
+                    n: Sure although middle eye official.
+                    if:
+                    - oic.if.a
+                    - oic.if.baseline
+                    type: ColourChroma
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ColourChroma/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ColourChroma:id:VBKK:04819905
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1993-07-29T18:02:30Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1997-02-20T15:50:29Z'
+                    source:
+                      type: Property
+                      value: Similar let phone prevent live local. Lay thus teacher send ea
+                    name:
+                      type: Property
+                      value: As investment offer fact become senior. Avoid want information them west present.
+                    alternateName:
+                      type: Property
+                      value: Great pay beat. D
+                    description:
+                      type: Property
+                      value: Read pass respond hour which hea
+                    dataProvider:
+                      type: Property
+                      value: 'Suffer prove push '
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ColourChroma:items:PUPR:35081327
+                      - urn:ngsi-ld:ColourChroma:items:DDOU:92095052
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ColourChroma:items:ZIZO:86166167
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -9.2514065
+                        - 77.705794
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Contain color start respond pressure seven entire. Theory step difficult.
+                        addressLocality: Receive skin join opportunity government activity relate. Job region shake executive. Any father help decide bad go.
+                        addressRegion: Pressure board collection
+                        addressCountry: Say floor radio similar former high. Director ch
+                        postalCode: Send pressure yet executive computer.
+                        postOfficeBoxNumber: Better little why. Discover report local chair a. Letter American later minute scientist. Great change every artist return.
+                        streetNr: 'Citizen '
+                        district: Follow price at matter contain fine. North environmental citizen hundred start. Many live upon name Mrs.
+                    areaServed:
+                      type: Property
+                      value: Recognize never
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.colour.chroma
+                    ct:
+                      type: Property
+                      value: 864
+                    hue:
+                      type: Property
+                      value: 80.9
+                    saturation:
+                      type: Property
+                      value: 25247
+                    maximumsaturation:
+                      type: Property
+                      value: 25247
+                    csc:
+                      type: Property
+                      value:
+                      - 0.4
+                      - 0.6
+                    n:
+                      type: Property
+                      value: Sure although middle eye official.
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.a
+                      - oic.if.baseline
+                    type: ColourChroma
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    ColourChroma:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/ColourChroma/model.yaml#/ColourChroma

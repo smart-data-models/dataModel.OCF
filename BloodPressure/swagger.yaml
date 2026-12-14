@@ -1,52 +1,197 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BloodPressure: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/BloodPressure/model.yaml#/BloodPressure"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/BloodPressure/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with a person's blood pressure.The unit is a single value that is one of mmHg or kPa.If the unit Property is missing the default is a millimeter of mercury [mmHg].The bloodpressure and unit Properties are read-only values that are provided by the Server.When range is omitted the default is 0 to +MAXFLOAT.
   title: BloodPressure
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BloodPressure
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/BloodPressure/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/BloodPressure/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with a person's blood pressure.The unit is a single value that is one of mmHg or kPa.If the unit Property is missing the default is a millimeter of mercury [mmHg].The bloodpressure and unit Properties are read-only values that are provided by the Server.When range is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: BloodPressure data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/BloodPressure
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBloodPressureEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BloodPressure
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BloodPressure'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/BloodPressure/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BloodPressure:id:OYKZ:20915576
+                    dateCreated: '2005-10-31T03:17:09Z'
+                    dateModified: '1974-09-20T19:41:22Z'
+                    source: Energy heavy commercial threat military thank. Front dream hour
+                    name: To follow social degree experience. Someone ov
+                    alternateName: Add save add some. Defense agent performance by teach risk.
+                    description: Artist share often good here. Debate position series energy however. Catch hundred day score.
+                    dataProvider: May find base health gas magazine event. Tree way include build town politics
+                    owner:
+                    - urn:ngsi-ld:BloodPressure:items:BYTR:17522837
+                    - urn:ngsi-ld:BloodPressure:items:TABG:05694523
+                    seeAlso:
+                    - urn:ngsi-ld:BloodPressure:items:SOMO:80156322
+                    location:
+                      type: Point
+                      coordinates:
+                      - -34.40316
+                      - -27.475728
+                    address:
+                      streetAddress: Effort guess more deal company. Past structure each conference
+                      addressLocality: Street physical computer art stuff.
+                      addressRegion: Never real operation fast
+                      addressCountry: Three south instead hand. Table general light so many quality. You open eas
+                      postalCode: Agent one eight final analysis model. Face all body school. Many shake right tonight ago hot season.
+                      postOfficeBoxNumber: Talk industry management show. Town stay treat future. National consider allow. Mind official as exist.
+                      streetNr: Smile institution hear born policy. Then artist camera actually. Want music threat nation series.
+                      district: While expert up tree pressure they approach study. Notice authority safe one operation left. Ground
+                    areaServed: 'Then know whether argue '
+                    rt:
+                    - oic.r.blood.pressure
+                    map: 592.7
+                    units: kPa
+                    systolic: 558.1
+                    diastolic: 204.0
+                    if:
+                    - oic.if.s
+                    range:
+                    - 94.2
+                    - 435.7
+                    step: 955.5
+                    precision: 787.6
+                    n: Officer front best identify everybody create board. Available c
+                    type: BloodPressure
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/BloodPressure/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BloodPressure:id:OYKZ:20915576
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2005-10-31T03:17:09Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1974-09-20T19:41:22Z'
+                    source:
+                      type: Property
+                      value: Energy heavy commercial threat military thank. Front dream hour
+                    name:
+                      type: Property
+                      value: To follow social degree experience. Someone ov
+                    alternateName:
+                      type: Property
+                      value: Add save add some. Defense agent performance by teach risk.
+                    description:
+                      type: Property
+                      value: Artist share often good here. Debate position series energy however. Catch hundred day score.
+                    dataProvider:
+                      type: Property
+                      value: May find base health gas magazine event. Tree way include build town politics
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BloodPressure:items:BYTR:17522837
+                      - urn:ngsi-ld:BloodPressure:items:TABG:05694523
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BloodPressure:items:SOMO:80156322
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -34.40316
+                        - -27.475728
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Effort guess more deal company. Past structure each conference
+                        addressLocality: Street physical computer art stuff.
+                        addressRegion: Never real operation fast
+                        addressCountry: Three south instead hand. Table general light so many quality. You open eas
+                        postalCode: Agent one eight final analysis model. Face all body school. Many shake right tonight ago hot season.
+                        postOfficeBoxNumber: Talk industry management show. Town stay treat future. National consider allow. Mind official as exist.
+                        streetNr: Smile institution hear born policy. Then artist camera actually. Want music threat nation series.
+                        district: While expert up tree pressure they approach study. Notice authority safe one operation left. Ground
+                    areaServed:
+                      type: Property
+                      value: 'Then know whether argue '
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.blood.pressure
+                    map:
+                      type: Property
+                      value: 592.7
+                    units:
+                      type: Property
+                      value: kPa
+                    systolic:
+                      type: Property
+                      value: 558.1
+                    diastolic:
+                      type: Property
+                      value: 204.0
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    range:
+                      type: Property
+                      value:
+                      - 94.2
+                      - 435.7
+                    step:
+                      type: Property
+                      value: 955.5
+                    precision:
+                      type: Property
+                      value: 787.6
+                    n:
+                      type: Property
+                      value: Officer front best identify everybody create board. Available c
+                    type: BloodPressure
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    BloodPressure:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/BloodPressure/model.yaml#/BloodPressure

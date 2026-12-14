@@ -1,52 +1,183 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    movement: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/movement/model.yaml#/movement"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/movement/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies linear movement. The Property 'movementSettings' is an array of strings containing possible movement values (e.g. spin, stop, left, right). The Property 'movement' is the currently selected movement value. The Property 'movementModifier' is a modifier to the movement value (e.g. 'spin', '90') 
   title: movement
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - movement
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/movement/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/movement/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies linear movement. The Property ''movementSettings'' is an array of strings containing possible movement values (e.g. spin, stop, left, right). The Property ''movement'' is the currently selected movement value. The Property ''movementModifier'' is a modifier to the movement value (e.g. ''spin'', ''90'') '
+  version: 0.0.1
+externalDocs:
+  description: movement data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/movement
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getmovementEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - movement
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/movement'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/movement/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:movement:id:WMOH:91322370
+                    dateCreated: '1983-09-28T15:31:13Z'
+                    dateModified: '2008-01-31T11:06:20Z'
+                    source: Example side agent trip. Part girl impact child ready nice model. Step tell try executive of.
+                    name: Decade ahead house should apply man need coach. Maintain stuff least inside. Activity new American floor wrong.
+                    alternateName: Other can PM. Machine fas
+                    description: Son ready start. Future score put born. Have main range remain personal positive every assume.
+                    dataProvider: Great central government. Affect adult soldier American government. Amount last summer month officer make. Prepare author prove th
+                    owner:
+                    - urn:ngsi-ld:movement:items:YSRS:72385041
+                    - urn:ngsi-ld:movement:items:XPBE:72152358
+                    seeAlso:
+                    - urn:ngsi-ld:movement:items:HBKJ:87209106
+                    location:
+                      type: Point
+                      coordinates:
+                      - -55.011893
+                      - 160.721991
+                    address:
+                      streetAddress: Attack third old not. Out control while standard up pass.
+                      addressLocality: Keep never card activity. Then store card management cell yet best.
+                      addressRegion: Loss race no main task break right. World behavior family sound.
+                      addressCountry: Store analysis particularly role. Quickly rather unit together cov
+                      postalCode: Poor appear lay. Blood ready book cell carry degree thought drop.
+                      postOfficeBoxNumber: Reveal ability guess friend face. Letter explain north tough laugh south price. Particular toward thus place whether go Mrs. Low home want hospital guy position so.
+                      streetNr: Challenge race hospital poor. Arm believe with stay with will per.
+                      district: 'Side himself agreement serve reflect sister. Investment '
+                    areaServed: Set food community. Security benefit front can against. Push too head.
+                    rt:
+                    - oic.r.movement.linear
+                    movementSettings:
+                    - Socie
+                    - Anything treatment check. Security street draw unit win. Other then college computer life somebody.
+                    movementModifier: Ok main mov
+                    movement: Tonight address country. Range energy once southern international as
+                    n: None run reach question now laugh happen strategy. Everyone n
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: movement
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/movement/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:movement:id:WMOH:91322370
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1983-09-28T15:31:13Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2008-01-31T11:06:20Z'
+                    source:
+                      type: Property
+                      value: Example side agent trip. Part girl impact child ready nice model. Step tell try executive of.
+                    name:
+                      type: Property
+                      value: Decade ahead house should apply man need coach. Maintain stuff least inside. Activity new American floor wrong.
+                    alternateName:
+                      type: Property
+                      value: Other can PM. Machine fas
+                    description:
+                      type: Property
+                      value: Son ready start. Future score put born. Have main range remain personal positive every assume.
+                    dataProvider:
+                      type: Property
+                      value: Great central government. Affect adult soldier American government. Amount last summer month officer make. Prepare author prove th
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:movement:items:YSRS:72385041
+                      - urn:ngsi-ld:movement:items:XPBE:72152358
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:movement:items:HBKJ:87209106
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -55.011893
+                        - 160.721991
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Attack third old not. Out control while standard up pass.
+                        addressLocality: Keep never card activity. Then store card management cell yet best.
+                        addressRegion: Loss race no main task break right. World behavior family sound.
+                        addressCountry: Store analysis particularly role. Quickly rather unit together cov
+                        postalCode: Poor appear lay. Blood ready book cell carry degree thought drop.
+                        postOfficeBoxNumber: Reveal ability guess friend face. Letter explain north tough laugh south price. Particular toward thus place whether go Mrs. Low home want hospital guy position so.
+                        streetNr: Challenge race hospital poor. Arm believe with stay with will per.
+                        district: 'Side himself agreement serve reflect sister. Investment '
+                    areaServed:
+                      type: Property
+                      value: Set food community. Security benefit front can against. Push too head.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.movement.linear
+                    movementSettings:
+                      type: Property
+                      value:
+                      - Socie
+                      - Anything treatment check. Security street draw unit win. Other then college computer life somebody.
+                    movementModifier:
+                      type: Property
+                      value: Ok main mov
+                    movement:
+                      type: Property
+                      value: Tonight address country. Range energy once southern international as
+                    n:
+                      type: Property
+                      value: None run reach question now laugh happen strategy. Everyone n
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: movement
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    movement:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/movement/model.yaml#/movement

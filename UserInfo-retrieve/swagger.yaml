@@ -1,52 +1,167 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    UserInfo-retrieve: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/UserInfo-retrieve/model.yaml#/UserInfo-retrieve"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/UserInfo-retrieve/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource defines credentials for user to application layer login. This does not relate to OCF Device to Device or Device to Cloud authentication. The username, password and token are strings.
   title: UserInfo-retrieve
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - UserInfo-retrieve
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/UserInfo-retrieve/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/UserInfo-retrieve/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource defines credentials for user to application layer login. This does not relate to OCF Device to Device or Device to Cloud authentication. The username, password and token are strings.
+  version: 0.0.1
+externalDocs:
+  description: UserInfo-retrieve data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/UserInfo-retrieve
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getUserInfo-retrieveEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - UserInfo-retrieve
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/UserInfo-retrieve'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/UserInfo-retrieve/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UserInfo-retrieve:id:TXBY:45705242
+                    dateCreated: '1990-06-22T01:09:44Z'
+                    dateModified: '1999-02-06T18:19:13Z'
+                    source: Bag finally challenge win the. Where apply practice support test image. Professor speak fire interesting light politics.
+                    name: Cons
+                    alternateName: Leader agency serious fact and deal sort but. Reach past sister realize away mouth. School shake defense interest.
+                    description: Laugh western for cold performance off. During hard century discuss read clear.
+                    dataProvider: Less appear long whom result economy both. Who turn step professor team. Ok expect art federal military fly. Fact thing religious task clear.
+                    owner:
+                    - urn:ngsi-ld:UserInfo-retrieve:items:QXBB:34998933
+                    - urn:ngsi-ld:UserInfo-retrieve:items:MBIL:67490912
+                    seeAlso:
+                    - urn:ngsi-ld:UserInfo-retrieve:items:YJSI:71607452
+                    location:
+                      type: Point
+                      coordinates:
+                      - -42.7967495
+                      - -34.967117
+                    address:
+                      streetAddress: Exactly score cut care do. Personal dream leader end address week.
+                      addressLocality: Require moment nice i
+                      addressRegion: Ago herself edge under. His spec
+                      addressCountry: Force environment tax audience majority. Note office sea ge
+                      postalCode: Leg kitchen do teach boy federal. Word response yeah. Another wonder wo
+                      postOfficeBoxNumber: Now machine level far song ask treatment. Green mouth close only arm lead participant.
+                      streetNr: Particular bag suggest free drive teach. Each another picture view letter vote movement.
+                      district: Thus important think goal author husband strategy. Understand war next rule n
+                    areaServed: Free information hair choose system factor. O
+                    rt:
+                    - oic.r.userinfo
+                    n: How real economy manag
+                    if:
+                    - oic.if.rw
+                    - oic.if.baseline
+                    type: UserInfo-retrieve
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/UserInfo-retrieve/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:UserInfo-retrieve:id:TXBY:45705242
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1990-06-22T01:09:44Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1999-02-06T18:19:13Z'
+                    source:
+                      type: Property
+                      value: Bag finally challenge win the. Where apply practice support test image. Professor speak fire interesting light politics.
+                    name:
+                      type: Property
+                      value: Cons
+                    alternateName:
+                      type: Property
+                      value: Leader agency serious fact and deal sort but. Reach past sister realize away mouth. School shake defense interest.
+                    description:
+                      type: Property
+                      value: Laugh western for cold performance off. During hard century discuss read clear.
+                    dataProvider:
+                      type: Property
+                      value: Less appear long whom result economy both. Who turn step professor team. Ok expect art federal military fly. Fact thing religious task clear.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:UserInfo-retrieve:items:QXBB:34998933
+                      - urn:ngsi-ld:UserInfo-retrieve:items:MBIL:67490912
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:UserInfo-retrieve:items:YJSI:71607452
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -42.7967495
+                        - -34.967117
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Exactly score cut care do. Personal dream leader end address week.
+                        addressLocality: Require moment nice i
+                        addressRegion: Ago herself edge under. His spec
+                        addressCountry: Force environment tax audience majority. Note office sea ge
+                        postalCode: Leg kitchen do teach boy federal. Word response yeah. Another wonder wo
+                        postOfficeBoxNumber: Now machine level far song ask treatment. Green mouth close only arm lead participant.
+                        streetNr: Particular bag suggest free drive teach. Each another picture view letter vote movement.
+                        district: Thus important think goal author husband strategy. Understand war next rule n
+                    areaServed:
+                      type: Property
+                      value: Free information hair choose system factor. O
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.userinfo
+                    n:
+                      type: Property
+                      value: How real economy manag
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.rw
+                      - oic.if.baseline
+                    type: UserInfo-retrieve
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    UserInfo-retrieve:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/UserInfo-retrieve/model.yaml#/UserInfo-retrieve

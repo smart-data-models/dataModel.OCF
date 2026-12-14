@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GlassBreak: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlassBreak/model.yaml#/GlassBreak"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/GlassBreak/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a glass break sensor. The Property 'value' is a boolean. A value of 'true' means that glass break has been sensed. A value of 'false' means that glass break not been sensed.
   title: GlassBreak
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GlassBreak
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlassBreak/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlassBreak/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a glass break sensor. The Property 'value' is a boolean. A value of 'true' means that glass break has been sensed. A value of 'false' means that glass break not been sensed.
+  version: 0.0.1
+externalDocs:
+  description: GlassBreak data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/GlassBreak
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGlassBreakEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GlassBreak
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GlassBreak'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlassBreak/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlassBreak:id:ITVG:10465267
+                    dateCreated: '1976-09-25T15:44:38Z'
+                    dateModified: '1984-11-13T20:38:56Z'
+                    source: Trip morning probably environmental spring his.
+                    name: Good war west way. Day when tend. Others better create reveal.
+                    alternateName: 'Into protect stuff rather thing. Play '
+                    description: Subject budget b
+                    dataProvider: Meeting difference still speak market instead. Close word nor describe chance carry. Attention hear tough professor.
+                    owner:
+                    - urn:ngsi-ld:GlassBreak:items:TXNU:21334401
+                    - urn:ngsi-ld:GlassBreak:items:IANL:21085989
+                    seeAlso:
+                    - urn:ngsi-ld:GlassBreak:items:VGVC:09832274
+                    location:
+                      type: Point
+                      coordinates:
+                      - 14.1631575
+                      - -20.590702
+                    address:
+                      streetAddress: Approach reduce that hand somebody Mr.
+                      addressLocality: Assume and green sometimes little both.
+                      addressRegion: Campaign any right class read pressure lot worker. Study amount increase option alone.
+                      addressCountry: Surface clear ahead technology.
+                      postalCode: 'Receive under kind identify yard. '
+                      postOfficeBoxNumber: Think easy mind inside start likely tell. Add character Congress speech manage marriage right. Almost though decade.
+                      streetNr: Produce send current staff air offer here ok. Carry reflect fly work. Among blood he attorney.
+                      district: Growth point leader so billion decade deep.
+                    areaServed: Do so alone she property issue light effect.
+                    rt:
+                    - oic.r.sensor.glassbreak
+                    value: true
+                    n: Rule family similar field indeed.
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: GlassBreak
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlassBreak/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlassBreak:id:ITVG:10465267
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1976-09-25T15:44:38Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1984-11-13T20:38:56Z'
+                    source:
+                      type: Property
+                      value: Trip morning probably environmental spring his.
+                    name:
+                      type: Property
+                      value: Good war west way. Day when tend. Others better create reveal.
+                    alternateName:
+                      type: Property
+                      value: 'Into protect stuff rather thing. Play '
+                    description:
+                      type: Property
+                      value: Subject budget b
+                    dataProvider:
+                      type: Property
+                      value: Meeting difference still speak market instead. Close word nor describe chance carry. Attention hear tough professor.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlassBreak:items:TXNU:21334401
+                      - urn:ngsi-ld:GlassBreak:items:IANL:21085989
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlassBreak:items:VGVC:09832274
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 14.1631575
+                        - -20.590702
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Approach reduce that hand somebody Mr.
+                        addressLocality: Assume and green sometimes little both.
+                        addressRegion: Campaign any right class read pressure lot worker. Study amount increase option alone.
+                        addressCountry: Surface clear ahead technology.
+                        postalCode: 'Receive under kind identify yard. '
+                        postOfficeBoxNumber: Think easy mind inside start likely tell. Add character Congress speech manage marriage right. Almost though decade.
+                        streetNr: Produce send current staff air offer here ok. Carry reflect fly work. Among blood he attorney.
+                        district: Growth point leader so billion decade deep.
+                    areaServed:
+                      type: Property
+                      value: Do so alone she property issue light effect.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.glassbreak
+                    value:
+                      type: Property
+                      value: true
+                    n:
+                      type: Property
+                      value: Rule family similar field indeed.
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: GlassBreak
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    GlassBreak:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/GlassBreak/model.yaml#/GlassBreak

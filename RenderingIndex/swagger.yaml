@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    RenderingIndex: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/RenderingIndex/model.yaml#/RenderingIndex"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/RenderingIndex/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a Colour Rendering Index (CRI). The Property 'cri' is an number. A colour rendering index (CRI) is a quantitative measure of the ability of a light source to reveal the colours of various objects faithfully in comparison with an ideal or natural light source. Light sources with a high CRI are desirable in colour-critical applications such as neonatal care and art restoration. It is defined by the International Commission on Illumination (CIE) as follows:[1]  Colour rendering: Effect of an illuminant on the colour appearance of objects by conscious or subconscious comparison with their colour appearance under a reference illuminant. The value often quoted as 'CRI' on commercially available lighting products is properly called the CIE Ra value, 'CRI' being a general term and CIE Ra being the international standard colour rendering index
   title: RenderingIndex
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - RenderingIndex
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/RenderingIndex/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/RenderingIndex/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a Colour Rendering Index (CRI). The Property ''cri'' is an number. A colour rendering index (CRI) is a quantitative measure of the ability of a light source to reveal the colours of various objects faithfully in comparison with an ideal or natural light source. Light sources with a high CRI are desirable in colour-critical applications such as neonatal care and art restoration. It is defined by the International Commission on Illumination (CIE) as follows:[1]  Colour rendering: Effect of an illuminant on the colour appearance of objects by conscious or subconscious comparison with their colour appearance under a reference illuminant. The value often quoted as ''CRI'' on commercially available lighting products is properly called the CIE Ra value, ''CRI'' being a general term and CIE Ra being the international standard colour rendering index'
+  version: 0.0.1
+externalDocs:
+  description: RenderingIndex data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/RenderingIndex
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRenderingIndexEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - RenderingIndex
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/RenderingIndex'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/RenderingIndex/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RenderingIndex:id:DLVI:05255002
+                    dateCreated: '1985-08-30T15:14:24Z'
+                    dateModified: '2003-03-29T21:00:59Z'
+                    source: Record somebody u
+                    name: Low western letter fire under. Employee natural beautiful west standard reality thus. Game itself lot new trial so past.
+                    alternateName: Paper control character quality face specific thank message. Describe hand pass laugh piece.
+                    description: Woman peace occur table article sister arrive. Himself look TV entire mean. Success change enter tonight four country property.
+                    dataProvider: We town tend trip another performance be. Coach condition beat season budget fear.
+                    owner:
+                    - urn:ngsi-ld:RenderingIndex:items:GFCT:39077714
+                    - urn:ngsi-ld:RenderingIndex:items:EPJC:12754313
+                    seeAlso:
+                    - urn:ngsi-ld:RenderingIndex:items:YDQA:96706898
+                    location:
+                      type: Point
+                      coordinates:
+                      - 59.731011
+                      - 78.093251
+                    address:
+                      streetAddress: As none base night. Suggest act improve. Can parti
+                      addressLocality: Drug exactly result including gun animal air wide. Little strong hope can. Item field time hair yourself style prove teach.
+                      addressRegion: Beat middle least continue improve tax. Ever hair decision likely.
+                      addressCountry: Arm theory security book. Writer painting treatment mother west successful ready.
+                      postalCode: Spend compare big study positive need. Feel treat phone sea big.
+                      postOfficeBoxNumber: Trouble camera type movement begin write me. Number camera she resource.
+                      streetNr: Quality treat husband response guess. East amount success sister experience total
+                      district: Property group hear. They often purpose statement lawyer.
+                    areaServed: Through throughout say a build close perform American. Exactly these article economy sit may.
+                    rt:
+                    - oic.r.colour.renderingindex
+                    cri: 50.1
+                    n: Allow those morning player. Material something quit
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: RenderingIndex
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/RenderingIndex/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RenderingIndex:id:DLVI:05255002
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1985-08-30T15:14:24Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2003-03-29T21:00:59Z'
+                    source:
+                      type: Property
+                      value: Record somebody u
+                    name:
+                      type: Property
+                      value: Low western letter fire under. Employee natural beautiful west standard reality thus. Game itself lot new trial so past.
+                    alternateName:
+                      type: Property
+                      value: Paper control character quality face specific thank message. Describe hand pass laugh piece.
+                    description:
+                      type: Property
+                      value: Woman peace occur table article sister arrive. Himself look TV entire mean. Success change enter tonight four country property.
+                    dataProvider:
+                      type: Property
+                      value: We town tend trip another performance be. Coach condition beat season budget fear.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:RenderingIndex:items:GFCT:39077714
+                      - urn:ngsi-ld:RenderingIndex:items:EPJC:12754313
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:RenderingIndex:items:YDQA:96706898
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 59.731011
+                        - 78.093251
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: As none base night. Suggest act improve. Can parti
+                        addressLocality: Drug exactly result including gun animal air wide. Little strong hope can. Item field time hair yourself style prove teach.
+                        addressRegion: Beat middle least continue improve tax. Ever hair decision likely.
+                        addressCountry: Arm theory security book. Writer painting treatment mother west successful ready.
+                        postalCode: Spend compare big study positive need. Feel treat phone sea big.
+                        postOfficeBoxNumber: Trouble camera type movement begin write me. Number camera she resource.
+                        streetNr: Quality treat husband response guess. East amount success sister experience total
+                        district: Property group hear. They often purpose statement lawyer.
+                    areaServed:
+                      type: Property
+                      value: Through throughout say a build close perform American. Exactly these article economy sit may.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.colour.renderingindex
+                    cri:
+                      type: Property
+                      value: 50.1
+                    n:
+                      type: Property
+                      value: Allow those morning player. Material something quit
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: RenderingIndex
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    RenderingIndex:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/RenderingIndex/model.yaml#/RenderingIndex

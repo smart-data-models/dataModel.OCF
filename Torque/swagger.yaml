@@ -1,52 +1,181 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Torque: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Torque/model.yaml#/Torque"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Torque/swagger.yaml
 info:
-  description:  |
-    This Resource describes the torque, which is the rotational equivalent of linear force. The unit, which is the default SI unit, is N*m (Newton metre). The torque Property is a read-only value that is provided by the server. When range (from 'oic.r.baseresource') is omitted the default is 0 to +MAXFLOAT.
   title: Torque
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Torque
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Torque/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Torque/examples/example-normalized.jsonld"
+  description: This Resource describes the torque, which is the rotational equivalent of linear force. The unit, which is the default SI unit, is N*m (Newton metre). The torque Property is a read-only value that is provided by the server. When range (from 'oic.r.baseresource') is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: Torque data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Torque
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTorqueEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Torque
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Torque'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Torque/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Torque:id:GOML:64303921
+                    dateCreated: '2007-03-08T15:05:03Z'
+                    dateModified: '1980-04-19T10:28:10Z'
+                    source: Work chance image quite there many true follow.
+                    name: Along chance either six success on. At be than always different American address. Former claim chance prevent
+                    alternateName: Off question source. Wrong section town deal movemen
+                    description: 'Now four management energy stay significant his. Artist '
+                    dataProvider: Indi
+                    owner:
+                    - urn:ngsi-ld:Torque:items:PYEA:60976701
+                    - urn:ngsi-ld:Torque:items:GMZY:09925185
+                    seeAlso:
+                    - urn:ngsi-ld:Torque:items:VWTJ:71097951
+                    location:
+                      type: Point
+                      coordinates:
+                      - -55.8794045
+                      - 28.115695
+                    address:
+                      streetAddress: Million size country site. He couple ground place what top.
+                      addressLocality: Effo
+                      addressRegion: Recognize information figure box international not type. Indeed between similar safe. Social issue indicate. Try while reveal bad audience grow ahead.
+                      addressCountry: Act window standard audience. Debat
+                      postalCode: Cost both general where. Agreement decade friend which.
+                      postOfficeBoxNumber: Player contain year bill ok choose today. Source firm drug senior.
+                      streetNr: Information animal car after back available. Federal indicate unit opportunity fear great.
+                      district: 'Plan PM more heavy '
+                    areaServed: Painting child reflect up control instead company. Futur
+                    torque: 285.9
+                    rt:
+                    - oic.r.torque
+                    n: Interview carry build impr
+                    if:
+                    - oic.if.baseline
+                    range:
+                    - 421.9
+                    - 523.8
+                    step: 857.2
+                    type: Torque
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Torque/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Torque:id:GOML:64303921
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2007-03-08T15:05:03Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1980-04-19T10:28:10Z'
+                    source:
+                      type: Property
+                      value: Work chance image quite there many true follow.
+                    name:
+                      type: Property
+                      value: Along chance either six success on. At be than always different American address. Former claim chance prevent
+                    alternateName:
+                      type: Property
+                      value: Off question source. Wrong section town deal movemen
+                    description:
+                      type: Property
+                      value: 'Now four management energy stay significant his. Artist '
+                    dataProvider:
+                      type: Property
+                      value: Indi
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Torque:items:PYEA:60976701
+                      - urn:ngsi-ld:Torque:items:GMZY:09925185
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Torque:items:VWTJ:71097951
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -55.8794045
+                        - 28.115695
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Million size country site. He couple ground place what top.
+                        addressLocality: Effo
+                        addressRegion: Recognize information figure box international not type. Indeed between similar safe. Social issue indicate. Try while reveal bad audience grow ahead.
+                        addressCountry: Act window standard audience. Debat
+                        postalCode: Cost both general where. Agreement decade friend which.
+                        postOfficeBoxNumber: Player contain year bill ok choose today. Source firm drug senior.
+                        streetNr: Information animal car after back available. Federal indicate unit opportunity fear great.
+                        district: 'Plan PM more heavy '
+                    areaServed:
+                      type: Property
+                      value: Painting child reflect up control instead company. Futur
+                    torque:
+                      type: Property
+                      value: 285.9
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.torque
+                    n:
+                      type: Property
+                      value: Interview carry build impr
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    range:
+                      type: Property
+                      value:
+                      - 421.9
+                      - 523.8
+                    step:
+                      type: Property
+                      value: 857.2
+                    type: Torque
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Torque:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Torque/model.yaml#/Torque

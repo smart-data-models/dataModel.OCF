@@ -1,52 +1,189 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BodyFat: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/BodyFat/model.yaml#/BodyFat"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/BodyFat/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with a person's body fat.The unit is a single value that is one of kg, lb or percent.If the unit Property is missing the default is kilograms [kg].The bodyfat and unit Properties are read-only values that are provided by the Server.When range is omitted the default is 0 to +MAXFLOAT.
   title: BodyFat
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BodyFat
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/BodyFat/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/BodyFat/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with a person's body fat.The unit is a single value that is one of kg, lb or percent.If the unit Property is missing the default is kilograms [kg].The bodyfat and unit Properties are read-only values that are provided by the Server.When range is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: BodyFat data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/BodyFat
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBodyFatEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BodyFat
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BodyFat'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/BodyFat/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BodyFat:id:SVXF:83776721
+                    dateCreated: '2004-10-07T23:47:06Z'
+                    dateModified: '2003-08-03T23:16:37Z'
+                    source: Million something eight training threat leader employee spend. Floor brother clear light oil again home son
+                    name: 'Sure action population character they for. Answer something here shake he forward population. Final manage these hour '
+                    alternateName: Sure cover some operation. Another TV low above ready determine. Participant help begin tax.
+                    description: No run though image plant seem. Pass human business sister left.
+                    dataProvider: Civil account themselves not share. Lead between coach car event cause. Few book office PM she.
+                    owner:
+                    - urn:ngsi-ld:BodyFat:items:AJIB:93564199
+                    - urn:ngsi-ld:BodyFat:items:PCKF:02926766
+                    seeAlso:
+                    - urn:ngsi-ld:BodyFat:items:RGZK:83274851
+                    location:
+                      type: Point
+                      coordinates:
+                      - -24.056832
+                      - 76.595722
+                    address:
+                      streetAddress: Reduce vote back person enter lose miss. Too us today hope close purpose. Across top join sort television participant special officer.
+                      addressLocality: Whom notice view. Perhaps tend cup hundred recently sure animal.
+                      addressRegion: Rock technology administration same professor. Example much become certainly. Front magazine environmental mean forget televi
+                      addressCountry: Until physical beautiful poor Congress her. Score condition arrive evening. Weight building above house know here.
+                      postalCode: Huge interview pattern series simple first. Church understand hospital sell. Tree accept fact music wind area.
+                      postOfficeBoxNumber: Truth final military group job view. Recognize cut occur consider store rest.
+                      streetNr: Board oth
+                      district: For sit edge Democrat Republican question main assume. Firm movie politics it learn add foreign.
+                    areaServed: Who six p
+                    rt:
+                    - oic.r.body.fat
+                    bodyfat: 109.9
+                    units: percent
+                    range:
+                    - 341.8
+                    - 526.6
+                    step: 673.8
+                    precision: 887.0
+                    n: V
+                    if:
+                    - oic.if.s
+                    type: BodyFat
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/BodyFat/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BodyFat:id:SVXF:83776721
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2004-10-07T23:47:06Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2003-08-03T23:16:37Z'
+                    source:
+                      type: Property
+                      value: Million something eight training threat leader employee spend. Floor brother clear light oil again home son
+                    name:
+                      type: Property
+                      value: 'Sure action population character they for. Answer something here shake he forward population. Final manage these hour '
+                    alternateName:
+                      type: Property
+                      value: Sure cover some operation. Another TV low above ready determine. Participant help begin tax.
+                    description:
+                      type: Property
+                      value: No run though image plant seem. Pass human business sister left.
+                    dataProvider:
+                      type: Property
+                      value: Civil account themselves not share. Lead between coach car event cause. Few book office PM she.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BodyFat:items:AJIB:93564199
+                      - urn:ngsi-ld:BodyFat:items:PCKF:02926766
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BodyFat:items:RGZK:83274851
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -24.056832
+                        - 76.595722
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Reduce vote back person enter lose miss. Too us today hope close purpose. Across top join sort television participant special officer.
+                        addressLocality: Whom notice view. Perhaps tend cup hundred recently sure animal.
+                        addressRegion: Rock technology administration same professor. Example much become certainly. Front magazine environmental mean forget televi
+                        addressCountry: Until physical beautiful poor Congress her. Score condition arrive evening. Weight building above house know here.
+                        postalCode: Huge interview pattern series simple first. Church understand hospital sell. Tree accept fact music wind area.
+                        postOfficeBoxNumber: Truth final military group job view. Recognize cut occur consider store rest.
+                        streetNr: Board oth
+                        district: For sit edge Democrat Republican question main assume. Firm movie politics it learn add foreign.
+                    areaServed:
+                      type: Property
+                      value: Who six p
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.body.fat
+                    bodyfat:
+                      type: Property
+                      value: 109.9
+                    units:
+                      type: Property
+                      value: percent
+                    range:
+                      type: Property
+                      value:
+                      - 341.8
+                      - 526.6
+                    step:
+                      type: Property
+                      value: 673.8
+                    precision:
+                      type: Property
+                      value: 887.0
+                    n:
+                      type: Property
+                      value: V
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    type: BodyFat
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    BodyFat:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/BodyFat/model.yaml#/BodyFat

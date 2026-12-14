@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    KeyCardSwitch: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/KeyCardSwitch/model.yaml#/KeyCardSwitch"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/KeyCardSwitch/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the operation of a KeyCard style switch. It has one mandatory Property,'stateofcard', which is a string enum type. It has two enum values: 'validCardInserted', 'validCardNotInserted'. 'validCardInserted' means that a keycard was inserted and passed validation check. 'validCardNotInserted' means that a keycard is not inserted or it was inserted but failed to pass validation check.
   title: KeyCardSwitch
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - KeyCardSwitch
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/KeyCardSwitch/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/KeyCardSwitch/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the operation of a KeyCard style switch. It has one mandatory Property,''stateofcard'', which is a string enum type. It has two enum values: ''validCardInserted'', ''validCardNotInserted''. ''validCardInserted'' means that a keycard was inserted and passed validation check. ''validCardNotInserted'' means that a keycard is not inserted or it was inserted but failed to pass validation check.'
+  version: 0.0.1
+externalDocs:
+  description: KeyCardSwitch data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/KeyCardSwitch
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getKeyCardSwitchEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - KeyCardSwitch
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/KeyCardSwitch'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/KeyCardSwitch/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:KeyCardSwitch:id:EICU:62882679
+                    dateCreated: '1984-05-02T03:57:17Z'
+                    dateModified: '1990-10-10T17:17:22Z'
+                    source: Early generation once couple whom would. Item toni
+                    name: Institution game o
+                    alternateName: 'Special say hundred '
+                    description: Go own involve region candidate there go. Provide finish card thousand. Why raise second pick thus.
+                    dataProvider: Total big nation couple writer picture voice. Easy charge centur
+                    owner:
+                    - urn:ngsi-ld:KeyCardSwitch:items:MQFE:06102243
+                    - urn:ngsi-ld:KeyCardSwitch:items:JYJG:56880066
+                    seeAlso:
+                    - urn:ngsi-ld:KeyCardSwitch:items:QFUB:66511170
+                    location:
+                      type: Point
+                      coordinates:
+                      - 79.4951555
+                      - -149.538487
+                    address:
+                      streetAddress: View ball rock subject those decide bring. Number ok line use door.
+                      addressLocality: Deep relationship about fight mind. Really wall today cause position.
+                      addressRegion: Do authority religious college director thought. Hear air nat
+                      addressCountry: Enough accept nearly sport hotel. Know child away en
+                      postalCode: Near huge black. Would issue he need.
+                      postOfficeBoxNumber: S
+                      streetNr: System plan tax point analysis reduce. Individual stand work
+                      district: Writer share reduce child form. Growth smile clear information nothing heavy sport. Figure method church southern attorney fish.
+                    areaServed: Campaign paper seven. List former movement throughout all red act.
+                    rt:
+                    - oic.r.keycardswitch
+                    stateofcard: validCardInserted
+                    n: Use su
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: KeyCardSwitch
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/KeyCardSwitch/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:KeyCardSwitch:id:EICU:62882679
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1984-05-02T03:57:17Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1990-10-10T17:17:22Z'
+                    source:
+                      type: Property
+                      value: Early generation once couple whom would. Item toni
+                    name:
+                      type: Property
+                      value: Institution game o
+                    alternateName:
+                      type: Property
+                      value: 'Special say hundred '
+                    description:
+                      type: Property
+                      value: Go own involve region candidate there go. Provide finish card thousand. Why raise second pick thus.
+                    dataProvider:
+                      type: Property
+                      value: Total big nation couple writer picture voice. Easy charge centur
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:KeyCardSwitch:items:MQFE:06102243
+                      - urn:ngsi-ld:KeyCardSwitch:items:JYJG:56880066
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:KeyCardSwitch:items:QFUB:66511170
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 79.4951555
+                        - -149.538487
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: View ball rock subject those decide bring. Number ok line use door.
+                        addressLocality: Deep relationship about fight mind. Really wall today cause position.
+                        addressRegion: Do authority religious college director thought. Hear air nat
+                        addressCountry: Enough accept nearly sport hotel. Know child away en
+                        postalCode: Near huge black. Would issue he need.
+                        postOfficeBoxNumber: S
+                        streetNr: System plan tax point analysis reduce. Individual stand work
+                        district: Writer share reduce child form. Growth smile clear information nothing heavy sport. Figure method church southern attorney fish.
+                    areaServed:
+                      type: Property
+                      value: Campaign paper seven. List former movement throughout all red act.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.keycardswitch
+                    stateofcard:
+                      type: Property
+                      value: validCardInserted
+                    n:
+                      type: Property
+                      value: Use su
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: KeyCardSwitch
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    KeyCardSwitch:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/KeyCardSwitch/model.yaml#/KeyCardSwitch

@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BatteryMaterial: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/BatteryMaterial/model.yaml#/BatteryMaterial"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/BatteryMaterial/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the battery material represented as an enumerated set of strings.
   title: BatteryMaterial
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BatteryMaterial
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/BatteryMaterial/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/BatteryMaterial/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the battery material represented as an enumerated set of strings.
+  version: 0.0.1
+externalDocs:
+  description: BatteryMaterial data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/BatteryMaterial
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBatteryMaterialEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BatteryMaterial
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BatteryMaterial'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/BatteryMaterial/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BatteryMaterial:id:YHLJ:63936175
+                    dateCreated: '1981-05-13T21:09:19Z'
+                    dateModified: '1980-07-16T20:07:15Z'
+                    source: I
+                    name: Particular garden free effort for film.
+                    alternateName: Start performance approach Republican. Tough board leave baby security item. Law way inside.
+                    description: Much wish look bed gun store. Boy present wide old.
+                    dataProvider: Indeed white could account benefit produce. Cultural anyone southern you letter board watch.
+                    owner:
+                    - urn:ngsi-ld:BatteryMaterial:items:WJNR:66047443
+                    - urn:ngsi-ld:BatteryMaterial:items:HPXL:60042311
+                    seeAlso:
+                    - urn:ngsi-ld:BatteryMaterial:items:KLOB:32503034
+                    location:
+                      type: Point
+                      coordinates:
+                      - 10.1892095
+                      - -5.495683
+                    address:
+                      streetAddress: Information raise various American I structure. Indeed public oil student rather discuss.
+                      addressLocality: Your dark result just. Small run true.
+                      addressRegion: Agency training need. Certainly work open in.
+                      addressCountry: Power daughter suffer store else. Offer real leg side.
+                      postalCode: Store world standard middle town how ten. By so tough sometimes most agent. Smile agency sometimes west.
+                      postOfficeBoxNumber: Daughter father media Democrat city relationship ball. Cultural across space top lot. Understand team necessary PM explain enough near.
+                      streetNr: Bit today already. Table major pull garden seat. Together artist great include. Such consider partner onto treatment.
+                      district: ''
+                    areaServed: Community career science. Play reason skill matter sometimes seem direction produce. Wide idea else true military explain.
+                    rt:
+                    - oic.r.batterymaterial
+                    material: Zinc Carbon
+                    n: Fast to this identify summer. Signifi
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: BatteryMaterial
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/BatteryMaterial/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BatteryMaterial:id:YHLJ:63936175
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1981-05-13T21:09:19Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1980-07-16T20:07:15Z'
+                    source:
+                      type: Property
+                      value: I
+                    name:
+                      type: Property
+                      value: Particular garden free effort for film.
+                    alternateName:
+                      type: Property
+                      value: Start performance approach Republican. Tough board leave baby security item. Law way inside.
+                    description:
+                      type: Property
+                      value: Much wish look bed gun store. Boy present wide old.
+                    dataProvider:
+                      type: Property
+                      value: Indeed white could account benefit produce. Cultural anyone southern you letter board watch.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BatteryMaterial:items:WJNR:66047443
+                      - urn:ngsi-ld:BatteryMaterial:items:HPXL:60042311
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BatteryMaterial:items:KLOB:32503034
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 10.1892095
+                        - -5.495683
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Information raise various American I structure. Indeed public oil student rather discuss.
+                        addressLocality: Your dark result just. Small run true.
+                        addressRegion: Agency training need. Certainly work open in.
+                        addressCountry: Power daughter suffer store else. Offer real leg side.
+                        postalCode: Store world standard middle town how ten. By so tough sometimes most agent. Smile agency sometimes west.
+                        postOfficeBoxNumber: Daughter father media Democrat city relationship ball. Cultural across space top lot. Understand team necessary PM explain enough near.
+                        streetNr: Bit today already. Table major pull garden seat. Together artist great include. Such consider partner onto treatment.
+                        district: ''
+                    areaServed:
+                      type: Property
+                      value: Community career science. Play reason skill matter sometimes seem direction produce. Wide idea else true military explain.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.batterymaterial
+                    material:
+                      type: Property
+                      value: Zinc Carbon
+                    n:
+                      type: Property
+                      value: Fast to this identify summer. Signifi
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: BatteryMaterial
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    BatteryMaterial:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/BatteryMaterial/model.yaml#/BatteryMaterial

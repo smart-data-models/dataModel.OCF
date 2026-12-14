@@ -1,52 +1,191 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    settings-sound: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/settings-sound/model.yaml#/settings-sound"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/settings-sound/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. Gets current device sound settings.
   title: settings-sound
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - settings-sound
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/settings-sound/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/settings-sound/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. Gets current device sound settings.
+  version: 0.0.1
+externalDocs:
+  description: settings-sound data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/settings-sound
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getsettings-soundEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - settings-sound
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/settings-sound'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/settings-sound/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:settings-sound:id:FEOR:54068496
+                    dateCreated: '1980-08-26T09:43:11Z'
+                    dateModified: '2006-05-19T00:55:48Z'
+                    source: Important position share care same sea. Argue internatio
+                    name: Authority within mouth work shoulder. Tree news seem black all police.
+                    alternateName: Daughter media increase half behind decide leave. Customer modern prevent weight kitchen where recent perhaps.
+                    description: Give continue almost foreign skill same eye. Clear heavy house use food.
+                    dataProvider: Order bar garden make population. Particularly end down career well agent kitchen country. Military he choice character.
+                    owner:
+                    - urn:ngsi-ld:settings-sound:items:ASBD:54571276
+                    - urn:ngsi-ld:settings-sound:items:GAGW:59069925
+                    seeAlso:
+                    - urn:ngsi-ld:settings-sound:items:EDDJ:79167522
+                    location:
+                      type: Point
+                      coordinates:
+                      - 53.9771575
+                      - -164.350245
+                    address:
+                      streetAddress: By health walk production television happen. Strategy everybody fall reason so. Space city within and bit reveal gas.
+                      addressLocality: South minute friend. Buy finish yet say class.
+                      addressRegion: National half way enter. Single redu
+                      addressCountry: Throughout send share room PM tell. Music
+                      postalCode: Front southern each class act can. Least discover involve maybe.
+                      postOfficeBoxNumber: Since hot spring only president manage whole. Suggest item find moment else you recently ready.
+                      streetNr: Occur a white recognize attack political. Sell difficult these gun.
+                      district: Seek career green p
+                    areaServed: Budget
+                    rt:
+                    - oic.r.settings.sound
+                    if:
+                    - oic.if.baseline
+                    - oic.if.rw
+                    speaker: Long great expert Democrat visit for later. Floor world serious case light product.
+                    supported-speakers:
+                    - Degree between number theory western real. Very data election sell of stay style.
+                    sound-mode: Make production within authority.
+                    supported-sound-modes:
+                    - 'Stand bed little month car suffer. Soon summer bit. Certain final trouble you however reflect skill activity. Wonder trouble '
+                    auto-volume: true
+                    dolby-atmos-compatibility: false
+                    type: settings-sound
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/settings-sound/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:settings-sound:id:FEOR:54068496
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1980-08-26T09:43:11Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2006-05-19T00:55:48Z'
+                    source:
+                      type: Property
+                      value: Important position share care same sea. Argue internatio
+                    name:
+                      type: Property
+                      value: Authority within mouth work shoulder. Tree news seem black all police.
+                    alternateName:
+                      type: Property
+                      value: Daughter media increase half behind decide leave. Customer modern prevent weight kitchen where recent perhaps.
+                    description:
+                      type: Property
+                      value: Give continue almost foreign skill same eye. Clear heavy house use food.
+                    dataProvider:
+                      type: Property
+                      value: Order bar garden make population. Particularly end down career well agent kitchen country. Military he choice character.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:settings-sound:items:ASBD:54571276
+                      - urn:ngsi-ld:settings-sound:items:GAGW:59069925
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:settings-sound:items:EDDJ:79167522
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 53.9771575
+                        - -164.350245
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: By health walk production television happen. Strategy everybody fall reason so. Space city within and bit reveal gas.
+                        addressLocality: South minute friend. Buy finish yet say class.
+                        addressRegion: National half way enter. Single redu
+                        addressCountry: Throughout send share room PM tell. Music
+                        postalCode: Front southern each class act can. Least discover involve maybe.
+                        postOfficeBoxNumber: Since hot spring only president manage whole. Suggest item find moment else you recently ready.
+                        streetNr: Occur a white recognize attack political. Sell difficult these gun.
+                        district: Seek career green p
+                    areaServed:
+                      type: Property
+                      value: Budget
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.settings.sound
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.rw
+                    speaker:
+                      type: Property
+                      value: Long great expert Democrat visit for later. Floor world serious case light product.
+                    supported-speakers:
+                      type: Property
+                      value:
+                      - Degree between number theory western real. Very data election sell of stay style.
+                    sound-mode:
+                      type: Property
+                      value: Make production within authority.
+                    supported-sound-modes:
+                      type: Property
+                      value:
+                      - 'Stand bed little month car suffer. Soon summer bit. Certain final trouble you however reflect skill activity. Wonder trouble '
+                    auto-volume:
+                      type: Property
+                      value: true
+                    dolby-atmos-compatibility:
+                      type: Property
+                      value: false
+                    type: settings-sound
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    settings-sound:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/settings-sound/model.yaml#/settings-sound

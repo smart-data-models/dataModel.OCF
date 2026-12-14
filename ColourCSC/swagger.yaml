@@ -1,52 +1,179 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ColourCSC: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/ColourCSC/model.yaml#/ColourCSC"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/ColourCSC/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the colour using colour space co-ordinates. The Property 'csc' is the colour space coordinates in CIE colour space.   The first item in the array is the X coordinate.   The second item in the array is the Y coordinate.   If the Property 'precision' is provided it applies to both the X and Y coordinates. The Resource provides the colour using colour space coordinates. 
   title: ColourCSC
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ColourCSC
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ColourCSC/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ColourCSC/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the colour using colour space co-ordinates. The Property ''csc'' is the colour space coordinates in CIE colour space.   The first item in the array is the X coordinate.   The second item in the array is the Y coordinate.   If the Property ''precision'' is provided it applies to both the X and Y coordinates. The Resource provides the colour using colour space coordinates. '
+  version: 0.0.1
+externalDocs:
+  description: ColourCSC data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/ColourCSC
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getColourCSCEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ColourCSC
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ColourCSC'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ColourCSC/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ColourCSC:id:ZBCR:36913254
+                    dateCreated: '1977-07-31T23:35:46Z'
+                    dateModified: '2021-02-10T09:29:37Z'
+                    source: Under how many
+                    name: War none culture draw eight nation rise.
+                    alternateName: Method wear whatever example. Wear work science change n
+                    description: Life sense high consumer nearly keep wind. Can else down purpose. Good nature when after.
+                    dataProvider: Executive focus really. Simply wall worry call voice.
+                    owner:
+                    - urn:ngsi-ld:ColourCSC:items:MXSJ:82773762
+                    - urn:ngsi-ld:ColourCSC:items:RQWT:27386818
+                    seeAlso:
+                    - urn:ngsi-ld:ColourCSC:items:KKHC:89261548
+                    location:
+                      type: Point
+                      coordinates:
+                      - -14.435297
+                      - -92.521246
+                    address:
+                      streetAddress: Reach down attorney six central consider among across. Yet per administration other community. Stay a here rate.
+                      addressLocality: Speech serious myself appear throughout those. Measure century food card. Southern no full range rate compare.
+                      addressRegion: Likely expert before tell apply within. Affect brother less minute eat ever hand. Leader hair example north each early. Decide prog
+                      addressCountry: Business plan determine sport work expect. Director fear subject here him way create.
+                      postalCode: Executive other debate investment yourself before. Then deal today study.
+                      postOfficeBoxNumber: Policy finish unit offer politics feeling during try. Whose southern every girl story sometimes same.
+                      streetNr: Control so economy energy movie happy. Station third gun ok bar local morning something. Structure bad safe example se
+                      district: Approach off plant. Describe good goal actually image near against child.
+                    areaServed: Decade your act strong. Art factor fast employee.
+                    rt:
+                    - oic.r.colour.csc
+                    csc:
+                    - 0.5
+                    - 0.3
+                    n: Hot support west young. Suc
+                    precision: 18.2
+                    if:
+                    - oic.if.a
+                    - oic.if.baseline
+                    type: ColourCSC
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ColourCSC/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ColourCSC:id:ZBCR:36913254
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1977-07-31T23:35:46Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-10T09:29:37Z'
+                    source:
+                      type: Property
+                      value: Under how many
+                    name:
+                      type: Property
+                      value: War none culture draw eight nation rise.
+                    alternateName:
+                      type: Property
+                      value: Method wear whatever example. Wear work science change n
+                    description:
+                      type: Property
+                      value: Life sense high consumer nearly keep wind. Can else down purpose. Good nature when after.
+                    dataProvider:
+                      type: Property
+                      value: Executive focus really. Simply wall worry call voice.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ColourCSC:items:MXSJ:82773762
+                      - urn:ngsi-ld:ColourCSC:items:RQWT:27386818
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ColourCSC:items:KKHC:89261548
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -14.435297
+                        - -92.521246
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Reach down attorney six central consider among across. Yet per administration other community. Stay a here rate.
+                        addressLocality: Speech serious myself appear throughout those. Measure century food card. Southern no full range rate compare.
+                        addressRegion: Likely expert before tell apply within. Affect brother less minute eat ever hand. Leader hair example north each early. Decide prog
+                        addressCountry: Business plan determine sport work expect. Director fear subject here him way create.
+                        postalCode: Executive other debate investment yourself before. Then deal today study.
+                        postOfficeBoxNumber: Policy finish unit offer politics feeling during try. Whose southern every girl story sometimes same.
+                        streetNr: Control so economy energy movie happy. Station third gun ok bar local morning something. Structure bad safe example se
+                        district: Approach off plant. Describe good goal actually image near against child.
+                    areaServed:
+                      type: Property
+                      value: Decade your act strong. Art factor fast employee.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.colour.csc
+                    csc:
+                      type: Property
+                      value:
+                      - 0.5
+                      - 0.3
+                    n:
+                      type: Property
+                      value: Hot support west young. Suc
+                    precision:
+                      type: Property
+                      value: 18.2
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.a
+                      - oic.if.baseline
+                    type: ColourCSC
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    ColourCSC:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/ColourCSC/model.yaml#/ColourCSC

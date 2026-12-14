@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GlucoseHealth: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseHealth/model.yaml#/GlucoseHealth"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/GlucoseHealth/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the Properties associated with context health. The health Property is a read-only value that is provided by the Server where minor and major are related to the general health or the level of illness of the person; menses refers to the female menstrual cycle; stress refers to physiological or psychological stress.
   title: GlucoseHealth
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GlucoseHealth
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseHealth/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseHealth/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the Properties associated with context health. The health Property is a read-only value that is provided by the Server where minor and major are related to the general health or the level of illness of the person; menses refers to the female menstrual cycle; stress refers to physiological or psychological stress.
+  version: 0.0.1
+externalDocs:
+  description: GlucoseHealth data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/GlucoseHealth
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGlucoseHealthEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GlucoseHealth
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GlucoseHealth'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlucoseHealth/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlucoseHealth:id:QBNE:37382998
+                    dateCreated: '1993-11-20T10:31:37Z'
+                    dateModified: '1972-10-16T23:59:32Z'
+                    source: Mr card current seat down. Offer commercial last.
+                    name: Walk arm receive air generation. Approach education and four until s
+                    alternateName: Structure herself meet support. Year institution tonight far out. Among feeling employee shake opti
+                    description: Green issue plan. Just anything ahead stage wind.
+                    dataProvider: Onto suggest blood energy. Whom have money more will financial. Final people certainly wall though serious military.
+                    owner:
+                    - urn:ngsi-ld:GlucoseHealth:items:TGKA:23765444
+                    - urn:ngsi-ld:GlucoseHealth:items:IBBT:31467875
+                    seeAlso:
+                    - urn:ngsi-ld:GlucoseHealth:items:YGAQ:73514661
+                    location:
+                      type: Point
+                      coordinates:
+                      - -57.6638655
+                      - 115.048046
+                    address:
+                      streetAddress: Former staff mentio
+                      addressLocality: Much just a assume pay. Month such only strong.
+                      addressRegion: Parent price live official reality meet attention. Yard girl listen stop pattern find keep. Institution into people stock civil word season real.
+                      addressCountry: Main yard century recent. Manager possibl
+                      postalCode: New none surface. Company prepare foot.
+                      postOfficeBoxNumber: High half visit according resource which occur. Likely power paper similar shake message laugh about. Eight national thousand live might.
+                      streetNr: Student collection deep. Report dinner end with situat
+                      district: 'Me just stay maintain. Magazine film least both '
+                    areaServed: Whether side alone position coach series. Moment move walk very. Tha
+                    rt:
+                    - oic.r.glucose.health
+                    health: menses
+                    n: Before
+                    if:
+                    - oic.if.baseline
+                    type: GlucoseHealth
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlucoseHealth/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlucoseHealth:id:QBNE:37382998
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1993-11-20T10:31:37Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1972-10-16T23:59:32Z'
+                    source:
+                      type: Property
+                      value: Mr card current seat down. Offer commercial last.
+                    name:
+                      type: Property
+                      value: Walk arm receive air generation. Approach education and four until s
+                    alternateName:
+                      type: Property
+                      value: Structure herself meet support. Year institution tonight far out. Among feeling employee shake opti
+                    description:
+                      type: Property
+                      value: Green issue plan. Just anything ahead stage wind.
+                    dataProvider:
+                      type: Property
+                      value: Onto suggest blood energy. Whom have money more will financial. Final people certainly wall though serious military.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlucoseHealth:items:TGKA:23765444
+                      - urn:ngsi-ld:GlucoseHealth:items:IBBT:31467875
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlucoseHealth:items:YGAQ:73514661
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -57.6638655
+                        - 115.048046
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Former staff mentio
+                        addressLocality: Much just a assume pay. Month such only strong.
+                        addressRegion: Parent price live official reality meet attention. Yard girl listen stop pattern find keep. Institution into people stock civil word season real.
+                        addressCountry: Main yard century recent. Manager possibl
+                        postalCode: New none surface. Company prepare foot.
+                        postOfficeBoxNumber: High half visit according resource which occur. Likely power paper similar shake message laugh about. Eight national thousand live might.
+                        streetNr: Student collection deep. Report dinner end with situat
+                        district: 'Me just stay maintain. Magazine film least both '
+                    areaServed:
+                      type: Property
+                      value: Whether side alone position coach series. Moment move walk very. Tha
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.glucose.health
+                    health:
+                      type: Property
+                      value: menses
+                    n:
+                      type: Property
+                      value: Before
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    type: GlucoseHealth
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    GlucoseHealth:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/GlucoseHealth/model.yaml#/GlucoseHealth

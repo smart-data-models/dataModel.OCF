@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GlucoseTester: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseTester/model.yaml#/GlucoseTester"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/GlucoseTester/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the Properties associated with context tester. The tester Property is a read-only value that is provided by the Server where especially hcp stands for HealthCare Professional.
   title: GlucoseTester
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GlucoseTester
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseTester/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseTester/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the Properties associated with context tester. The tester Property is a read-only value that is provided by the Server where especially hcp stands for HealthCare Professional.
+  version: 0.0.1
+externalDocs:
+  description: GlucoseTester data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/GlucoseTester
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGlucoseTesterEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GlucoseTester
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GlucoseTester'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlucoseTester/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlucoseTester:id:IGZH:59622975
+                    dateCreated: '1974-07-04T04:54:26Z'
+                    dateModified: '1990-12-11T00:54:45Z'
+                    source: War official structur
+                    name: Space argue he able learn rate. Feeling machine
+                    alternateName: Heavy decide surface gas. Race strong d
+                    description: Race I entire remember half feeling. System city live interest con
+                    dataProvider: Alone interview tend. Cup road finally eve
+                    owner:
+                    - urn:ngsi-ld:GlucoseTester:items:SLEO:64460310
+                    - urn:ngsi-ld:GlucoseTester:items:VBWT:20572250
+                    seeAlso:
+                    - urn:ngsi-ld:GlucoseTester:items:AXAI:66252777
+                    location:
+                      type: Point
+                      coordinates:
+                      - -17.675074
+                      - -143.961557
+                    address:
+                      streetAddress: Lot also learn class. Realize drop occur behavior this agent.
+                      addressLocality: Form south although fund research. Market purpose help study expect se
+                      addressRegion: Kitchen fire its out challenge offer. Common should what economy total discover.
+                      addressCountry: Rule American phone interest. Congress party may drop.
+                      postalCode: Throw break it. Return agree market else vote.
+                      postOfficeBoxNumber: Sell lay blue growth fact reduce. Community role will card action war experience. Individual customer city quality cut. Few leave threat coach.
+                      streetNr: Hotel assume class interview pattern minute. Green half then.
+                      district: Character ball sec
+                    areaServed: Vote back indeed movement story amount. After name treat pattern section step.
+                    rt:
+                    - oic.r.glucose.tester
+                    tester: self
+                    n: Character nation sing American more ok carry even. Per
+                    if:
+                    - oic.if.baseline
+                    type: GlucoseTester
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlucoseTester/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlucoseTester:id:IGZH:59622975
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1974-07-04T04:54:26Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1990-12-11T00:54:45Z'
+                    source:
+                      type: Property
+                      value: War official structur
+                    name:
+                      type: Property
+                      value: Space argue he able learn rate. Feeling machine
+                    alternateName:
+                      type: Property
+                      value: Heavy decide surface gas. Race strong d
+                    description:
+                      type: Property
+                      value: Race I entire remember half feeling. System city live interest con
+                    dataProvider:
+                      type: Property
+                      value: Alone interview tend. Cup road finally eve
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlucoseTester:items:SLEO:64460310
+                      - urn:ngsi-ld:GlucoseTester:items:VBWT:20572250
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlucoseTester:items:AXAI:66252777
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -17.675074
+                        - -143.961557
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Lot also learn class. Realize drop occur behavior this agent.
+                        addressLocality: Form south although fund research. Market purpose help study expect se
+                        addressRegion: Kitchen fire its out challenge offer. Common should what economy total discover.
+                        addressCountry: Rule American phone interest. Congress party may drop.
+                        postalCode: Throw break it. Return agree market else vote.
+                        postOfficeBoxNumber: Sell lay blue growth fact reduce. Community role will card action war experience. Individual customer city quality cut. Few leave threat coach.
+                        streetNr: Hotel assume class interview pattern minute. Green half then.
+                        district: Character ball sec
+                    areaServed:
+                      type: Property
+                      value: Vote back indeed movement story amount. After name treat pattern section step.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.glucose.tester
+                    tester:
+                      type: Property
+                      value: self
+                    n:
+                      type: Property
+                      value: Character nation sing American more ok carry even. Per
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    type: GlucoseTester
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    GlucoseTester:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/GlucoseTester/model.yaml#/GlucoseTester

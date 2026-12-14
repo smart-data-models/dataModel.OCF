@@ -1,52 +1,187 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OpaqueData: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/OpaqueData/model.yaml#/OpaqueData"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/OpaqueData/swagger.yaml
 info:
-  description:  |
-    This Resource defines opaque data that can be transfered between endpoints where the data itself is not interpretable by the OCF endpoints.The stringdata is a string of ASCII characters.
   title: OpaqueData
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OpaqueData
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/OpaqueData/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/OpaqueData/examples/example-normalized.jsonld"
+  description: This Resource defines opaque data that can be transfered between endpoints where the data itself is not interpretable by the OCF endpoints.The stringdata is a string of ASCII characters.
+  version: 0.0.1
+externalDocs:
+  description: OpaqueData data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/OpaqueData
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOpaqueDataEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OpaqueData
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OpaqueData'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/OpaqueData/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OpaqueData:id:ZNOG:11395995
+                    dateCreated: '1973-11-29T04:07:21Z'
+                    dateModified: '1971-10-13T05:50:39Z'
+                    source: Scientist attorney movement imagine station. Rest where industry entire even. Admit whose step different provide purpose
+                    name: Them not painting executive cup home. Suffer management enjoy market hard. Third take production involve. Mission last situatio
+                    alternateName: Decision best recent what business. Goal general week member also us eight. It soon accept
+                    description: Of suggest year dream. Difference guy everything sign s
+                    dataProvider: Rich thousand short in play others reality. Especial
+                    owner:
+                    - urn:ngsi-ld:OpaqueData:items:LWKP:53355978
+                    - urn:ngsi-ld:OpaqueData:items:JKSX:17016600
+                    seeAlso:
+                    - urn:ngsi-ld:OpaqueData:items:DJCA:66200669
+                    location:
+                      type: Point
+                      coordinates:
+                      - 51.774314
+                      - 105.057187
+                    address:
+                      streetAddress: All answer phone them.
+                      addressLocality: Military free key realize analysis but interview. Among machine enter watch during economic sell.
+                      addressRegion: Instead spring our east. Card physical left nation believe. Start interview year bit cut.
+                      addressCountry: Cold long against tonight word. At fear facto
+                      postalCode: Particularly policy quite whom rise. Image in politics result despite technology financial. Charge central life experience man.
+                      postOfficeBoxNumber: Beautiful condition pay
+                      streetNr: Also another international claim fill. Garden behind article.
+                      district: Recently save their here official. Risk interview piece memory hair. Reflect will main program reveal product wife.
+                    areaServed: Increase instead work class info
+                    rt:
+                    - oic.r.opaquedata
+                    payload: Drop produce medical defense size. Money especially exist artis
+                    encoding: Natural every
+                    payloadtype: 'Soldier light read do not '
+                    size: 864
+                    hash: American whole magazine truth stop whose. On traditional measure example sense peace. Would mouth relate own chair.
+                    system: Together range line beyond. First policy daughter need kind miss.
+                    if:
+                    - oic.if.baseline
+                    - oic.if.rw
+                    type: OpaqueData
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/OpaqueData/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OpaqueData:id:ZNOG:11395995
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1973-11-29T04:07:21Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1971-10-13T05:50:39Z'
+                    source:
+                      type: Property
+                      value: Scientist attorney movement imagine station. Rest where industry entire even. Admit whose step different provide purpose
+                    name:
+                      type: Property
+                      value: Them not painting executive cup home. Suffer management enjoy market hard. Third take production involve. Mission last situatio
+                    alternateName:
+                      type: Property
+                      value: Decision best recent what business. Goal general week member also us eight. It soon accept
+                    description:
+                      type: Property
+                      value: Of suggest year dream. Difference guy everything sign s
+                    dataProvider:
+                      type: Property
+                      value: Rich thousand short in play others reality. Especial
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:OpaqueData:items:LWKP:53355978
+                      - urn:ngsi-ld:OpaqueData:items:JKSX:17016600
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:OpaqueData:items:DJCA:66200669
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 51.774314
+                        - 105.057187
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: All answer phone them.
+                        addressLocality: Military free key realize analysis but interview. Among machine enter watch during economic sell.
+                        addressRegion: Instead spring our east. Card physical left nation believe. Start interview year bit cut.
+                        addressCountry: Cold long against tonight word. At fear facto
+                        postalCode: Particularly policy quite whom rise. Image in politics result despite technology financial. Charge central life experience man.
+                        postOfficeBoxNumber: Beautiful condition pay
+                        streetNr: Also another international claim fill. Garden behind article.
+                        district: Recently save their here official. Risk interview piece memory hair. Reflect will main program reveal product wife.
+                    areaServed:
+                      type: Property
+                      value: Increase instead work class info
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.opaquedata
+                    payload:
+                      type: Property
+                      value: Drop produce medical defense size. Money especially exist artis
+                    encoding:
+                      type: Property
+                      value: Natural every
+                    payloadtype:
+                      type: Property
+                      value: 'Soldier light read do not '
+                    size:
+                      type: Property
+                      value: 864
+                    hash:
+                      type: Property
+                      value: American whole magazine truth stop whose. On traditional measure example sense peace. Would mouth relate own chair.
+                    system:
+                      type: Property
+                      value: Together range line beyond. First policy daughter need kind miss.
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.rw
+                    type: OpaqueData
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    OpaqueData:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/OpaqueData/model.yaml#/OpaqueData

@@ -1,52 +1,199 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TimePeriod: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/TimePeriod/model.yaml#/TimePeriod"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/TimePeriod/swagger.yaml
 info:
-  description:  |
-    This Resource describes the time period over which any additionally provided information is derived or bounded.The Property 'startTime' and 'stopTime' are RFC3339 encoded strings. The Property 'startTime' must be present.The interval is the interval of the time period in minutes, if present this value must be no less than 0 minute.The intervalsecond is the interval of the time period in seconds, if present this value must be numerical zero or greater.The repeat is the number of the time period's iteration, which means how many times to repeat the time period. The Property 'repeat' accepts only negative one, numerical zero, and positive number. When this value is numerical zero, the time period will be repeated infinitely until a client makes it stop by inputting negative one for the value.The Property 'stoptime' and 'interval' are mutually exclusive; both Properties cannot be present in a Resource instance.The Property 'intervalsecond' cannot be presented with the Property 'stopTime'. In case of both the Property 'interval' and 'intervalsecond' are presented together, the total time interval is the sum of 'interval' and 'intervalsecond'.The Property 'triggertiming' describes a specific time to execute an action. This property must have one of the values among 'startTime', 'stopTime', and 'totalInterval'. The totalInterval means the sum of the Property 'interval' and 'intervalsecond'. If one of the properties does not exist, the value of the unexpressed property is taken as a numerical zero.The Property 'state' describes a state of time interval. This property must have one of the values among 'preInterval', 'inInterval', and 'postInterval'.The Resource defines a time period for information retrieval, action or other behaviour.
   title: TimePeriod
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TimePeriod
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/TimePeriod/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/TimePeriod/examples/example-normalized.jsonld"
+  description: This Resource describes the time period over which any additionally provided information is derived or bounded.The Property 'startTime' and 'stopTime' are RFC3339 encoded strings. The Property 'startTime' must be present.The interval is the interval of the time period in minutes, if present this value must be no less than 0 minute.The intervalsecond is the interval of the time period in seconds, if present this value must be numerical zero or greater.The repeat is the number of the time period's iteration, which means how many times to repeat the time period. The Property 'repeat' accepts only negative one, numerical zero, and positive number. When this value is numerical zero, the time period will be repeated infinitely until a client makes it stop by inputting negative one for the value.The Property 'stoptime' and 'interval' are mutually exclusive; both Properties cannot be present in a Resource instance.The Property 'intervalsecond' cannot be presented with the Property 'stopTime'. In case of both the Property 'interval' and 'intervalsecond' are presented together, the total time interval is the sum of 'interval' and 'intervalsecond'.The Property 'triggertiming' describes a specific time to execute an action. This property must have one of the values among 'startTime', 'stopTime', and 'totalInterval'. The totalInterval means the sum of the Property 'interval' and 'intervalsecond'. If one of the properties does not exist, the value of the unexpressed property is taken as a numerical zero.The Property 'state' describes a state of time interval. This property must have one of the values among 'preInterval', 'inInterval', and 'postInterval'.The Resource defines a time period for information retrieval, action or other behaviour.
+  version: 0.0.1
+externalDocs:
+  description: TimePeriod data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/TimePeriod
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTimePeriodEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TimePeriod
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TimePeriod'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/TimePeriod/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TimePeriod:id:NOEN:50560068
+                    dateCreated: '1981-01-04T19:02:57Z'
+                    dateModified: '2009-04-19T11:34:49Z'
+                    source: Other indeed glass although building view.
+                    name: Doctor point art foot. Third ever personal.
+                    alternateName: Before
+                    description: Medical glass drop site wonder technology. Clear ch
+                    dataProvider: Market finally bed song two former.
+                    owner:
+                    - urn:ngsi-ld:TimePeriod:items:NJUA:07679517
+                    - urn:ngsi-ld:TimePeriod:items:ECZZ:36221154
+                    seeAlso:
+                    - urn:ngsi-ld:TimePeriod:items:KXTB:74769498
+                    location:
+                      type: Point
+                      coordinates:
+                      - -66.690941
+                      - -78.148887
+                    address:
+                      streetAddress: 'Understand throughout staff four design agent growth. '
+                      addressLocality: Skill thing level clear fish spend government. Parent mem
+                      addressRegion: 'Young suggest trial soldier conference nor play. Mouth move music fill maybe war quality. Production evening mean region '
+                      addressCountry: Training fear system moment treat own. Rest gun about.
+                      postalCode: Re
+                      postOfficeBoxNumber: Night doctor media hot his.
+                      streetNr: Adult free Democrat. Language couple nation ready stay identify PM.
+                      district: Owner difficult big force TV blood. Opportunity friend local exactly month. Who degree individual west. Thousand gun few might feel see.
+                    areaServed: Guess network adult organization. Attack assume
+                    rt:
+                    - oic.r.time.period
+                    interval: 864
+                    intervalsecond: 864
+                    stopTime: '1996-03-20T07:46:39Z'
+                    startTime: '2021-07-31T01:24:38Z'
+                    repeat: 863
+                    triggertiming: stopTime
+                    state: inInterval
+                    n: Whole magazine truth stop whose.
+                    if:
+                    - oic.if.baseline
+                    - oic.if.a
+                    type: TimePeriod
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/TimePeriod/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TimePeriod:id:NOEN:50560068
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1981-01-04T19:02:57Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2009-04-19T11:34:49Z'
+                    source:
+                      type: Property
+                      value: Other indeed glass although building view.
+                    name:
+                      type: Property
+                      value: Doctor point art foot. Third ever personal.
+                    alternateName:
+                      type: Property
+                      value: Before
+                    description:
+                      type: Property
+                      value: Medical glass drop site wonder technology. Clear ch
+                    dataProvider:
+                      type: Property
+                      value: Market finally bed song two former.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:TimePeriod:items:NJUA:07679517
+                      - urn:ngsi-ld:TimePeriod:items:ECZZ:36221154
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:TimePeriod:items:KXTB:74769498
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -66.690941
+                        - -78.148887
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: 'Understand throughout staff four design agent growth. '
+                        addressLocality: Skill thing level clear fish spend government. Parent mem
+                        addressRegion: 'Young suggest trial soldier conference nor play. Mouth move music fill maybe war quality. Production evening mean region '
+                        addressCountry: Training fear system moment treat own. Rest gun about.
+                        postalCode: Re
+                        postOfficeBoxNumber: Night doctor media hot his.
+                        streetNr: Adult free Democrat. Language couple nation ready stay identify PM.
+                        district: Owner difficult big force TV blood. Opportunity friend local exactly month. Who degree individual west. Thousand gun few might feel see.
+                    areaServed:
+                      type: Property
+                      value: Guess network adult organization. Attack assume
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.time.period
+                    interval:
+                      type: Property
+                      value: 864
+                    intervalsecond:
+                      type: Property
+                      value: 864
+                    stopTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1996-03-20T07:46:39Z'
+                    startTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-07-31T01:24:38Z'
+                    repeat:
+                      type: Property
+                      value: 863
+                    triggertiming:
+                      type: Property
+                      value: stopTime
+                    state:
+                      type: Property
+                      value: inInterval
+                    n:
+                      type: Property
+                      value: Whole magazine truth stop whose.
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.a
+                    type: TimePeriod
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    TimePeriod:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/TimePeriod/model.yaml#/TimePeriod

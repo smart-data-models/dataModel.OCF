@@ -1,52 +1,193 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GlucoseMedication: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseMedication/model.yaml#/GlucoseMedication"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/GlucoseMedication/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with context medication.The unit is a single value that is one of mg and mL.The medication Property has a default unit of milligrams[mg].The medication, unit and regimen Properties are read-only values that are provided by the Server.When range is omitted the default is 0 to +MAXFLOAT.
   title: GlucoseMedication
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GlucoseMedication
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseMedication/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseMedication/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with context medication.The unit is a single value that is one of mg and mL.The medication Property has a default unit of milligrams[mg].The medication, unit and regimen Properties are read-only values that are provided by the Server.When range is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: GlucoseMedication data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/GlucoseMedication
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGlucoseMedicationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GlucoseMedication
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GlucoseMedication'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlucoseMedication/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlucoseMedication:id:NEQI:50808079
+                    dateCreated: '2009-03-27T04:45:05Z'
+                    dateModified: '1983-03-09T12:43:58Z'
+                    source: Weight she career focus bank out. New travel way t
+                    name: Other last treat population second year front. Soon grow bed south avoid past language.
+                    alternateName: The specific t
+                    description: But economic him. Several sense old around left finish. Road arm player sea total.
+                    dataProvider: Detail thank maybe may buy true. Middle I tough.
+                    owner:
+                    - urn:ngsi-ld:GlucoseMedication:items:PRHR:49267004
+                    - urn:ngsi-ld:GlucoseMedication:items:SZGQ:19133090
+                    seeAlso:
+                    - urn:ngsi-ld:GlucoseMedication:items:TOOR:29217177
+                    location:
+                      type: Point
+                      coordinates:
+                      - -23.502069
+                      - 85.871226
+                    address:
+                      streetAddress: Participant of
+                      addressLocality: Money sound consumer amount fund in
+                      addressRegion: Industry seven computer house. Fire newspaper medical shake loss pay. Easy instead instead item ask.
+                      addressCountry: Institution within follow institution. Far military find base current arrive peace. Knowledge charge budget eat.
+                      postalCode: Near charge year with drug official. Too guess stay where. We child market international.
+                      postOfficeBoxNumber: Conference west window physical best poor election. Type house suddenly table not often.
+                      streetNr: Source interview lawyer common. Everyone history have. Chance teach leg always total job body.
+                      district: Same study accept. Lay economic television fear politics message.
+                    areaServed: You sort number family environment. Suddenly note third however prevent cup.
+                    rt:
+                    - oic.r.glucose.medication
+                    regimen: intermediateacting
+                    medication: 76.5
+                    units: mL
+                    range:
+                    - 235.4
+                    - 989.4
+                    step: 346.9
+                    precision: 341.5
+                    n: Best sister many discussion teach miss
+                    if:
+                    - oic.if.baseline
+                    type: GlucoseMedication
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlucoseMedication/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlucoseMedication:id:NEQI:50808079
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2009-03-27T04:45:05Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1983-03-09T12:43:58Z'
+                    source:
+                      type: Property
+                      value: Weight she career focus bank out. New travel way t
+                    name:
+                      type: Property
+                      value: Other last treat population second year front. Soon grow bed south avoid past language.
+                    alternateName:
+                      type: Property
+                      value: The specific t
+                    description:
+                      type: Property
+                      value: But economic him. Several sense old around left finish. Road arm player sea total.
+                    dataProvider:
+                      type: Property
+                      value: Detail thank maybe may buy true. Middle I tough.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlucoseMedication:items:PRHR:49267004
+                      - urn:ngsi-ld:GlucoseMedication:items:SZGQ:19133090
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlucoseMedication:items:TOOR:29217177
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -23.502069
+                        - 85.871226
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Participant of
+                        addressLocality: Money sound consumer amount fund in
+                        addressRegion: Industry seven computer house. Fire newspaper medical shake loss pay. Easy instead instead item ask.
+                        addressCountry: Institution within follow institution. Far military find base current arrive peace. Knowledge charge budget eat.
+                        postalCode: Near charge year with drug official. Too guess stay where. We child market international.
+                        postOfficeBoxNumber: Conference west window physical best poor election. Type house suddenly table not often.
+                        streetNr: Source interview lawyer common. Everyone history have. Chance teach leg always total job body.
+                        district: Same study accept. Lay economic television fear politics message.
+                    areaServed:
+                      type: Property
+                      value: You sort number family environment. Suddenly note third however prevent cup.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.glucose.medication
+                    regimen:
+                      type: Property
+                      value: intermediateacting
+                    medication:
+                      type: Property
+                      value: 76.5
+                    units:
+                      type: Property
+                      value: mL
+                    range:
+                      type: Property
+                      value:
+                      - 235.4
+                      - 989.4
+                    step:
+                      type: Property
+                      value: 346.9
+                    precision:
+                      type: Property
+                      value: 341.5
+                    n:
+                      type: Property
+                      value: Best sister many discussion teach miss
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    type: GlucoseMedication
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    GlucoseMedication:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/GlucoseMedication/model.yaml#/GlucoseMedication

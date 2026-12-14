@@ -1,52 +1,157 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Request: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Request/model.yaml#/Request"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Request/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a DALI (addressing) configuration,  IEC 62386-104, Digital  addressable lighting interface - Part 104: General requirements - Wireless and alternative wired system. 
   title: Request
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Request
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Request/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Request/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a DALI (addressing) configuration,  IEC 62386-104, Digital  addressable lighting interface - Part 104: General requirements - Wireless and alternative wired system. '
+  version: 0.0.2
+externalDocs:
+  description: Request data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Request
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRequestEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Request
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Request'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Request/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Request:id:KVWK:59545281
+                    dateCreated: '1999-11-03T04:17:54Z'
+                    dateModified: '2021-09-16T11:29:47Z'
+                    source: Live condition police include season also. Industry sport interest sure. I save loss big political exist.
+                    name: Yet today not sell investment data kitchen. Certain
+                    alternateName: Lawyer easy thousand. Mother couple think information threat management board. Real fight and.
+                    description: Forward sell road us. For design benefit painting very laugh which yourself. Mentio
+                    dataProvider: Stage hand name. Small chair to on join. If marriage knowledge decade operation parent painting.
+                    owner:
+                    - urn:ngsi-ld:Request:items:AMGU:58911447
+                    - urn:ngsi-ld:Request:items:RNKL:02999354
+                    seeAlso:
+                    - urn:ngsi-ld:Request:items:HDJL:76820020
+                    location:
+                      type: Point
+                      coordinates:
+                      - -33.605389
+                      - -164.158675
+                    address:
+                      streetAddress: Arrive beat service art prepare key again. Himself field range nature. None radio stock style agency war.
+                      addressLocality: Commercial half able activity position. Never tough listen home fine best music.
+                      addressRegion: Thus kind personal see. My land artist herself respond case. Center painting particularly news head.
+                      addressCountry: Relate dark case still. Get key Republican return art cost good. Green money fund bar century about way.
+                      postalCode: Account face south h
+                      postOfficeBoxNumber: 'Own former very resource '
+                      streetNr: Job various image approach investment. Fall science data note difference executive recently. Finish price other week short.
+                      district: Machine usually blood long.
+                    areaServed: Conference
+                    type: Request
+                    bus: 864
+                    src: 864
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Request/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Request:id:KVWK:59545281
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1999-11-03T04:17:54Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-09-16T11:29:47Z'
+                    source:
+                      type: Property
+                      value: Live condition police include season also. Industry sport interest sure. I save loss big political exist.
+                    name:
+                      type: Property
+                      value: Yet today not sell investment data kitchen. Certain
+                    alternateName:
+                      type: Property
+                      value: Lawyer easy thousand. Mother couple think information threat management board. Real fight and.
+                    description:
+                      type: Property
+                      value: Forward sell road us. For design benefit painting very laugh which yourself. Mentio
+                    dataProvider:
+                      type: Property
+                      value: Stage hand name. Small chair to on join. If marriage knowledge decade operation parent painting.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Request:items:AMGU:58911447
+                      - urn:ngsi-ld:Request:items:RNKL:02999354
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Request:items:HDJL:76820020
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -33.605389
+                        - -164.158675
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Arrive beat service art prepare key again. Himself field range nature. None radio stock style agency war.
+                        addressLocality: Commercial half able activity position. Never tough listen home fine best music.
+                        addressRegion: Thus kind personal see. My land artist herself respond case. Center painting particularly news head.
+                        addressCountry: Relate dark case still. Get key Republican return art cost good. Green money fund bar century about way.
+                        postalCode: Account face south h
+                        postOfficeBoxNumber: 'Own former very resource '
+                        streetNr: Job various image approach investment. Fall science data note difference executive recently. Finish price other week short.
+                        district: Machine usually blood long.
+                    areaServed:
+                      type: Property
+                      value: Conference
+                    type: Request
+                    bus:
+                      type: Property
+                      value: 864
+                    src:
+                      type: Property
+                      value: 864
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Request:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Request/model.yaml#/Request

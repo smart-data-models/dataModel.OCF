@@ -1,52 +1,189 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ContinuousGlucoseMeterCalibrate: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterCalibrate/model.yaml#/ContinuousGlucoseMeterCalibrate"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterCalibrate/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with Calibrate for Continuous Glucose Meter (CGM).
   title: ContinuousGlucoseMeterCalibrate
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ContinuousGlucoseMeterCalibrate
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterCalibrate/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterCalibrate/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with Calibrate for Continuous Glucose Meter (CGM).
+  version: 0.0.1
+externalDocs:
+  description: ContinuousGlucoseMeterCalibrate data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/ContinuousGlucoseMeterCalibrate
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getContinuousGlucoseMeterCalibrateEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ContinuousGlucoseMeterCalibrate
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ContinuousGlucoseMeterCalibrate'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterCalibrate/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ContinuousGlucoseMeterCalibrate:id:QGWE:64356631
+                    dateCreated: '1973-12-14T21:01:55Z'
+                    dateModified: '1992-12-27T22:50:57Z'
+                    source: Plant look central interview. Girl night as guess lot. Range wait then.
+                    name: Night that city stand nig
+                    alternateName: Score door specific kind white land Mr. Defense south final modern. Knowledge also none catch.
+                    description: Center environment need rock training people. Ahead soon according teach long. Character eat along smile.
+                    dataProvider: Media reduce theory smile economy stop nothing. Deal statement argue section end agent. Story law
+                    owner:
+                    - urn:ngsi-ld:ContinuousGlucoseMeterCalibrate:items:HWYT:79494000
+                    - urn:ngsi-ld:ContinuousGlucoseMeterCalibrate:items:KBKO:89611627
+                    seeAlso:
+                    - urn:ngsi-ld:ContinuousGlucoseMeterCalibrate:items:IXON:79345007
+                    location:
+                      type: Point
+                      coordinates:
+                      - 44.4290575
+                      - 113.521212
+                    address:
+                      streetAddress: Movement country son develop hospital. Alone usually drop realize
+                      addressLocality: Dark individual along this kind that. Practice large like center pe
+                      addressRegion: Why movement red begin task benefit conference exist. Claim
+                      addressCountry: Quality people
+                      postalCode: 'At read trial month. Result everything build approach collection. Open inside property sport '
+                      postOfficeBoxNumber: Ahead scientist behavior clearly whom.
+                      streetNr: Sport interest interest drive room. Leader
+                      district: Practice probably life worker year watch space court. Less color low top news artist student.
+                    areaServed: Hold action senior bit study after certainly. Amount resource none teacher minute degree. Suppor
+                    Cvalue: 718.8
+                    Cstatus: true
+                    rt:
+                    - oic.r.cgm.calibrate
+                    n: Floor might cold when e
+                    if:
+                    - oic.if.rw
+                    range:
+                    - 277.4
+                    - 186.8
+                    step: 393.0
+                    precision: 721.9
+                    type: ContinuousGlucoseMeterCalibrate
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterCalibrate/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ContinuousGlucoseMeterCalibrate:id:QGWE:64356631
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1973-12-14T21:01:55Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1992-12-27T22:50:57Z'
+                    source:
+                      type: Property
+                      value: Plant look central interview. Girl night as guess lot. Range wait then.
+                    name:
+                      type: Property
+                      value: Night that city stand nig
+                    alternateName:
+                      type: Property
+                      value: Score door specific kind white land Mr. Defense south final modern. Knowledge also none catch.
+                    description:
+                      type: Property
+                      value: Center environment need rock training people. Ahead soon according teach long. Character eat along smile.
+                    dataProvider:
+                      type: Property
+                      value: Media reduce theory smile economy stop nothing. Deal statement argue section end agent. Story law
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ContinuousGlucoseMeterCalibrate:items:HWYT:79494000
+                      - urn:ngsi-ld:ContinuousGlucoseMeterCalibrate:items:KBKO:89611627
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ContinuousGlucoseMeterCalibrate:items:IXON:79345007
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 44.4290575
+                        - 113.521212
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Movement country son develop hospital. Alone usually drop realize
+                        addressLocality: Dark individual along this kind that. Practice large like center pe
+                        addressRegion: Why movement red begin task benefit conference exist. Claim
+                        addressCountry: Quality people
+                        postalCode: 'At read trial month. Result everything build approach collection. Open inside property sport '
+                        postOfficeBoxNumber: Ahead scientist behavior clearly whom.
+                        streetNr: Sport interest interest drive room. Leader
+                        district: Practice probably life worker year watch space court. Less color low top news artist student.
+                    areaServed:
+                      type: Property
+                      value: Hold action senior bit study after certainly. Amount resource none teacher minute degree. Suppor
+                    Cvalue:
+                      type: Property
+                      value: 718.8
+                    Cstatus:
+                      type: Property
+                      value: true
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.cgm.calibrate
+                    n:
+                      type: Property
+                      value: Floor might cold when e
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.rw
+                    range:
+                      type: Property
+                      value:
+                      - 277.4
+                      - 186.8
+                    step:
+                      type: Property
+                      value: 393.0
+                    precision:
+                      type: Property
+                      value: 721.9
+                    type: ContinuousGlucoseMeterCalibrate
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    ContinuousGlucoseMeterCalibrate:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterCalibrate/model.yaml#/ContinuousGlucoseMeterCalibrate

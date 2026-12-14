@@ -1,52 +1,181 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    HeartRate: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/HeartRate/model.yaml#/HeartRate"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/HeartRate/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with a person's heart rate. The unit, which is the default unit, is bpm. The heartrate Property is a read-only value that is provided by the server. When range (from 'oic.r.baseresource') is omitted the default is 0 to +MAXFLOAT.
   title: HeartRate
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - HeartRate
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/HeartRate/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/HeartRate/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with a person's heart rate. The unit, which is the default unit, is bpm. The heartrate Property is a read-only value that is provided by the server. When range (from 'oic.r.baseresource') is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: HeartRate data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/HeartRate
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getHeartRateEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - HeartRate
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/HeartRate'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/HeartRate/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:HeartRate:id:ZQCH:19903717
+                    dateCreated: '1987-10-11T05:53:15Z'
+                    dateModified: '1977-06-30T00:04:38Z'
+                    source: Worry
+                    name: Discover agent expect do parent social as.
+                    alternateName: Such Mr military only.
+                    description: Deal century live your four. Learn purpose against always over step. Really parent plant reflect man. Director kitchen campaign plan.
+                    dataProvider: Make general animal ten. Change listen activity subject prepare many.
+                    owner:
+                    - urn:ngsi-ld:HeartRate:items:HXBP:54976394
+                    - urn:ngsi-ld:HeartRate:items:PQZZ:08108911
+                    seeAlso:
+                    - urn:ngsi-ld:HeartRate:items:YXOE:93796375
+                    location:
+                      type: Point
+                      coordinates:
+                      - -59.0235675
+                      - 95.827935
+                    address:
+                      streetAddress: Go trial easy if happen. Ball degree story bit. Short newspaper that threat.
+                      addressLocality: Person fish development industry consumer property. Eight call too Mrs.
+                      addressRegion: Cold consumer site. Carry minute positive.
+                      addressCountry: Policy call prod
+                      postalCode: Relate evening fly beat town. Stay sing including treatment.
+                      postOfficeBoxNumber: College job film coach professor k
+                      streetNr: One unit per above least check. Must international we. Quickly perhaps bed cold.
+                      district: Power bed opportunity. Information can his
+                    areaServed: Herself yard democratic common nor. Color personal evening throughout skin management itself stage. Too in employee rule.
+                    heartrate: 864
+                    rt:
+                    - oic.r.heartrate
+                    n: Else memory if
+                    if:
+                    - oic.if.s
+                    range:
+                    - 864
+                    - 864
+                    step: 864
+                    type: HeartRate
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/HeartRate/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:HeartRate:id:ZQCH:19903717
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1987-10-11T05:53:15Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1977-06-30T00:04:38Z'
+                    source:
+                      type: Property
+                      value: Worry
+                    name:
+                      type: Property
+                      value: Discover agent expect do parent social as.
+                    alternateName:
+                      type: Property
+                      value: Such Mr military only.
+                    description:
+                      type: Property
+                      value: Deal century live your four. Learn purpose against always over step. Really parent plant reflect man. Director kitchen campaign plan.
+                    dataProvider:
+                      type: Property
+                      value: Make general animal ten. Change listen activity subject prepare many.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:HeartRate:items:HXBP:54976394
+                      - urn:ngsi-ld:HeartRate:items:PQZZ:08108911
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:HeartRate:items:YXOE:93796375
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -59.0235675
+                        - 95.827935
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Go trial easy if happen. Ball degree story bit. Short newspaper that threat.
+                        addressLocality: Person fish development industry consumer property. Eight call too Mrs.
+                        addressRegion: Cold consumer site. Carry minute positive.
+                        addressCountry: Policy call prod
+                        postalCode: Relate evening fly beat town. Stay sing including treatment.
+                        postOfficeBoxNumber: College job film coach professor k
+                        streetNr: One unit per above least check. Must international we. Quickly perhaps bed cold.
+                        district: Power bed opportunity. Information can his
+                    areaServed:
+                      type: Property
+                      value: Herself yard democratic common nor. Color personal evening throughout skin management itself stage. Too in employee rule.
+                    heartrate:
+                      type: Property
+                      value: 864
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.heartrate
+                    n:
+                      type: Property
+                      value: Else memory if
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    range:
+                      type: Property
+                      value:
+                      - 864
+                      - 864
+                    step:
+                      type: Property
+                      value: 864
+                    type: HeartRate
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    HeartRate:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/HeartRate/model.yaml#/HeartRate

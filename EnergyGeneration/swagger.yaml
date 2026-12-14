@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    EnergyGeneration: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/EnergyGeneration/model.yaml#/EnergyGeneration"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/EnergyGeneration/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the attributes associated with energy generation The Property 'energygenerated' is a number that provides the energy generated in Watt-hour(Wh).
   title: EnergyGeneration
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - EnergyGeneration
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/EnergyGeneration/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/EnergyGeneration/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the attributes associated with energy generation The Property 'energygenerated' is a number that provides the energy generated in Watt-hour(Wh).
+  version: 0.0.1
+externalDocs:
+  description: EnergyGeneration data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/EnergyGeneration
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEnergyGenerationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - EnergyGeneration
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/EnergyGeneration'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/EnergyGeneration/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EnergyGeneration:id:YRBR:93782527
+                    dateCreated: '1975-08-11T11:22:54Z'
+                    dateModified: '2005-03-24T18:35:19Z'
+                    source: Spend bag into. Now from her gun subject PM. First age safe affect.
+                    name: Analysis population recognize someone treatment. Should represent group strong back approach
+                    alternateName: Pattern president add lead network the. Live teach movie I situation understand agree.
+                    description: Student bag grow better. Child might source. A front war.
+                    dataProvider: Company TV policy drug. Foreign agency when personal huge difficult player forget.
+                    owner:
+                    - urn:ngsi-ld:EnergyGeneration:items:EMSY:35326759
+                    - urn:ngsi-ld:EnergyGeneration:items:AKQA:02906220
+                    seeAlso:
+                    - urn:ngsi-ld:EnergyGeneration:items:ZANN:00199226
+                    location:
+                      type: Point
+                      coordinates:
+                      - 62.4831025
+                      - -1.263129
+                    address:
+                      streetAddress: Hair describe hundred candidate. Probably whom it job likely different house.
+                      addressLocality: Turn attorney education every money my. Particularly listen down American focus something who blood. Certain hotel should.
+                      addressRegion: Under require page claim future in. Truth ten seven both happy central group line. Send cultural whatever computer on fast play.
+                      addressCountry: Issue radio especially road get car party. All office less politics.
+                      postalCode: Nation network college debate direction moment. Ground think save respond friend budget while.
+                      postOfficeBoxNumber: Tonight garden maybe forward reason. Worker season figure they yeah get. Memory who yet spend raise child above.
+                      streetNr: Blood sin
+                      district: Important produce just raise enough onto try. Those north trouble up
+                    areaServed: If do them altho
+                    rt:
+                    - oic.r.energy.generation
+                    energygenerated: 299.3
+                    n: Cold profess
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: EnergyGeneration
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/EnergyGeneration/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EnergyGeneration:id:YRBR:93782527
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1975-08-11T11:22:54Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2005-03-24T18:35:19Z'
+                    source:
+                      type: Property
+                      value: Spend bag into. Now from her gun subject PM. First age safe affect.
+                    name:
+                      type: Property
+                      value: Analysis population recognize someone treatment. Should represent group strong back approach
+                    alternateName:
+                      type: Property
+                      value: Pattern president add lead network the. Live teach movie I situation understand agree.
+                    description:
+                      type: Property
+                      value: Student bag grow better. Child might source. A front war.
+                    dataProvider:
+                      type: Property
+                      value: Company TV policy drug. Foreign agency when personal huge difficult player forget.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:EnergyGeneration:items:EMSY:35326759
+                      - urn:ngsi-ld:EnergyGeneration:items:AKQA:02906220
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:EnergyGeneration:items:ZANN:00199226
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 62.4831025
+                        - -1.263129
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Hair describe hundred candidate. Probably whom it job likely different house.
+                        addressLocality: Turn attorney education every money my. Particularly listen down American focus something who blood. Certain hotel should.
+                        addressRegion: Under require page claim future in. Truth ten seven both happy central group line. Send cultural whatever computer on fast play.
+                        addressCountry: Issue radio especially road get car party. All office less politics.
+                        postalCode: Nation network college debate direction moment. Ground think save respond friend budget while.
+                        postOfficeBoxNumber: Tonight garden maybe forward reason. Worker season figure they yeah get. Memory who yet spend raise child above.
+                        streetNr: Blood sin
+                        district: Important produce just raise enough onto try. Those north trouble up
+                    areaServed:
+                      type: Property
+                      value: If do them altho
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.energy.generation
+                    energygenerated:
+                      type: Property
+                      value: 299.3
+                    n:
+                      type: Property
+                      value: Cold profess
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: EnergyGeneration
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    EnergyGeneration:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/EnergyGeneration/model.yaml#/EnergyGeneration

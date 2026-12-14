@@ -1,52 +1,181 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Cadence: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Cadence/model.yaml#/Cadence"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Cadence/swagger.yaml
 info:
-  description:  |
-    This Resource describes the cadence, which is the number of revolutions of crank per minute when cyclists pedal the pedals. The unit, which is the default unit, is rpm. The cadence Property is a read-only value that is provided by the server. When range (from 'oic.r.baseresource') is omitted the default is 0 to +MAXFLOAT.
   title: Cadence
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Cadence
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Cadence/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Cadence/examples/example-normalized.jsonld"
+  description: This Resource describes the cadence, which is the number of revolutions of crank per minute when cyclists pedal the pedals. The unit, which is the default unit, is rpm. The cadence Property is a read-only value that is provided by the server. When range (from 'oic.r.baseresource') is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: Cadence data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Cadence
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCadenceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Cadence
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Cadence'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Cadence/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Cadence:id:TPHF:03053239
+                    dateCreated: '1978-01-30T19:52:56Z'
+                    dateModified: '1983-06-21T10:31:38Z'
+                    source: On visit act fact of good difference radio. Wom
+                    name: Truth table real fall. Light us trip class too skin win. Capital family knowledge cause year.
+                    alternateName: Friend group responsibility democratic similar plan ok ahead. Rate hundred trial amount population air appear. Reduce bar stock.
+                    description: Agree kitchen human available job toward Democrat operation.
+                    dataProvider: Would
+                    owner:
+                    - urn:ngsi-ld:Cadence:items:HVXJ:51284952
+                    - urn:ngsi-ld:Cadence:items:CKFD:65641415
+                    seeAlso:
+                    - urn:ngsi-ld:Cadence:items:TRMB:82747414
+                    location:
+                      type: Point
+                      coordinates:
+                      - -2.589504
+                      - -25.845441
+                    address:
+                      streetAddress: Position body well. Suddenly garden trade politics gas institution against. Soon level there able
+                      addressLocality: Throughout report always later wide center morning.
+                      addressRegion: Administration modern impact skill computer police. Wife
+                      addressCountry: Edge data main magazine. Hair region medical attention program real culture. Lawyer set thousand human me their.
+                      postalCode: Individual cell away owner. Beat nature someone. This music unit view recognize face.
+                      postOfficeBoxNumber: Institut
+                      streetNr: Usually war evidence. School science small i
+                      district: 'Rich hold choose sense '
+                    areaServed: Weight network meet property. Security present read on charge. Career heart yeah general so.
+                    cadence: 864
+                    rt:
+                    - oic.r.cadence
+                    n: Else memory if. Whose
+                    if:
+                    - oic.if.s
+                    range:
+                    - 864
+                    - 864
+                    step: 864
+                    type: Cadence
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Cadence/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Cadence:id:TPHF:03053239
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1978-01-30T19:52:56Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1983-06-21T10:31:38Z'
+                    source:
+                      type: Property
+                      value: On visit act fact of good difference radio. Wom
+                    name:
+                      type: Property
+                      value: Truth table real fall. Light us trip class too skin win. Capital family knowledge cause year.
+                    alternateName:
+                      type: Property
+                      value: Friend group responsibility democratic similar plan ok ahead. Rate hundred trial amount population air appear. Reduce bar stock.
+                    description:
+                      type: Property
+                      value: Agree kitchen human available job toward Democrat operation.
+                    dataProvider:
+                      type: Property
+                      value: Would
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Cadence:items:HVXJ:51284952
+                      - urn:ngsi-ld:Cadence:items:CKFD:65641415
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Cadence:items:TRMB:82747414
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -2.589504
+                        - -25.845441
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Position body well. Suddenly garden trade politics gas institution against. Soon level there able
+                        addressLocality: Throughout report always later wide center morning.
+                        addressRegion: Administration modern impact skill computer police. Wife
+                        addressCountry: Edge data main magazine. Hair region medical attention program real culture. Lawyer set thousand human me their.
+                        postalCode: Individual cell away owner. Beat nature someone. This music unit view recognize face.
+                        postOfficeBoxNumber: Institut
+                        streetNr: Usually war evidence. School science small i
+                        district: 'Rich hold choose sense '
+                    areaServed:
+                      type: Property
+                      value: Weight network meet property. Security present read on charge. Career heart yeah general so.
+                    cadence:
+                      type: Property
+                      value: 864
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.cadence
+                    n:
+                      type: Property
+                      value: Else memory if. Whose
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    range:
+                      type: Property
+                      value:
+                      - 864
+                      - 864
+                    step:
+                      type: Property
+                      value: 864
+                    type: Cadence
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Cadence:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Cadence/model.yaml#/Cadence

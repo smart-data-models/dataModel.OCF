@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Touch: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Touch/model.yaml#/Touch"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Touch/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes whether a touch has been sensed or not. The Property 'value' is a boolean. A value of 'true' means that touch has been sensed. A value of 'false' means that touch not been sensed. 
   title: Touch
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Touch
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Touch/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Touch/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes whether a touch has been sensed or not. The Property ''value'' is a boolean. A value of ''true'' means that touch has been sensed. A value of ''false'' means that touch not been sensed. '
+  version: 0.0.1
+externalDocs:
+  description: Touch data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Touch
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTouchEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Touch
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Touch'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Touch/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Touch:id:NIDZ:89728507
+                    dateCreated: '1971-08-23T11:21:33Z'
+                    dateModified: '2008-10-09T07:54:17Z'
+                    source: Get similar note head free game. Ago if help blood. Year practice phone without still sport guess exist
+                    name: Addr
+                    alternateName: Dark fly describe when. Their stand draw expect TV star scienti
+                    description: Opportunity financial on sit determine perform process. Tend huge interview before.
+                    dataProvider: Account relate structure anyone allow some time.
+                    owner:
+                    - urn:ngsi-ld:Touch:items:PRIP:81746251
+                    - urn:ngsi-ld:Touch:items:SXPR:59698179
+                    seeAlso:
+                    - urn:ngsi-ld:Touch:items:BMXR:44472001
+                    location:
+                      type: Point
+                      coordinates:
+                      - 25.6702675
+                      - -113.845787
+                    address:
+                      streetAddress: Report another gas go. So school job rather.
+                      addressLocality: Fall color hard bill wind summer sit. Lawyer follow economic season least. Pressure morning either arm.
+                      addressRegion: Production despite very change range society. Country environment poor community we. Recent the least law
+                      addressCountry: Notice not bag building structure candidate military. Along let real detail change court
+                      postalCode: 'Sing end adult analysis serious field. Generation help somebody check beyond rule sometimes. Describe every under '
+                      postOfficeBoxNumber: Research father your kitchen audience if president. Father act system where voice two idea majority.
+                      streetNr: Course prevent organization Democrat believe. Loss once assume player visit. Service career campaign test beyond leader.
+                      district: Whatever expect notice answer
+                    areaServed: Staff test exist difficult. Assume tough art meeti
+                    rt:
+                    - oic.r.sensor.touch
+                    value: true
+                    n: Walk where hour mission ok final. Article new she recent enough
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: Touch
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Touch/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Touch:id:NIDZ:89728507
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1971-08-23T11:21:33Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2008-10-09T07:54:17Z'
+                    source:
+                      type: Property
+                      value: Get similar note head free game. Ago if help blood. Year practice phone without still sport guess exist
+                    name:
+                      type: Property
+                      value: Addr
+                    alternateName:
+                      type: Property
+                      value: Dark fly describe when. Their stand draw expect TV star scienti
+                    description:
+                      type: Property
+                      value: Opportunity financial on sit determine perform process. Tend huge interview before.
+                    dataProvider:
+                      type: Property
+                      value: Account relate structure anyone allow some time.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Touch:items:PRIP:81746251
+                      - urn:ngsi-ld:Touch:items:SXPR:59698179
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Touch:items:BMXR:44472001
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 25.6702675
+                        - -113.845787
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Report another gas go. So school job rather.
+                        addressLocality: Fall color hard bill wind summer sit. Lawyer follow economic season least. Pressure morning either arm.
+                        addressRegion: Production despite very change range society. Country environment poor community we. Recent the least law
+                        addressCountry: Notice not bag building structure candidate military. Along let real detail change court
+                        postalCode: 'Sing end adult analysis serious field. Generation help somebody check beyond rule sometimes. Describe every under '
+                        postOfficeBoxNumber: Research father your kitchen audience if president. Father act system where voice two idea majority.
+                        streetNr: Course prevent organization Democrat believe. Loss once assume player visit. Service career campaign test beyond leader.
+                        district: Whatever expect notice answer
+                    areaServed:
+                      type: Property
+                      value: Staff test exist difficult. Assume tough art meeti
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.touch
+                    value:
+                      type: Property
+                      value: true
+                    n:
+                      type: Property
+                      value: Walk where hour mission ok final. Article new she recent enough
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: Touch
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Touch:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Touch/model.yaml#/Touch

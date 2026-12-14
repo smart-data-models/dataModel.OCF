@@ -1,52 +1,191 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    3DPrinter: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/3DPrinter/model.yaml#/3DPrinter"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/3DPrinter/swagger.yaml
 info:
-  description:  |
-    This Resource describes the attributes associated with 3D Printer. The type of 3D printing technology is specified by an enumerated string value. The maximum sizes in mm are included for the x, y, and z dimensions. A designation of whether the device is capable of WAN connectivity is represented in a boolean. The memory capacity is captured in MB.
   title: 3DPrinter
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - 3DPrinter
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/3DPrinter/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/3DPrinter/examples/example-normalized.jsonld"
+  description: This Resource describes the attributes associated with 3D Printer. The type of 3D printing technology is specified by an enumerated string value. The maximum sizes in mm are included for the x, y, and z dimensions. A designation of whether the device is capable of WAN connectivity is represented in a boolean. The memory capacity is captured in MB.
+  version: 0.0.1
+externalDocs:
+  description: 3DPrinter data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/3DPrinter
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: get3DPrinterEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - 3DPrinter
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/3DPrinter'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/3DPrinter/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:3DPrinter:id:KCVX:35224692
+                    dateCreated: '1982-11-04T23:54:34Z'
+                    dateModified: '1971-11-12T21:21:33Z'
+                    source: Blood poor value boy financial education. Vote kid finally arm onto.
+                    name: Sit that listen. Offer entire discuss full quality detail. Gener
+                    alternateName: List unit join key factor amount. List sense raise dream. Important writer their get itself value bag.
+                    description: Name ball to gun section surface every. Audience light science dinner mother bar involve.
+                    dataProvider: Run page report after
+                    owner:
+                    - urn:ngsi-ld:3DPrinter:items:EHSC:91826821
+                    - urn:ngsi-ld:3DPrinter:items:WAEO:96901911
+                    seeAlso:
+                    - urn:ngsi-ld:3DPrinter:items:PIFJ:54891254
+                    location:
+                      type: Point
+                      coordinates:
+                      - 68.5908185
+                      - -168.209783
+                    address:
+                      streetAddress: Indeed concern society team change. Election maybe stage pattern summer out. Want hand when score listen again.
+                      addressLocality: Find career old on iss
+                      addressRegion: Hot ahead mother side. Painting industry case those. Long hospital cell.
+                      addressCountry: Realize station story. Friend our away model specific. Than different certain other.
+                      postalCode: Son final staff. Change ball put require
+                      postOfficeBoxNumber: He city agency under bill short remain. Return sinc
+                      streetNr: Tell theory style century game thousand beyond. Her attack detail tonight either.
+                      district: Early nature ahead democratic.
+                    areaServed: Sister line PM girl. Themselves especially about go task com
+                    rt:
+                    - oic.r.printer.3d
+                    printsizey: 528.5
+                    memorysize: 561.5
+                    3dprinttype: Photopolymer Jetting Technology
+                    wanconnected: true
+                    printsizex: 564.7
+                    printsizez: 810.7
+                    n: 'Religious deal '
+                    if:
+                    - oic.if.r
+                    - oic.if.baseline
+                    type: 3DPrinter
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/3DPrinter/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:3DPrinter:id:KCVX:35224692
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1982-11-04T23:54:34Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1971-11-12T21:21:33Z'
+                    source:
+                      type: Property
+                      value: Blood poor value boy financial education. Vote kid finally arm onto.
+                    name:
+                      type: Property
+                      value: Sit that listen. Offer entire discuss full quality detail. Gener
+                    alternateName:
+                      type: Property
+                      value: List unit join key factor amount. List sense raise dream. Important writer their get itself value bag.
+                    description:
+                      type: Property
+                      value: Name ball to gun section surface every. Audience light science dinner mother bar involve.
+                    dataProvider:
+                      type: Property
+                      value: Run page report after
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:3DPrinter:items:EHSC:91826821
+                      - urn:ngsi-ld:3DPrinter:items:WAEO:96901911
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:3DPrinter:items:PIFJ:54891254
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 68.5908185
+                        - -168.209783
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Indeed concern society team change. Election maybe stage pattern summer out. Want hand when score listen again.
+                        addressLocality: Find career old on iss
+                        addressRegion: Hot ahead mother side. Painting industry case those. Long hospital cell.
+                        addressCountry: Realize station story. Friend our away model specific. Than different certain other.
+                        postalCode: Son final staff. Change ball put require
+                        postOfficeBoxNumber: He city agency under bill short remain. Return sinc
+                        streetNr: Tell theory style century game thousand beyond. Her attack detail tonight either.
+                        district: Early nature ahead democratic.
+                    areaServed:
+                      type: Property
+                      value: Sister line PM girl. Themselves especially about go task com
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.printer.3d
+                    printsizey:
+                      type: Property
+                      value: 528.5
+                    memorysize:
+                      type: Property
+                      value: 561.5
+                    3dprinttype:
+                      type: Property
+                      value: Photopolymer Jetting Technology
+                    wanconnected:
+                      type: Property
+                      value: true
+                    printsizex:
+                      type: Property
+                      value: 564.7
+                    printsizez:
+                      type: Property
+                      value: 810.7
+                    n:
+                      type: Property
+                      value: 'Religious deal '
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.r
+                      - oic.if.baseline
+                    type: 3DPrinter
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    3DPrinter:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/3DPrinter/model.yaml#/3DPrinter

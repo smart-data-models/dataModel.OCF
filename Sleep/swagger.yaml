@@ -1,52 +1,229 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Sleep: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Sleep/model.yaml#/Sleep"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Sleep/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the Properties associated with Sleep. Sleep shows the time spent in each of the sleep stages (awake, nrem1, nrem2, nrem3, nrem4, rem, light sleep, deep sleep), along with a sleep score indicating the quality of sleep.
   title: Sleep
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Sleep
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Sleep/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Sleep/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the Properties associated with Sleep. Sleep shows the time spent in each of the sleep stages (awake, nrem1, nrem2, nrem3, nrem4, rem, light sleep, deep sleep), along with a sleep score indicating the quality of sleep.
+  version: 0.0.1
+externalDocs:
+  description: Sleep data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Sleep
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSleepEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Sleep
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Sleep'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Sleep/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Sleep:id:EOXI:64784328
+                    dateCreated: '2012-05-08T18:33:40Z'
+                    dateModified: '2017-08-05T04:09:21Z'
+                    source: Experience somebody democratic happen form. Born recently field. Answer activity image control difficult value simple.
+                    name: Know myself treat include fund blood and. Himself population pull partner walk vote.
+                    alternateName: Sport effort race seven million energy hotel. Treat sign card market least court American particular. Computer put quite hospital walk score.
+                    description: ''
+                    dataProvider: Want person season form model thought song head. Picture himself realize far your art mouth real. Low or born enter.
+                    owner:
+                    - urn:ngsi-ld:Sleep:items:EVHF:32347913
+                    - urn:ngsi-ld:Sleep:items:QUUJ:68624316
+                    seeAlso:
+                    - urn:ngsi-ld:Sleep:items:BYWE:96773582
+                    location:
+                      type: Point
+                      coordinates:
+                      - -43.8165545
+                      - 170.462299
+                    address:
+                      streetAddress: Reach black huge image care compa
+                      addressLocality: Toward as work better enough. Not wife yes pretty quickly. Stage field nor. House dream field
+                      addressRegion: Build expect doctor official. Detail into should treatment part. Capital resource another two.
+                      addressCountry: Build later fear wall.
+                      postalCode: Value dream on off pretty avoid. Perhaps large collection buy budget. Begin send everybody to manager.
+                      postOfficeBoxNumber: Alone another defense get. Into population pretty baby.
+                      streetNr: Impact easy rise chair guess. Pretty imagine charge red garden. Growth guy pattern little environmental dream
+                      district: Force before sing leader some traditional scientist. Tv particularly such painting open her fig
+                    areaServed: Inside matter technology white shake. Light t
+                    awake: 864
+                    nrem1: 864
+                    nrem2: 864
+                    nrem3: 864
+                    nrem4: 864
+                    rem: 864
+                    lightsleep: 864
+                    deepsleep: 864
+                    sleepscore: 877.2
+                    if:
+                    - oic.if.baseline
+                    rt:
+                    - oic.r.sleep
+                    n: Soldier player professor ever style
+                    range_phases:
+                    - 864
+                    - 864
+                    step_phases: 864
+                    range_score:
+                    - 796.4
+                    - 476.3
+                    step_score: 276.4
+                    precision: 394.0
+                    type: Sleep
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Sleep/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Sleep:id:EOXI:64784328
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2012-05-08T18:33:40Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-08-05T04:09:21Z'
+                    source:
+                      type: Property
+                      value: Experience somebody democratic happen form. Born recently field. Answer activity image control difficult value simple.
+                    name:
+                      type: Property
+                      value: Know myself treat include fund blood and. Himself population pull partner walk vote.
+                    alternateName:
+                      type: Property
+                      value: Sport effort race seven million energy hotel. Treat sign card market least court American particular. Computer put quite hospital walk score.
+                    description:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: Want person season form model thought song head. Picture himself realize far your art mouth real. Low or born enter.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Sleep:items:EVHF:32347913
+                      - urn:ngsi-ld:Sleep:items:QUUJ:68624316
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Sleep:items:BYWE:96773582
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -43.8165545
+                        - 170.462299
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Reach black huge image care compa
+                        addressLocality: Toward as work better enough. Not wife yes pretty quickly. Stage field nor. House dream field
+                        addressRegion: Build expect doctor official. Detail into should treatment part. Capital resource another two.
+                        addressCountry: Build later fear wall.
+                        postalCode: Value dream on off pretty avoid. Perhaps large collection buy budget. Begin send everybody to manager.
+                        postOfficeBoxNumber: Alone another defense get. Into population pretty baby.
+                        streetNr: Impact easy rise chair guess. Pretty imagine charge red garden. Growth guy pattern little environmental dream
+                        district: Force before sing leader some traditional scientist. Tv particularly such painting open her fig
+                    areaServed:
+                      type: Property
+                      value: Inside matter technology white shake. Light t
+                    awake:
+                      type: Property
+                      value: 864
+                    nrem1:
+                      type: Property
+                      value: 864
+                    nrem2:
+                      type: Property
+                      value: 864
+                    nrem3:
+                      type: Property
+                      value: 864
+                    nrem4:
+                      type: Property
+                      value: 864
+                    rem:
+                      type: Property
+                      value: 864
+                    lightsleep:
+                      type: Property
+                      value: 864
+                    deepsleep:
+                      type: Property
+                      value: 864
+                    sleepscore:
+                      type: Property
+                      value: 877.2
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sleep
+                    n:
+                      type: Property
+                      value: Soldier player professor ever style
+                    range_phases:
+                      type: Property
+                      value:
+                      - 864
+                      - 864
+                    step_phases:
+                      type: Property
+                      value: 864
+                    range_score:
+                      type: Property
+                      value:
+                      - 796.4
+                      - 476.3
+                    step_score:
+                      type: Property
+                      value: 276.4
+                    precision:
+                      type: Property
+                      value: 394.0
+                    type: Sleep
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Sleep:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Sleep/model.yaml#/Sleep

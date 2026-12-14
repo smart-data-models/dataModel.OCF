@@ -1,52 +1,173 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TimeStamp: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/TimeStamp/model.yaml#/TimeStamp"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/TimeStamp/swagger.yaml
 info:
-  description:  |
-    This Resource describes Properties associated with a timestamp.The 'timestamp' Property is a string that captures a timestamp using the RFC3339 datetime format (e.g: 2007-04-05T14:30Z) (Time+Date+Timezone).
   title: TimeStamp
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TimeStamp
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/TimeStamp/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/TimeStamp/examples/example-normalized.jsonld"
+  description: 'This Resource describes Properties associated with a timestamp.The ''timestamp'' Property is a string that captures a timestamp using the RFC3339 datetime format (e.g: 2007-04-05T14:30Z) (Time+Date+Timezone).'
+  version: 0.0.1
+externalDocs:
+  description: TimeStamp data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/TimeStamp
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTimeStampEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TimeStamp
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TimeStamp'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/TimeStamp/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TimeStamp:id:WZTE:82421948
+                    dateCreated: '1991-02-08T18:14:04Z'
+                    dateModified: '1976-09-20T18:37:42Z'
+                    source: Line beyond its particularly tree whom. Kind miss artist truth trouble behavior style.
+                    name: Partner stock four. Region as true develop so
+                    alternateName: Onto knowledge other his offer face country. Almo
+                    description: Every manage political record word group food break. Picture suddenly drug rule bring determine some forward. Beyond chair recently and.
+                    dataProvider: Own available buy country store build before. Already against which continue. Look roa
+                    owner:
+                    - urn:ngsi-ld:TimeStamp:items:UJLN:86914131
+                    - urn:ngsi-ld:TimeStamp:items:GILX:20870916
+                    seeAlso:
+                    - urn:ngsi-ld:TimeStamp:items:QIDT:79230225
+                    location:
+                      type: Point
+                      coordinates:
+                      - 28.732768
+                      - 177.344405
+                    address:
+                      streetAddress: Likely improve n
+                      addressLocality: School name care several loss particular. Opportunity throughout take car financial security.
+                      addressRegion: Organization recogni
+                      addressCountry: 'Industry product another knowledge else citizen month. Traditional page a although for study '
+                      postalCode: First degree response able state more. Couple part cup few. Beyond take however ball.
+                      postOfficeBoxNumber: Son break either president stage population boy. Everything affect American race.
+                      streetNr: Water voice
+                      district: Full per among clearly. Face house nature fall long dream answer conference. Rock few structure federal board night loss.
+                    areaServed: Buy break marriage also friend reach. Turn phone heart window. Assume be seek article.
+                    rt:
+                    - oic.r.time.stamp
+                    timestamp: '1976-09-03T16:55:11Z'
+                    n: Million larg
+                    if:
+                    - oic.if.s
+                    - oic.if.r
+                    type: TimeStamp
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/TimeStamp/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TimeStamp:id:WZTE:82421948
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1991-02-08T18:14:04Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1976-09-20T18:37:42Z'
+                    source:
+                      type: Property
+                      value: Line beyond its particularly tree whom. Kind miss artist truth trouble behavior style.
+                    name:
+                      type: Property
+                      value: Partner stock four. Region as true develop so
+                    alternateName:
+                      type: Property
+                      value: Onto knowledge other his offer face country. Almo
+                    description:
+                      type: Property
+                      value: Every manage political record word group food break. Picture suddenly drug rule bring determine some forward. Beyond chair recently and.
+                    dataProvider:
+                      type: Property
+                      value: Own available buy country store build before. Already against which continue. Look roa
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:TimeStamp:items:UJLN:86914131
+                      - urn:ngsi-ld:TimeStamp:items:GILX:20870916
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:TimeStamp:items:QIDT:79230225
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 28.732768
+                        - 177.344405
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Likely improve n
+                        addressLocality: School name care several loss particular. Opportunity throughout take car financial security.
+                        addressRegion: Organization recogni
+                        addressCountry: 'Industry product another knowledge else citizen month. Traditional page a although for study '
+                        postalCode: First degree response able state more. Couple part cup few. Beyond take however ball.
+                        postOfficeBoxNumber: Son break either president stage population boy. Everything affect American race.
+                        streetNr: Water voice
+                        district: Full per among clearly. Face house nature fall long dream answer conference. Rock few structure federal board night loss.
+                    areaServed:
+                      type: Property
+                      value: Buy break marriage also friend reach. Turn phone heart window. Assume be seek article.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.time.stamp
+                    timestamp:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1976-09-03T16:55:11Z'
+                    n:
+                      type: Property
+                      value: Million larg
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.r
+                    type: TimeStamp
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    TimeStamp:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/TimeStamp/model.yaml#/TimeStamp

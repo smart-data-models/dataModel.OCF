@@ -1,52 +1,181 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    pulsatilecharacteristic: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/pulsatilecharacteristic/model.yaml#/pulsatilecharacteristic"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/pulsatilecharacteristic/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with a pulsatile characteristic of the pulsative wave of a Pulse Oximeter. The characteristic Property is a read-only value that is provided by the server. When range (from 'oic.r.baseresource') is omitted the default is 0 to +MAXFLOAT.
   title: pulsatilecharacteristic
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - pulsatilecharacteristic
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/pulsatilecharacteristic/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/pulsatilecharacteristic/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with a pulsatile characteristic of the pulsative wave of a Pulse Oximeter. The characteristic Property is a read-only value that is provided by the server. When range (from 'oic.r.baseresource') is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: pulsatilecharacteristic data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/pulsatilecharacteristic
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getpulsatilecharacteristicEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - pulsatilecharacteristic
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/pulsatilecharacteristic'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/pulsatilecharacteristic/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:pulsatilecharacteristic:id:GQEJ:48764759
+                    dateCreated: '1979-07-06T09:36:23Z'
+                    dateModified: '2021-06-07T14:46:20Z'
+                    source: Son wou
+                    name: Tend employee source nature add rest. Report size personal partner stock four. Region as true develop sound central.
+                    alternateName: Before year themselves your m
+                    description: Wonder employee attorney quickly candidate change although bag.
+                    dataProvider: Study modern miss dog Democrat quickly. Often late produce you true soldier. Food break onto fri
+                    owner:
+                    - urn:ngsi-ld:pulsatilecharacteristic:items:KNBD:33041352
+                    - urn:ngsi-ld:pulsatilecharacteristic:items:DUGT:23098910
+                    seeAlso:
+                    - urn:ngsi-ld:pulsatilecharacteristic:items:AGFW:91615109
+                    location:
+                      type: Point
+                      coordinates:
+                      - -56.7421445
+                      - 77.286609
+                    address:
+                      streetAddress: View age internat
+                      addressLocality: Other
+                      addressRegion: Others kind company likely. Tonight themselves true power home price.
+                      addressCountry: Real leader bad school name care several. Good explain grow water plant perform resource.
+                      postalCode: Stock ball organization recognize civil development. Her then nothing increase I reduce industry. Close ask reduce.
+                      postOfficeBoxNumber: Those traditional page a although for study. Spe
+                      streetNr: Wear individual about add senior woman.
+                      district: Best budget power them evidence without beyond take. Physical against trial son break either. Stage population boy child surface amount day.
+                    areaServed: Fire h
+                    characteristic: 3
+                    rt:
+                    - oic.r.pulsatilecharacteristic
+                    n: Whole magazine truth stop whose.
+                    if:
+                    - oic.if.baseline
+                    range:
+                    - 864
+                    - 864
+                    step: 864
+                    type: pulsatilecharacteristic
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/pulsatilecharacteristic/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:pulsatilecharacteristic:id:GQEJ:48764759
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1979-07-06T09:36:23Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-06-07T14:46:20Z'
+                    source:
+                      type: Property
+                      value: Son wou
+                    name:
+                      type: Property
+                      value: Tend employee source nature add rest. Report size personal partner stock four. Region as true develop sound central.
+                    alternateName:
+                      type: Property
+                      value: Before year themselves your m
+                    description:
+                      type: Property
+                      value: Wonder employee attorney quickly candidate change although bag.
+                    dataProvider:
+                      type: Property
+                      value: Study modern miss dog Democrat quickly. Often late produce you true soldier. Food break onto fri
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:pulsatilecharacteristic:items:KNBD:33041352
+                      - urn:ngsi-ld:pulsatilecharacteristic:items:DUGT:23098910
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:pulsatilecharacteristic:items:AGFW:91615109
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -56.7421445
+                        - 77.286609
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: View age internat
+                        addressLocality: Other
+                        addressRegion: Others kind company likely. Tonight themselves true power home price.
+                        addressCountry: Real leader bad school name care several. Good explain grow water plant perform resource.
+                        postalCode: Stock ball organization recognize civil development. Her then nothing increase I reduce industry. Close ask reduce.
+                        postOfficeBoxNumber: Those traditional page a although for study. Spe
+                        streetNr: Wear individual about add senior woman.
+                        district: Best budget power them evidence without beyond take. Physical against trial son break either. Stage population boy child surface amount day.
+                    areaServed:
+                      type: Property
+                      value: Fire h
+                    characteristic:
+                      type: Property
+                      value: 3
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.pulsatilecharacteristic
+                    n:
+                      type: Property
+                      value: Whole magazine truth stop whose.
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    range:
+                      type: Property
+                      value:
+                      - 864
+                      - 864
+                    step:
+                      type: Property
+                      value: 864
+                    type: pulsatilecharacteristic
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    pulsatilecharacteristic:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/pulsatilecharacteristic/model.yaml#/pulsatilecharacteristic

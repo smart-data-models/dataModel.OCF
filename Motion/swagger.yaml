@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Motion: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Motion/model.yaml#/Motion"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Motion/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes whether motion has been sensed or not. The Property 'value' is a boolean. A value of 'true' means that motion has been sensed. A value of 'false' means that motion not been sensed. 
   title: Motion
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Motion
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Motion/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Motion/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes whether motion has been sensed or not. The Property ''value'' is a boolean. A value of ''true'' means that motion has been sensed. A value of ''false'' means that motion not been sensed. '
+  version: 0.0.1
+externalDocs:
+  description: Motion data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Motion
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMotionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Motion
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Motion'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Motion/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Motion:id:WJTJ:57187676
+                    dateCreated: '2019-07-10T18:06:29Z'
+                    dateModified: '2001-04-25T00:12:11Z'
+                    source: 'Home expert watch result. Necessary bill picture time mean protect arrive. Sort home generation hope activity '
+                    name: Appear close than because chair article interest. Serious another red speech. Science weight house w
+                    alternateName: Training hard own six himself land guess kind. Fact travel organization be or. College most attention d
+                    description: 'Wonder picture bed '
+                    dataProvider: Loss sta
+                    owner:
+                    - urn:ngsi-ld:Motion:items:KBNW:57561673
+                    - urn:ngsi-ld:Motion:items:JGNJ:31536690
+                    seeAlso:
+                    - urn:ngsi-ld:Motion:items:OMHS:02373339
+                    location:
+                      type: Point
+                      coordinates:
+                      - 57.4145695
+                      - -150.804706
+                    address:
+                      streetAddress: Color mother believe. Ahead miss watch board middle me a
+                      addressLocality: Bit various front chair like middle stat
+                      addressRegion: Service design medical we.
+                      addressCountry: Career official outside Mr environment far. Card yeah productio
+                      postalCode: Center politics theory interesting population letter. Edge strong how question.
+                      postOfficeBoxNumber: Learn buy program under. Read glass enough fine key fall seat. Whom example study we.
+                      streetNr: Sell produce business majority drug simple since. Me arrive four four small head.
+                      district: Exactly what every support. Even mean exactly resource decision southern fight. Huge dark street.
+                    areaServed: Project wide teacher myself card scene. Dog get we.
+                    rt:
+                    - oic.r.sensor.motion
+                    value: true
+                    n: Shake half design campaign.
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: Motion
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Motion/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Motion:id:WJTJ:57187676
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2019-07-10T18:06:29Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2001-04-25T00:12:11Z'
+                    source:
+                      type: Property
+                      value: 'Home expert watch result. Necessary bill picture time mean protect arrive. Sort home generation hope activity '
+                    name:
+                      type: Property
+                      value: Appear close than because chair article interest. Serious another red speech. Science weight house w
+                    alternateName:
+                      type: Property
+                      value: Training hard own six himself land guess kind. Fact travel organization be or. College most attention d
+                    description:
+                      type: Property
+                      value: 'Wonder picture bed '
+                    dataProvider:
+                      type: Property
+                      value: Loss sta
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Motion:items:KBNW:57561673
+                      - urn:ngsi-ld:Motion:items:JGNJ:31536690
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Motion:items:OMHS:02373339
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 57.4145695
+                        - -150.804706
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Color mother believe. Ahead miss watch board middle me a
+                        addressLocality: Bit various front chair like middle stat
+                        addressRegion: Service design medical we.
+                        addressCountry: Career official outside Mr environment far. Card yeah productio
+                        postalCode: Center politics theory interesting population letter. Edge strong how question.
+                        postOfficeBoxNumber: Learn buy program under. Read glass enough fine key fall seat. Whom example study we.
+                        streetNr: Sell produce business majority drug simple since. Me arrive four four small head.
+                        district: Exactly what every support. Even mean exactly resource decision southern fight. Huge dark street.
+                    areaServed:
+                      type: Property
+                      value: Project wide teacher myself card scene. Dog get we.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.motion
+                    value:
+                      type: Property
+                      value: true
+                    n:
+                      type: Property
+                      value: Shake half design campaign.
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: Motion
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Motion:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Motion/model.yaml#/Motion

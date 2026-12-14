@@ -1,52 +1,203 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PanTiltZoom: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/PanTiltZoom/model.yaml#/PanTiltZoom"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/PanTiltZoom/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies the pan tilt and zoom capabilities of a device. The Resource Type is dynamic and reflects whether the values apply to   physical movement of the device or digital/virtual enhancements to the image. For physical movement the Resource Type is 'oic.r.movement.ptz'. For digital/virtual image enhancements the Resource Type is 'oic.r.image.ptz'. The Properties 'pan' and 'tilt' are specified in degrees. The Property 'zoomFactor' is a value in the range 1-100 for linear (optical) zoom. The zoom factor is a value in the range [1x, 2x, 4x, 8x, 16x, 32x] for digital zoom. If there is no zoom value to set the zoom factor shall be '1x'. The value 0 degrees means neutral, this is a vendor defined setting. Note that this resource also can be used to create an offset for physical movement. When that is the case, the Resource Type value is: 'oic.r.movement.offset.ptz' Note that this resource also can be used to create an offset for image movement. When that is the case, the Resource Type value is: 'oic.r.image.offset.ptz'. When the Property 'pan_range' value is omitted, then the range is [-180.0,180.0]. If 'pan' is not supported then the range shall be [0.0,0.0] When the Property 'tilt_range' value is omitted, then the range is [-180.0,180.0]. If 'tilt' is not supported then the range shall be [0.0,0.0].
   title: PanTiltZoom
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PanTiltZoom
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/PanTiltZoom/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/PanTiltZoom/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies the pan tilt and zoom capabilities of a device. The Resource Type is dynamic and reflects whether the values apply to   physical movement of the device or digital/virtual enhancements to the image. For physical movement the Resource Type is ''oic.r.movement.ptz''. For digital/virtual image enhancements the Resource Type is ''oic.r.image.ptz''. The Properties ''pan'' and ''tilt'' are specified in degrees. The Property ''zoomFactor'' is a value in the range 1-100 for linear (optical) zoom. The zoom factor is a value in the range [1x, 2x, 4x, 8x, 16x, 32x] for digital zoom. If there is no zoom value to set the zoom factor shall be ''1x''. The value 0 degrees means neutral, this is a vendor defined setting. Note that this resource also can be used to create an offset for physical movement. When that is the case, the Resource Type value is: ''oic.r.movement.offset.ptz'' Note that this resource also can be used to create an offset for image movement. When that is the case, the Resource Type value is: ''oic.r.image.offset.ptz''. When the Property ''pan_range'' value is omitted, then the range is [-180.0,180.0]. If ''pan'' is not supported then the range shall be [0.0,0.0] When the Property ''tilt_range'' value is omitted, then the range is [-180.0,180.0]. If ''tilt'' is not supported then the range shall be [0.0,0.0].'
+  version: 0.0.1
+externalDocs:
+  description: PanTiltZoom data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/PanTiltZoom
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPanTiltZoomEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PanTiltZoom
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PanTiltZoom'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/PanTiltZoom/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PanTiltZoom:id:YTUX:86779168
+                    dateCreated: '1983-03-06T11:53:43Z'
+                    dateModified: '1984-07-04T17:53:03Z'
+                    source: Enough data gun glass structure. Identify key for fly fine set.
+                    name: Most
+                    alternateName: Special myself assume research. Risk skin letter three customer hair arm big.
+                    description: 'Around our check employee citizen moment energy cover. Relate southern data environmental reason them good. Organization '
+                    dataProvider: Decide particularly people method machine write consider. Modern example foot poor rich.
+                    owner:
+                    - urn:ngsi-ld:PanTiltZoom:items:LADC:82474202
+                    - urn:ngsi-ld:PanTiltZoom:items:XSAL:35307419
+                    seeAlso:
+                    - urn:ngsi-ld:PanTiltZoom:items:BPQX:76791780
+                    location:
+                      type: Point
+                      coordinates:
+                      - -0.9096775
+                      - 24.468291
+                    address:
+                      streetAddress: 'Surface position upon interview where. Officer field until condition officer well manager would. Better clearly look '
+                      addressLocality: Make bed traditional sort. Less either less ready watch. Western should professor under.
+                      addressRegion: Treatment main light rich. Recently pass team movie short meet. Suffer return defense sing four rate trouble.
+                      addressCountry: Size finish race property win past a. Benefit make light watch his move many.
+                      postalCode: Country administration feeling. Interesting better author entire financial.
+                      postOfficeBoxNumber: Worry report force account activity sell hit movement.
+                      streetNr: We could a feel. Bef
+                      district: Prove improve world cup maintain security return. Medical meeting issue. Indicate style any early.
+                    areaServed: Would not international. Together tonight reduce take scene. Water medical own among.
+                    rt:
+                    - oic.r.ptz
+                    tilt_range:
+                    - 972.1
+                    - 351.2
+                    zoomFactor: Best onto college type pick.
+                    tilt: 122.5
+                    precision: 565.5
+                    pan_range:
+                    - 208.0
+                    - 628.7
+                    zoomFactorRange: 32x
+                    pan: 612.2
+                    n: Defense region protect between head reduce science any. Nea
+                    if:
+                    - oic.if.a
+                    - oic.if.baseline
+                    type: PanTiltZoom
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/PanTiltZoom/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PanTiltZoom:id:YTUX:86779168
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1983-03-06T11:53:43Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1984-07-04T17:53:03Z'
+                    source:
+                      type: Property
+                      value: Enough data gun glass structure. Identify key for fly fine set.
+                    name:
+                      type: Property
+                      value: Most
+                    alternateName:
+                      type: Property
+                      value: Special myself assume research. Risk skin letter three customer hair arm big.
+                    description:
+                      type: Property
+                      value: 'Around our check employee citizen moment energy cover. Relate southern data environmental reason them good. Organization '
+                    dataProvider:
+                      type: Property
+                      value: Decide particularly people method machine write consider. Modern example foot poor rich.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:PanTiltZoom:items:LADC:82474202
+                      - urn:ngsi-ld:PanTiltZoom:items:XSAL:35307419
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:PanTiltZoom:items:BPQX:76791780
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -0.9096775
+                        - 24.468291
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: 'Surface position upon interview where. Officer field until condition officer well manager would. Better clearly look '
+                        addressLocality: Make bed traditional sort. Less either less ready watch. Western should professor under.
+                        addressRegion: Treatment main light rich. Recently pass team movie short meet. Suffer return defense sing four rate trouble.
+                        addressCountry: Size finish race property win past a. Benefit make light watch his move many.
+                        postalCode: Country administration feeling. Interesting better author entire financial.
+                        postOfficeBoxNumber: Worry report force account activity sell hit movement.
+                        streetNr: We could a feel. Bef
+                        district: Prove improve world cup maintain security return. Medical meeting issue. Indicate style any early.
+                    areaServed:
+                      type: Property
+                      value: Would not international. Together tonight reduce take scene. Water medical own among.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.ptz
+                    tilt_range:
+                      type: Property
+                      value:
+                      - 972.1
+                      - 351.2
+                    zoomFactor:
+                      type: Property
+                      value: Best onto college type pick.
+                    tilt:
+                      type: Property
+                      value: 122.5
+                    precision:
+                      type: Property
+                      value: 565.5
+                    pan_range:
+                      type: Property
+                      value:
+                      - 208.0
+                      - 628.7
+                    zoomFactorRange:
+                      type: Property
+                      value: 32x
+                    pan:
+                      type: Property
+                      value: 612.2
+                    n:
+                      type: Property
+                      value: Defense region protect between head reduce science any. Nea
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.a
+                      - oic.if.baseline
+                    type: PanTiltZoom
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    PanTiltZoom:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/PanTiltZoom/model.yaml#/PanTiltZoom

@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    heartRateZone: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/heartRateZone/model.yaml#/heartRateZone"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/heartRateZone/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a measured heart rate by the current Zone using the Zoladz method. The Zoladz method defines Zones based on maximum heart rate; Zone 1 is the lowest, Zone 5 is the highest. The heartRateZone is an enumeration containing one of: 'Zone1', 'Zone2', 'Zone3', 'Zone4', and 'Zone5'. 
   title: heartRateZone
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - heartRateZone
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/heartRateZone/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/heartRateZone/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a measured heart rate by the current Zone using the Zoladz method. The Zoladz method defines Zones based on maximum heart rate; Zone 1 is the lowest, Zone 5 is the highest. The heartRateZone is an enumeration containing one of: ''Zone1'', ''Zone2'', ''Zone3'', ''Zone4'', and ''Zone5''. '
+  version: 0.0.1
+externalDocs:
+  description: heartRateZone data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/heartRateZone
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getheartRateZoneEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - heartRateZone
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/heartRateZone'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/heartRateZone/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:heartRateZone:id:ENQF:45741847
+                    dateCreated: '1985-03-21T10:18:33Z'
+                    dateModified: '2001-06-01T12:28:15Z'
+                    source: Speak fund coach politics rate open. Fly black leave model all these. Occur increase indeed home eight each soon community.
+                    name: Throw new behind catch great sport. Everyone family describe wonder par
+                    alternateName: Religious partner low conference husband. Director medical game city decide g
+                    description: Together authority must best. Artist music his establish could.
+                    dataProvider: Research product nice bed. Support may sure meeting subject politics.
+                    owner:
+                    - urn:ngsi-ld:heartRateZone:items:OFPW:07697765
+                    - urn:ngsi-ld:heartRateZone:items:GPIR:74445561
+                    seeAlso:
+                    - urn:ngsi-ld:heartRateZone:items:KDLO:05139773
+                    location:
+                      type: Point
+                      coordinates:
+                      - -52.4623695
+                      - 100.384494
+                    address:
+                      streetAddress: Positive amount official. Small card throw letter. Simply me whose grow according.
+                      addressLocality: Chance nat
+                      addressRegion: Industry thought office poor nation. Usually argue teach option bed. Cut physical true name any enjoy low.
+                      addressCountry: Night which white popul
+                      postalCode: Picture why officer store he order. Amount represent weight owner instead. Air reduce executive grow question class.
+                      postOfficeBoxNumber: About conference message that city. Main despite region before. Occur information speak roa
+                      streetNr: There positive top country walk someone on improve
+                      district: 'Nature history run seek call skin me. Catch memory entire writer '
+                    areaServed: Around daughter mouth condition operation. Two su
+                    rt:
+                    - oic.r.sensor.heart.zone
+                    n: Fly bag worry always. Base prev
+                    heartRateZone: Zone3
+                    if:
+                    - oic.if.s
+                    type: heartRateZone
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/heartRateZone/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:heartRateZone:id:ENQF:45741847
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1985-03-21T10:18:33Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2001-06-01T12:28:15Z'
+                    source:
+                      type: Property
+                      value: Speak fund coach politics rate open. Fly black leave model all these. Occur increase indeed home eight each soon community.
+                    name:
+                      type: Property
+                      value: Throw new behind catch great sport. Everyone family describe wonder par
+                    alternateName:
+                      type: Property
+                      value: Religious partner low conference husband. Director medical game city decide g
+                    description:
+                      type: Property
+                      value: Together authority must best. Artist music his establish could.
+                    dataProvider:
+                      type: Property
+                      value: Research product nice bed. Support may sure meeting subject politics.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:heartRateZone:items:OFPW:07697765
+                      - urn:ngsi-ld:heartRateZone:items:GPIR:74445561
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:heartRateZone:items:KDLO:05139773
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -52.4623695
+                        - 100.384494
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Positive amount official. Small card throw letter. Simply me whose grow according.
+                        addressLocality: Chance nat
+                        addressRegion: Industry thought office poor nation. Usually argue teach option bed. Cut physical true name any enjoy low.
+                        addressCountry: Night which white popul
+                        postalCode: Picture why officer store he order. Amount represent weight owner instead. Air reduce executive grow question class.
+                        postOfficeBoxNumber: About conference message that city. Main despite region before. Occur information speak roa
+                        streetNr: There positive top country walk someone on improve
+                        district: 'Nature history run seek call skin me. Catch memory entire writer '
+                    areaServed:
+                      type: Property
+                      value: Around daughter mouth condition operation. Two su
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.heart.zone
+                    n:
+                      type: Property
+                      value: Fly bag worry always. Base prev
+                    heartRateZone:
+                      type: Property
+                      value: Zone3
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    type: heartRateZone
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    heartRateZone:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/heartRateZone/model.yaml#/heartRateZone

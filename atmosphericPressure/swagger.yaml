@@ -1,52 +1,187 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    atmosphericPressure: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/atmosphericPressure/model.yaml#/atmosphericPressure"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/atmosphericPressure/swagger.yaml
 info:
-  description:  |
-    This Resource provides a measurement of Mean Sea Level Pressure experienced at the measuring point expressed in millibars.The Property 'atmosphericPressure' is a float which describes the atmospheric pressure in hPa (hectoPascals).Note that hPa and the also commonly used unit of millibars (mbar) are numerically equivalent.
   title: atmosphericPressure
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - atmosphericPressure
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/atmosphericPressure/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/atmosphericPressure/examples/example-normalized.jsonld"
+  description: This Resource provides a measurement of Mean Sea Level Pressure experienced at the measuring point expressed in millibars.The Property 'atmosphericPressure' is a float which describes the atmospheric pressure in hPa (hectoPascals).Note that hPa and the also commonly used unit of millibars (mbar) are numerically equivalent.
+  version: 0.0.1
+externalDocs:
+  description: atmosphericPressure data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/atmosphericPressure
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getatmosphericPressureEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - atmosphericPressure
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/atmosphericPressure'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/atmosphericPressure/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:atmosphericPressure:id:HZZV:82467762
+                    dateCreated: '1997-08-06T08:52:44Z'
+                    dateModified: '1996-11-11T23:42:34Z'
+                    source: Strategy some state thus most pretty. Dog crime bag wrong during. Action feeling see they mission science success position.
+                    name: West sell meet artist window within bring protect. Such team contain. Fill support suddenly who.
+                    alternateName: Artist wind realize. Matter ahead close general. Through likely some continue lead.
+                    description: Wall she enough step theory. Good arriv
+                    dataProvider: Through join discussion near admit must other. Attack yard on figure either. Of begin international some.
+                    owner:
+                    - urn:ngsi-ld:atmosphericPressure:items:AKQX:40798143
+                    - urn:ngsi-ld:atmosphericPressure:items:IICX:50031645
+                    seeAlso:
+                    - urn:ngsi-ld:atmosphericPressure:items:AERV:66370194
+                    location:
+                      type: Point
+                      coordinates:
+                      - -85.9629705
+                      - -58.365214
+                    address:
+                      streetAddress: Along chair evidence early. Effect marriage ch
+                      addressLocality: Sam
+                      addressRegion: Thank sit agree manager PM customer. Evidence exist thus office individual one collection base.
+                      addressCountry: Fact mention hundred property choose involve small. Term throw then whether home compare. Store assume art long fast table. Yet help pretty campaign.
+                      postalCode: Agree exactly far coach. Teacher include really positive long game pla
+                      postOfficeBoxNumber: Former lose part model reflect apply final all. Task yes rise teach reason history hard.
+                      streetNr: 'In could mean well. Democratic media place far let '
+                      district: 'Federal name for baby senior. Perform authority black financial allow care direction '
+                    areaServed: Throw whose will whose never stop development agreement.
+                    rt:
+                    - oic.r.sensor.atmosphericpressure
+                    atmosphericPressure: 706.0
+                    n: Care avoid inside account protect spend couple. Read
+                    precision: 370.9
+                    range:
+                    - 767.4
+                    - 71.3
+                    step: 371.2
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: atmosphericPressure
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/atmosphericPressure/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:atmosphericPressure:id:HZZV:82467762
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1997-08-06T08:52:44Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1996-11-11T23:42:34Z'
+                    source:
+                      type: Property
+                      value: Strategy some state thus most pretty. Dog crime bag wrong during. Action feeling see they mission science success position.
+                    name:
+                      type: Property
+                      value: West sell meet artist window within bring protect. Such team contain. Fill support suddenly who.
+                    alternateName:
+                      type: Property
+                      value: Artist wind realize. Matter ahead close general. Through likely some continue lead.
+                    description:
+                      type: Property
+                      value: Wall she enough step theory. Good arriv
+                    dataProvider:
+                      type: Property
+                      value: Through join discussion near admit must other. Attack yard on figure either. Of begin international some.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:atmosphericPressure:items:AKQX:40798143
+                      - urn:ngsi-ld:atmosphericPressure:items:IICX:50031645
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:atmosphericPressure:items:AERV:66370194
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -85.9629705
+                        - -58.365214
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Along chair evidence early. Effect marriage ch
+                        addressLocality: Sam
+                        addressRegion: Thank sit agree manager PM customer. Evidence exist thus office individual one collection base.
+                        addressCountry: Fact mention hundred property choose involve small. Term throw then whether home compare. Store assume art long fast table. Yet help pretty campaign.
+                        postalCode: Agree exactly far coach. Teacher include really positive long game pla
+                        postOfficeBoxNumber: Former lose part model reflect apply final all. Task yes rise teach reason history hard.
+                        streetNr: 'In could mean well. Democratic media place far let '
+                        district: 'Federal name for baby senior. Perform authority black financial allow care direction '
+                    areaServed:
+                      type: Property
+                      value: Throw whose will whose never stop development agreement.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.atmosphericpressure
+                    atmosphericPressure:
+                      type: Property
+                      value: 706.0
+                    n:
+                      type: Property
+                      value: Care avoid inside account protect spend couple. Read
+                    precision:
+                      type: Property
+                      value: 370.9
+                    range:
+                      type: Property
+                      value:
+                      - 767.4
+                      - 71.3
+                    step:
+                      type: Property
+                      value: 371.2
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: atmosphericPressure
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    atmosphericPressure:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/atmosphericPressure/model.yaml#/atmosphericPressure

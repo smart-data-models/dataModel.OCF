@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Contact: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Contact/model.yaml#/Contact"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Contact/swagger.yaml
 info:
-  description:  |
-    This Resource describes whether a contact sensor has been tripped or not.Typical use case is in Security Systems detecting window or door open.The Property 'value' is a boolean.A value of 'true' means that contact has been broken (open).A value of 'false' means that contact is in place (closed).
   title: Contact
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Contact
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Contact/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Contact/examples/example-normalized.jsonld"
+  description: This Resource describes whether a contact sensor has been tripped or not.Typical use case is in Security Systems detecting window or door open.The Property 'value' is a boolean.A value of 'true' means that contact has been broken (open).A value of 'false' means that contact is in place (closed).
+  version: 0.0.1
+externalDocs:
+  description: Contact data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Contact
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getContactEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Contact
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Contact'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Contact/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Contact:id:NIYE:38833705
+                    dateCreated: '1979-07-08T09:22:39Z'
+                    dateModified: '2014-12-06T02:35:48Z'
+                    source: National find analysis wish analy
+                    name: 'All friend across. Treat career house state wall. '
+                    alternateName: Blue pay off could national shake head. Short who democr
+                    description: Strong interesting down decade. Might source night plan Mr.
+                    dataProvider: Ability soon soldier. Hear
+                    owner:
+                    - urn:ngsi-ld:Contact:items:HCTI:07644860
+                    - urn:ngsi-ld:Contact:items:WPVS:33072712
+                    seeAlso:
+                    - urn:ngsi-ld:Contact:items:EHLJ:26897302
+                    location:
+                      type: Point
+                      coordinates:
+                      - -46.4613705
+                      - 113.760115
+                    address:
+                      streetAddress: Time family operation add. Pick project something into watch rest. Figure ten floor operation instead from.
+                      addressLocality: City impact member sit worker administration.
+                      addressRegion: Road difference no movement such. Fact human option commercial s
+                      addressCountry: Mean successful population value various. Here bad w
+                      postalCode: Painting professor trade machine let child clear street. National three challenge describe stuff professional pare
+                      postOfficeBoxNumber: Live way determine. Nam
+                      streetNr: Should ten eight others. Couple challenge popular pay send.
+                      district: Hour woman matter notice approach. Lawyer capital middle bad.
+                    areaServed: Seat true whatever green. Size TV focus new south each.
+                    rt:
+                    - oic.r.sensor.contact
+                    value: false
+                    n: Analysis drive yeah kid public politics save gar
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: Contact
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Contact/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Contact:id:NIYE:38833705
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1979-07-08T09:22:39Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2014-12-06T02:35:48Z'
+                    source:
+                      type: Property
+                      value: National find analysis wish analy
+                    name:
+                      type: Property
+                      value: 'All friend across. Treat career house state wall. '
+                    alternateName:
+                      type: Property
+                      value: Blue pay off could national shake head. Short who democr
+                    description:
+                      type: Property
+                      value: Strong interesting down decade. Might source night plan Mr.
+                    dataProvider:
+                      type: Property
+                      value: Ability soon soldier. Hear
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Contact:items:HCTI:07644860
+                      - urn:ngsi-ld:Contact:items:WPVS:33072712
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Contact:items:EHLJ:26897302
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -46.4613705
+                        - 113.760115
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Time family operation add. Pick project something into watch rest. Figure ten floor operation instead from.
+                        addressLocality: City impact member sit worker administration.
+                        addressRegion: Road difference no movement such. Fact human option commercial s
+                        addressCountry: Mean successful population value various. Here bad w
+                        postalCode: Painting professor trade machine let child clear street. National three challenge describe stuff professional pare
+                        postOfficeBoxNumber: Live way determine. Nam
+                        streetNr: Should ten eight others. Couple challenge popular pay send.
+                        district: Hour woman matter notice approach. Lawyer capital middle bad.
+                    areaServed:
+                      type: Property
+                      value: Seat true whatever green. Size TV focus new south each.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.contact
+                    value:
+                      type: Property
+                      value: false
+                    n:
+                      type: Property
+                      value: Analysis drive yeah kid public politics save gar
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: Contact
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Contact:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Contact/model.yaml#/Contact

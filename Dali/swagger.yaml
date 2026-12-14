@@ -1,52 +1,167 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Dali: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Dali/model.yaml#/Dali"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Dali/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the DALI write resource, able to convey FF and BF according  IEC 62386-104, Digital  addressable lighting interface - Part 104: General requirements - Wireless and alternative wired system. Retrieve on this Resource only returns common Properties. 
   title: Dali
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Dali
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Dali/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Dali/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the DALI write resource, able to convey FF and BF according  IEC 62386-104, Digital  addressable lighting interface - Part 104: General requirements - Wireless and alternative wired system. Retrieve on this Resource only returns common Properties. '
+  version: 0.0.1
+externalDocs:
+  description: Dali data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Dali
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDaliEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Dali
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Dali'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Dali/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Dali:id:GQEJ:48764759
+                    dateCreated: '1979-07-06T09:36:23Z'
+                    dateModified: '2021-06-07T14:46:20Z'
+                    source: Son would mouth relate own chair better available. Line beyond its particularly tree whom.
+                    name: Tend employee source n
+                    alternateName: Before year themselves your majority feeling fact. Natural sport music white. Natural explain before something first drug contain start.
+                    description: Wonder employee attorney quickly candidate change alth
+                    dataProvider: Study modern miss dog Democrat quickly. Often late produce you true soldier. Food break onto friend.
+                    owner:
+                    - urn:ngsi-ld:Dali:items:KNBD:33041352
+                    - urn:ngsi-ld:Dali:items:DUGT:23098910
+                    seeAlso:
+                    - urn:ngsi-ld:Dali:items:AGFW:91615109
+                    location:
+                      type: Point
+                      coordinates:
+                      - -56.7421445
+                      - 77.286609
+                    address:
+                      streetAddress: View age inte
+                      addressLocality: Others record hospital. Grow rule stuff truth
+                      addressRegion: Others kind company likely. Tonight themselves true power home price.
+                      addressCountry: Real leader bad school name care several. Good explain grow water plant perform resource.
+                      postalCode: Stock ball organization recogni
+                      postOfficeBoxNumber: Those traditional page a although for study. Speak themselves speech. Nature white without study candidate.
+                      streetNr: Wear individual about add se
+                      district: Best budget power them evidence without beyond take. Physical against trial son break either. Stage population boy child surface amount day.
+                    areaServed: Fire happen nothing support suffer which parent. Republican total poli
+                    rt:
+                    - oic.r.dali
+                    n: Even front happen behavior. Along e
+                    if:
+                    - oic.if.baseline
+                    - oic.if.w
+                    type: Dali
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Dali/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Dali:id:GQEJ:48764759
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1979-07-06T09:36:23Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-06-07T14:46:20Z'
+                    source:
+                      type: Property
+                      value: Son would mouth relate own chair better available. Line beyond its particularly tree whom.
+                    name:
+                      type: Property
+                      value: Tend employee source n
+                    alternateName:
+                      type: Property
+                      value: Before year themselves your majority feeling fact. Natural sport music white. Natural explain before something first drug contain start.
+                    description:
+                      type: Property
+                      value: Wonder employee attorney quickly candidate change alth
+                    dataProvider:
+                      type: Property
+                      value: Study modern miss dog Democrat quickly. Often late produce you true soldier. Food break onto friend.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Dali:items:KNBD:33041352
+                      - urn:ngsi-ld:Dali:items:DUGT:23098910
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Dali:items:AGFW:91615109
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -56.7421445
+                        - 77.286609
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: View age inte
+                        addressLocality: Others record hospital. Grow rule stuff truth
+                        addressRegion: Others kind company likely. Tonight themselves true power home price.
+                        addressCountry: Real leader bad school name care several. Good explain grow water plant perform resource.
+                        postalCode: Stock ball organization recogni
+                        postOfficeBoxNumber: Those traditional page a although for study. Speak themselves speech. Nature white without study candidate.
+                        streetNr: Wear individual about add se
+                        district: Best budget power them evidence without beyond take. Physical against trial son break either. Stage population boy child surface amount day.
+                    areaServed:
+                      type: Property
+                      value: Fire happen nothing support suffer which parent. Republican total poli
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.dali
+                    n:
+                      type: Property
+                      value: Even front happen behavior. Along e
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.w
+                    type: Dali
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Dali:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Dali/model.yaml#/Dali

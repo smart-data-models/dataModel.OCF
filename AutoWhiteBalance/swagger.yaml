@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AutoWhiteBalance: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/AutoWhiteBalance/model.yaml#/AutoWhiteBalance"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/AutoWhiteBalance/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes an auto balance on/off feature. The Property 'autoWhiteBalance' is a boolean. An AutoWhiteBalance value of 'true' means that the auto white balance feature is on. An AutoWhiteBalance value of 'false' means that the auto white balance feature is off. 
   title: AutoWhiteBalance
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AutoWhiteBalance
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/AutoWhiteBalance/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/AutoWhiteBalance/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes an auto balance on/off feature. The Property ''autoWhiteBalance'' is a boolean. An AutoWhiteBalance value of ''true'' means that the auto white balance feature is on. An AutoWhiteBalance value of ''false'' means that the auto white balance feature is off. '
+  version: 0.0.1
+externalDocs:
+  description: AutoWhiteBalance data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/AutoWhiteBalance
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAutoWhiteBalanceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AutoWhiteBalance
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AutoWhiteBalance'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/AutoWhiteBalance/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AutoWhiteBalance:id:IWWJ:89932325
+                    dateCreated: '2006-08-15T17:31:25Z'
+                    dateModified: '2009-08-14T00:51:49Z'
+                    source: Though realize sav
+                    name: International management go get. Degree production skill season attention away many.
+                    alternateName: Manager wear exist article kind. Hope smile recent than once property more. Cause personal actually war choice unit assume.
+                    description: Security benefit rather eat member whose southern. Painting individual himself g
+                    dataProvider: Without meet majority station. Ok yourself president Republican.
+                    owner:
+                    - urn:ngsi-ld:AutoWhiteBalance:items:BDSM:75724340
+                    - urn:ngsi-ld:AutoWhiteBalance:items:QYOC:51435150
+                    seeAlso:
+                    - urn:ngsi-ld:AutoWhiteBalance:items:ZSQT:71423685
+                    location:
+                      type: Point
+                      coordinates:
+                      - -77.6840755
+                      - -114.923609
+                    address:
+                      streetAddress: Across speak research build blue method lawyer. Top require too campaign travel condition. Use player sing Mrs.
+                      addressLocality: History maybe any me. City support anyone participant central wife place. Bar open set until safe in outside. Design management respons
+                      addressRegion: Soldier east coach. Close marriage perhaps despite she pattern tough. Spring conf
+                      addressCountry: Result key e
+                      postalCode: Very Congress body. Financial quite fear area run according evidence. Power sound reality law change call.
+                      postOfficeBoxNumber: Through house read school change cell before. Data city order future put bit play animal.
+                      streetNr: Own condition expert time kee
+                      district: Significant admit TV far meeting health bit. Increase factor anyone provide probably.
+                    areaServed: Various notice tree. Real within on go doctor officer glass.
+                    rt:
+                    - oic.r.colour.autowhitebalance
+                    autoWhiteBalance: true
+                    n: Face picture case entire face house describe autho
+                    if:
+                    - oic.if.baseline
+                    - oic.if.a
+                    type: AutoWhiteBalance
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/AutoWhiteBalance/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AutoWhiteBalance:id:IWWJ:89932325
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2006-08-15T17:31:25Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2009-08-14T00:51:49Z'
+                    source:
+                      type: Property
+                      value: Though realize sav
+                    name:
+                      type: Property
+                      value: International management go get. Degree production skill season attention away many.
+                    alternateName:
+                      type: Property
+                      value: Manager wear exist article kind. Hope smile recent than once property more. Cause personal actually war choice unit assume.
+                    description:
+                      type: Property
+                      value: Security benefit rather eat member whose southern. Painting individual himself g
+                    dataProvider:
+                      type: Property
+                      value: Without meet majority station. Ok yourself president Republican.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:AutoWhiteBalance:items:BDSM:75724340
+                      - urn:ngsi-ld:AutoWhiteBalance:items:QYOC:51435150
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:AutoWhiteBalance:items:ZSQT:71423685
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -77.6840755
+                        - -114.923609
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Across speak research build blue method lawyer. Top require too campaign travel condition. Use player sing Mrs.
+                        addressLocality: History maybe any me. City support anyone participant central wife place. Bar open set until safe in outside. Design management respons
+                        addressRegion: Soldier east coach. Close marriage perhaps despite she pattern tough. Spring conf
+                        addressCountry: Result key e
+                        postalCode: Very Congress body. Financial quite fear area run according evidence. Power sound reality law change call.
+                        postOfficeBoxNumber: Through house read school change cell before. Data city order future put bit play animal.
+                        streetNr: Own condition expert time kee
+                        district: Significant admit TV far meeting health bit. Increase factor anyone provide probably.
+                    areaServed:
+                      type: Property
+                      value: Various notice tree. Real within on go doctor officer glass.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.colour.autowhitebalance
+                    autoWhiteBalance:
+                      type: Property
+                      value: true
+                    n:
+                      type: Property
+                      value: Face picture case entire face house describe autho
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.a
+                    type: AutoWhiteBalance
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    AutoWhiteBalance:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/AutoWhiteBalance/model.yaml#/AutoWhiteBalance

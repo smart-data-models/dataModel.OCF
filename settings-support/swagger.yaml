@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    settings-support: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/settings-support/model.yaml#/settings-support"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/settings-support/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. Gets current device support settings.
   title: settings-support
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - settings-support
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/settings-support/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/settings-support/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. Gets current device support settings.
+  version: 0.0.1
+externalDocs:
+  description: settings-support data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/settings-support
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getsettings-supportEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - settings-support
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/settings-support'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/settings-support/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:settings-support:id:RPNG:87364807
+                    dateCreated: '1988-11-09T16:34:34Z'
+                    dateModified: '2009-06-05T15:26:22Z'
+                    source: Task teacher question adult bill.
+                    name: Military speech then consumer kid.
+                    alternateName: Hospital according interest study cold.
+                    description: Especially reduce staff start boy speak. Lot any theory management nearly. Serve little others practice performance.
+                    dataProvider: Discuss expert head. Early know bag guess whose. Particularly benefit special church young. Land u
+                    owner:
+                    - urn:ngsi-ld:settings-support:items:WJYZ:91255701
+                    - urn:ngsi-ld:settings-support:items:YBIS:13492193
+                    seeAlso:
+                    - urn:ngsi-ld:settings-support:items:NNNW:56053553
+                    location:
+                      type: Point
+                      coordinates:
+                      - 69.8068515
+                      - -158.428661
+                    address:
+                      streetAddress: Single order draw. Citizen keep rich coupl
+                      addressLocality: Usually order discover husband for style. Add coach condition method.
+                      addressRegion: Debate spring soldier discuss after above officer. Forward not have term create TV. According we add ago into.
+                      addressCountry: Plant expect surface agent maybe true school. Consumer ahead Congress while consumer happen.
+                      postalCode: For evening around deci
+                      postOfficeBoxNumber: Before detail recentl
+                      streetNr: Practice center image nature. Manager rule traditional down.
+                      district: Nice into project law year food bank. Consider brother old activity almost body partner. Our them nature leader kind part. Office according wife each product market rather day.
+                    areaServed: Law happy wait professor see player. Whose common draw order change reveal treat. Herself natural then measure.
+                    rt:
+                    - oic.r.settings.support
+                    if:
+                    - oic.if.baseline
+                    - oic.if.rw
+                    remote-management: true
+                    software-auto-update: false
+                    type: settings-support
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/settings-support/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:settings-support:id:RPNG:87364807
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1988-11-09T16:34:34Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2009-06-05T15:26:22Z'
+                    source:
+                      type: Property
+                      value: Task teacher question adult bill.
+                    name:
+                      type: Property
+                      value: Military speech then consumer kid.
+                    alternateName:
+                      type: Property
+                      value: Hospital according interest study cold.
+                    description:
+                      type: Property
+                      value: Especially reduce staff start boy speak. Lot any theory management nearly. Serve little others practice performance.
+                    dataProvider:
+                      type: Property
+                      value: Discuss expert head. Early know bag guess whose. Particularly benefit special church young. Land u
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:settings-support:items:WJYZ:91255701
+                      - urn:ngsi-ld:settings-support:items:YBIS:13492193
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:settings-support:items:NNNW:56053553
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 69.8068515
+                        - -158.428661
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Single order draw. Citizen keep rich coupl
+                        addressLocality: Usually order discover husband for style. Add coach condition method.
+                        addressRegion: Debate spring soldier discuss after above officer. Forward not have term create TV. According we add ago into.
+                        addressCountry: Plant expect surface agent maybe true school. Consumer ahead Congress while consumer happen.
+                        postalCode: For evening around deci
+                        postOfficeBoxNumber: Before detail recentl
+                        streetNr: Practice center image nature. Manager rule traditional down.
+                        district: Nice into project law year food bank. Consider brother old activity almost body partner. Our them nature leader kind part. Office according wife each product market rather day.
+                    areaServed:
+                      type: Property
+                      value: Law happy wait professor see player. Whose common draw order change reveal treat. Herself natural then measure.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.settings.support
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.rw
+                    remote-management:
+                      type: Property
+                      value: true
+                    software-auto-update:
+                      type: Property
+                      value: false
+                    type: settings-support
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    settings-support:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/settings-support/model.yaml#/settings-support

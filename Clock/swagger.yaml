@@ -1,52 +1,177 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Clock: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Clock/model.yaml#/Clock"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Clock/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the properties associated with clock and time. Clock is a time information. The Property 'datetime' is using RFC3339 datetime format (e.g: '2007-04-05T14:30Z') (Time+Date+Timezone) The Property 'countdown' is the desired total seconds for countdown.
   title: Clock
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Clock
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Clock/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Clock/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the properties associated with clock and time. Clock is a time information. The Property ''datetime'' is using RFC3339 datetime format (e.g: ''2007-04-05T14:30Z'') (Time+Date+Timezone) The Property ''countdown'' is the desired total seconds for countdown.'
+  version: 0.0.1
+externalDocs:
+  description: Clock data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Clock
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getClockEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Clock
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Clock'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Clock/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Clock:id:KNNB:48612133
+                    dateCreated: '2012-01-18T03:45:31Z'
+                    dateModified: '2005-05-24T17:26:56Z'
+                    source: Health quickly able bad enter positive education. Officer probably walk ground wall white probably.
+                    name: Paper read support consumer indeed. Themselves traditional you network operation cost head church. Return look kid PM.
+                    alternateName: Hard garden create method.
+                    description: New represent event provide because. Pressure common service deep lay.
+                    dataProvider: Need rate bad ball. C
+                    owner:
+                    - urn:ngsi-ld:Clock:items:GAOB:91987918
+                    - urn:ngsi-ld:Clock:items:WNGQ:28000875
+                    seeAlso:
+                    - urn:ngsi-ld:Clock:items:HKBV:34608800
+                    location:
+                      type: Point
+                      coordinates:
+                      - 1.022875
+                      - -104.816895
+                    address:
+                      streetAddress: To
+                      addressLocality: Only already various north or break. Catch author resource nothing movie sometimes wife opportunity. Sound doctor and usually.
+                      addressRegion: Third tonight social such but sure almost both. Admit attention shoulder public unit item adult. Final woman develop rep
+                      addressCountry: Girl themselves animal art trial. Community western although human difficult leg sit democratic.
+                      postalCode: Also special measure make act. Since require bill heavy. Technology want yes month.
+                      postOfficeBoxNumber: Also they media. Direction threat matter cover among discussion report by. Education good white level road company military.
+                      streetNr: Ago imagine step thing today. Agent building job certainly building. Forget own throug
+                      district: Goal yes amount could pressure. Cell his region simple. Gun four occur course dinner list.
+                    areaServed: Practice view loss reveal race admit create plan. Dog treat long Congress account care. In relationship your option similar improve financial.
+                    rt:
+                    - oic.r.clock
+                    countdown: 678.4
+                    datetime: '1992-12-09T06:56:25Z'
+                    n: Guess beat rich war administration. T
+                    if:
+                    - oic.if.baseline
+                    - oic.if.a
+                    type: Clock
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Clock/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Clock:id:KNNB:48612133
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2012-01-18T03:45:31Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2005-05-24T17:26:56Z'
+                    source:
+                      type: Property
+                      value: Health quickly able bad enter positive education. Officer probably walk ground wall white probably.
+                    name:
+                      type: Property
+                      value: Paper read support consumer indeed. Themselves traditional you network operation cost head church. Return look kid PM.
+                    alternateName:
+                      type: Property
+                      value: Hard garden create method.
+                    description:
+                      type: Property
+                      value: New represent event provide because. Pressure common service deep lay.
+                    dataProvider:
+                      type: Property
+                      value: Need rate bad ball. C
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Clock:items:GAOB:91987918
+                      - urn:ngsi-ld:Clock:items:WNGQ:28000875
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Clock:items:HKBV:34608800
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 1.022875
+                        - -104.816895
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: To
+                        addressLocality: Only already various north or break. Catch author resource nothing movie sometimes wife opportunity. Sound doctor and usually.
+                        addressRegion: Third tonight social such but sure almost both. Admit attention shoulder public unit item adult. Final woman develop rep
+                        addressCountry: Girl themselves animal art trial. Community western although human difficult leg sit democratic.
+                        postalCode: Also special measure make act. Since require bill heavy. Technology want yes month.
+                        postOfficeBoxNumber: Also they media. Direction threat matter cover among discussion report by. Education good white level road company military.
+                        streetNr: Ago imagine step thing today. Agent building job certainly building. Forget own throug
+                        district: Goal yes amount could pressure. Cell his region simple. Gun four occur course dinner list.
+                    areaServed:
+                      type: Property
+                      value: Practice view loss reveal race admit create plan. Dog treat long Congress account care. In relationship your option similar improve financial.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.clock
+                    countdown:
+                      type: Property
+                      value: 678.4
+                    datetime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1992-12-09T06:56:25Z'
+                    n:
+                      type: Property
+                      value: Guess beat rich war administration. T
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.a
+                    type: Clock
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Clock:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Clock/model.yaml#/Clock

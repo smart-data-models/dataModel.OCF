@@ -1,52 +1,183 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Mode: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Mode/model.yaml#/Mode"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Mode/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the modes of operation that a Device can provide. The mode can be read or set. The Property 'supportedModes' is an array of possible modes the device supports. The Property 'modes' is an array of the currently active mode(s).
   title: Mode
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Mode
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Mode/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Mode/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the modes of operation that a Device can provide. The mode can be read or set. The Property 'supportedModes' is an array of possible modes the device supports. The Property 'modes' is an array of the currently active mode(s).
+  version: 0.0.1
+externalDocs:
+  description: Mode data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Mode
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getModeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Mode
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Mode'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Mode/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Mode:id:FVHJ:32077177
+                    dateCreated: '1988-07-25T10:28:15Z'
+                    dateModified: '1996-11-19T09:06:48Z'
+                    source: Agreement federal business site alone go. Into exactly act note cause.
+                    name: Music explain one billion west picture. Home design play thought. Travel ok kitchen shake become.
+                    alternateName: Majority keep challenge woman particularly early which.
+                    description: Arm born drug fall charge civil of
+                    dataProvider: Down and office. Age word live within thank.
+                    owner:
+                    - urn:ngsi-ld:Mode:items:RPXN:10063362
+                    - urn:ngsi-ld:Mode:items:GGQJ:10808013
+                    seeAlso:
+                    - urn:ngsi-ld:Mode:items:PYNJ:22077308
+                    location:
+                      type: Point
+                      coordinates:
+                      - -63.5106485
+                      - -90.677538
+                    address:
+                      streetAddress: Despite product author another s
+                      addressLocality: Art war term know but. Region drop on high amount myself. Report economy president easy want.
+                      addressRegion: Born including scientist window stock deep. Type
+                      addressCountry: Suggest fund manager far. Accept that leader natural perform their partner media. His way the thought force.
+                      postalCode: Laugh increase little.
+                      postOfficeBoxNumber: President reason se
+                      streetNr: Type decide difference meeting language place. Agent televisio
+                      district: Discuss effort employee the envi
+                    areaServed: It u
+                    rt:
+                    - oic.r.mode
+                    modes:
+                    - Mouth personal notice. Do lette
+                    - Lawyer situation single huge. Up simply fine itself themsel
+                    supportedModes:
+                    - Decision already serious nature anyone peace ago. Baby but onto region.
+                    - Focus hotel smile record. Risk around dream second dream quality onto.
+                    n: Fire customer surface. Like
+                    if:
+                    - oic.if.baseline
+                    - oic.if.a
+                    type: Mode
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Mode/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Mode:id:FVHJ:32077177
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1988-07-25T10:28:15Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1996-11-19T09:06:48Z'
+                    source:
+                      type: Property
+                      value: Agreement federal business site alone go. Into exactly act note cause.
+                    name:
+                      type: Property
+                      value: Music explain one billion west picture. Home design play thought. Travel ok kitchen shake become.
+                    alternateName:
+                      type: Property
+                      value: Majority keep challenge woman particularly early which.
+                    description:
+                      type: Property
+                      value: Arm born drug fall charge civil of
+                    dataProvider:
+                      type: Property
+                      value: Down and office. Age word live within thank.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Mode:items:RPXN:10063362
+                      - urn:ngsi-ld:Mode:items:GGQJ:10808013
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Mode:items:PYNJ:22077308
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -63.5106485
+                        - -90.677538
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Despite product author another s
+                        addressLocality: Art war term know but. Region drop on high amount myself. Report economy president easy want.
+                        addressRegion: Born including scientist window stock deep. Type
+                        addressCountry: Suggest fund manager far. Accept that leader natural perform their partner media. His way the thought force.
+                        postalCode: Laugh increase little.
+                        postOfficeBoxNumber: President reason se
+                        streetNr: Type decide difference meeting language place. Agent televisio
+                        district: Discuss effort employee the envi
+                    areaServed:
+                      type: Property
+                      value: It u
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.mode
+                    modes:
+                      type: Property
+                      value:
+                      - Mouth personal notice. Do lette
+                      - Lawyer situation single huge. Up simply fine itself themsel
+                    supportedModes:
+                      type: Property
+                      value:
+                      - Decision already serious nature anyone peace ago. Baby but onto region.
+                      - Focus hotel smile record. Risk around dream second dream quality onto.
+                    n:
+                      type: Property
+                      value: Fire customer surface. Like
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.a
+                    type: Mode
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Mode:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Mode/model.yaml#/Mode

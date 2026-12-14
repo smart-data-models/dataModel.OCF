@@ -9,7 +9,7 @@ Smart Data Models Program adaptation of the original IoTData data Models. Gets c
 This data model comes from the original [Open Connectivity Foundation repository](https://github.com/openconnectivityfoundation/IoTDataModels). It has been extended to comply with NGSI requirements.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OCF/settings-support/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OCF/settings-support/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.OCF/blob/master/settings-support/doc/spec.md)
 

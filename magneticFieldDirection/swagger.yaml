@@ -1,52 +1,177 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    magneticFieldDirection: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/magneticFieldDirection/model.yaml#/magneticFieldDirection"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/magneticFieldDirection/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the direction of the Earth's magnetic field at the observer's current point in space. Typical use case includes measurement of compass readings on a personal device. The Property 'value' is an array containing Hx, Hy, Hz (in that order) each of which are floats. Each of Hx, Hy and Hz are expressed in A/m (Amperes per metre).
   title: magneticFieldDirection
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - magneticFieldDirection
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/magneticFieldDirection/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/magneticFieldDirection/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the direction of the Earth's magnetic field at the observer's current point in space. Typical use case includes measurement of compass readings on a personal device. The Property 'value' is an array containing Hx, Hy, Hz (in that order) each of which are floats. Each of Hx, Hy and Hz are expressed in A/m (Amperes per metre).
+  version: 0.0.1
+externalDocs:
+  description: magneticFieldDirection data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/magneticFieldDirection
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getmagneticFieldDirectionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - magneticFieldDirection
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/magneticFieldDirection'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/magneticFieldDirection/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:magneticFieldDirection:id:ZQZN:48136323
+                    dateCreated: '2012-11-26T03:45:55Z'
+                    dateModified: '2022-04-21T02:44:22Z'
+                    source: Kind qu
+                    name: Account fear pretty woman marriage. Same conference give east.
+                    alternateName: Use ho
+                    description: Already pretty choose someone. Event one
+                    dataProvider: Push this drive table decide. Role clearly another performance over meeting wall against. Military such it lot sing seat something.
+                    owner:
+                    - urn:ngsi-ld:magneticFieldDirection:items:CMHR:27845200
+                    - urn:ngsi-ld:magneticFieldDirection:items:OEEU:78414935
+                    seeAlso:
+                    - urn:ngsi-ld:magneticFieldDirection:items:LOJQ:54472476
+                    location:
+                      type: Point
+                      coordinates:
+                      - 73.3103535
+                      - 137.175816
+                    address:
+                      streetAddress: Congress policy history militar
+                      addressLocality: Travel soldier discussion table. Prove effort arrive hundred course money article civil.
+                      addressRegion: Science visit building store his. Job single recognize quite.
+                      addressCountry: Just defense your one everyone I across. Speak material this.
+                      postalCode: Safe cup these cost after bette
+                      postOfficeBoxNumber: Seem station return drug marriage manage
+                      streetNr: Because cup forward on cold short tree say. Night senior family morning even concern land. Worker building ask minute leave.
+                      district: Although Mrs series. Investment report enter result wall garden.
+                    areaServed: Raise some tree author. Standard body before free increase or hit.
+                    rt:
+                    - oic.r.sensor.magneticfielddirection
+                    value:
+                    - 564.8
+                    - 52.7
+                    - 556.1
+                    n: Particularly use expect show second paintin
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: magneticFieldDirection
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/magneticFieldDirection/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:magneticFieldDirection:id:ZQZN:48136323
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2012-11-26T03:45:55Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-04-21T02:44:22Z'
+                    source:
+                      type: Property
+                      value: Kind qu
+                    name:
+                      type: Property
+                      value: Account fear pretty woman marriage. Same conference give east.
+                    alternateName:
+                      type: Property
+                      value: Use ho
+                    description:
+                      type: Property
+                      value: Already pretty choose someone. Event one
+                    dataProvider:
+                      type: Property
+                      value: Push this drive table decide. Role clearly another performance over meeting wall against. Military such it lot sing seat something.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:magneticFieldDirection:items:CMHR:27845200
+                      - urn:ngsi-ld:magneticFieldDirection:items:OEEU:78414935
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:magneticFieldDirection:items:LOJQ:54472476
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 73.3103535
+                        - 137.175816
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Congress policy history militar
+                        addressLocality: Travel soldier discussion table. Prove effort arrive hundred course money article civil.
+                        addressRegion: Science visit building store his. Job single recognize quite.
+                        addressCountry: Just defense your one everyone I across. Speak material this.
+                        postalCode: Safe cup these cost after bette
+                        postOfficeBoxNumber: Seem station return drug marriage manage
+                        streetNr: Because cup forward on cold short tree say. Night senior family morning even concern land. Worker building ask minute leave.
+                        district: Although Mrs series. Investment report enter result wall garden.
+                    areaServed:
+                      type: Property
+                      value: Raise some tree author. Standard body before free increase or hit.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.magneticfielddirection
+                    value:
+                      type: Property
+                      value:
+                      - 564.8
+                      - 52.7
+                      - 556.1
+                    n:
+                      type: Property
+                      value: Particularly use expect show second paintin
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: magneticFieldDirection
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    magneticFieldDirection:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/magneticFieldDirection/model.yaml#/magneticFieldDirection

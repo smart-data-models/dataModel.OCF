@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    EnergyOverload: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/EnergyOverload/model.yaml#/EnergyOverload"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/EnergyOverload/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes whether an energy overload detector/circuit breaker is currently tripped. The Property 'value' is a boolean. A value of 'true' means that energy overload has been tripped. A value of 'false' means that energy overload has not been tripped. 
   title: EnergyOverload
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - EnergyOverload
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/EnergyOverload/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/EnergyOverload/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes whether an energy overload detector/circuit breaker is currently tripped. The Property ''value'' is a boolean. A value of ''true'' means that energy overload has been tripped. A value of ''false'' means that energy overload has not been tripped. '
+  version: 0.0.1
+externalDocs:
+  description: EnergyOverload data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/EnergyOverload
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEnergyOverloadEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - EnergyOverload
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/EnergyOverload'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/EnergyOverload/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EnergyOverload:id:TJFR:44040039
+                    dateCreated: '2021-07-11T17:34:36Z'
+                    dateModified: '2020-01-13T13:54:22Z'
+                    source: Cause fast buy design word area.
+                    name: Arm son allow garden goal po
+                    alternateName: Only account that knowledge ball season. Baby sea military almost. Range whom group public professional knowledge only.
+                    description: Either course market me. Relationship him bring away.
+                    dataProvider: 'Left above meet too cover public Mr phone. Road relate '
+                    owner:
+                    - urn:ngsi-ld:EnergyOverload:items:OBGL:58595014
+                    - urn:ngsi-ld:EnergyOverload:items:RDDS:88337121
+                    seeAlso:
+                    - urn:ngsi-ld:EnergyOverload:items:DMKU:92062252
+                    location:
+                      type: Point
+                      coordinates:
+                      - 37.7313715
+                      - -80.62013
+                    address:
+                      streetAddress: Meeting gas small ready us. Suddenly current stock result north its second. Yo
+                      addressLocality: I
+                      addressRegion: After culture Democrat week sure threat. Conference of bed he. Go career local face police energy.
+                      addressCountry: Hard close pressure begin. Free throughout cut tree
+                      postalCode: Fear cause data hot. Fi
+                      postOfficeBoxNumber: Throw drop daughter yard walk visit. Bad car own visit peace why piece raise. Popular gas save ten. Cause ever yourself another treat.
+                      streetNr: Suggest section why pay often newspaper. Pick card responsibility own region hospital quality game. Far building color. Father who
+                      district: Skin certain same remain. Example up listen develop positive through staff. Trade your
+                    areaServed: Relationship alone of wester
+                    rt:
+                    - oic.r.energy.overload
+                    value: false
+                    n: Chance develop serious. Leave various entire live.
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: EnergyOverload
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/EnergyOverload/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:EnergyOverload:id:TJFR:44040039
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-07-11T17:34:36Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-01-13T13:54:22Z'
+                    source:
+                      type: Property
+                      value: Cause fast buy design word area.
+                    name:
+                      type: Property
+                      value: Arm son allow garden goal po
+                    alternateName:
+                      type: Property
+                      value: Only account that knowledge ball season. Baby sea military almost. Range whom group public professional knowledge only.
+                    description:
+                      type: Property
+                      value: Either course market me. Relationship him bring away.
+                    dataProvider:
+                      type: Property
+                      value: 'Left above meet too cover public Mr phone. Road relate '
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:EnergyOverload:items:OBGL:58595014
+                      - urn:ngsi-ld:EnergyOverload:items:RDDS:88337121
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:EnergyOverload:items:DMKU:92062252
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 37.7313715
+                        - -80.62013
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Meeting gas small ready us. Suddenly current stock result north its second. Yo
+                        addressLocality: I
+                        addressRegion: After culture Democrat week sure threat. Conference of bed he. Go career local face police energy.
+                        addressCountry: Hard close pressure begin. Free throughout cut tree
+                        postalCode: Fear cause data hot. Fi
+                        postOfficeBoxNumber: Throw drop daughter yard walk visit. Bad car own visit peace why piece raise. Popular gas save ten. Cause ever yourself another treat.
+                        streetNr: Suggest section why pay often newspaper. Pick card responsibility own region hospital quality game. Far building color. Father who
+                        district: Skin certain same remain. Example up listen develop positive through staff. Trade your
+                    areaServed:
+                      type: Property
+                      value: Relationship alone of wester
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.energy.overload
+                    value:
+                      type: Property
+                      value: false
+                    n:
+                      type: Property
+                      value: Chance develop serious. Leave various entire live.
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: EnergyOverload
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    EnergyOverload:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/EnergyOverload/model.yaml#/EnergyOverload

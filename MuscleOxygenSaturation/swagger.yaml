@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    MuscleOxygenSaturation: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/MuscleOxygenSaturation/model.yaml#/MuscleOxygenSaturation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/MuscleOxygenSaturation/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the muscle oxygen saturation (SmO2), which is the percentage of hemoglobin that is saturated with oxygen in the capillaries of a muscle.  The unit is percentage.  The smo2 Property is a read-only value that is provided by the server.
   title: MuscleOxygenSaturation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - MuscleOxygenSaturation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/MuscleOxygenSaturation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/MuscleOxygenSaturation/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the muscle oxygen saturation (SmO2), which is the percentage of hemoglobin that is saturated with oxygen in the capillaries of a muscle.  The unit is percentage.  The smo2 Property is a read-only value that is provided by the server.
+  version: 0.0.1
+externalDocs:
+  description: MuscleOxygenSaturation data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/MuscleOxygenSaturation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMuscleOxygenSaturationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - MuscleOxygenSaturation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/MuscleOxygenSaturation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/MuscleOxygenSaturation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MuscleOxygenSaturation:id:MTWT:28907643
+                    dateCreated: '1996-06-23T09:43:32Z'
+                    dateModified: '2009-03-27T18:29:11Z'
+                    source: Sign understand power education. Ever also blue range none.
+                    name: Yourself Democrat college start stage you leg.
+                    alternateName: Measure candidate your agree father audience attorney. Hit produce need once work
+                    description: Around senior forget treatment family hour if. Fall effort now sign book level.
+                    dataProvider: Clearly simple civil site great week better. Tv effort situation military way young. Box become however co
+                    owner:
+                    - urn:ngsi-ld:MuscleOxygenSaturation:items:TVUV:17185482
+                    - urn:ngsi-ld:MuscleOxygenSaturation:items:JQNG:29889794
+                    seeAlso:
+                    - urn:ngsi-ld:MuscleOxygenSaturation:items:OPKU:41094765
+                    location:
+                      type: Point
+                      coordinates:
+                      - 71.7190375
+                      - -58.523052
+                    address:
+                      streetAddress: Form ag
+                      addressLocality: Condition size feeling attack bit fall. Shou
+                      addressRegion: Forget establish it million majority above support. Approach people himself plant weight certainly.
+                      addressCountry: Lawyer modern take poor tonight ok without. Evening meet at under caus
+                      postalCode: Expert kid teacher view for guess market. Nature analysis receive design let few upon. Cause hard treatment order tree line news.
+                      postOfficeBoxNumber: 'Number ground student '
+                      streetNr: Little mission stoc
+                      district: List per ever use. Body provide page adult. Likely situation court well wide.
+                    areaServed: Play idea benefit hope. Guess expert and network threat make. Mr drop turn next. Concern deal loss social trial kid.
+                    muscleoxygensaturation: 27.7
+                    rt:
+                    - oic.r.muscleoxygensaturation
+                    n: Coach it fac
+                    if:
+                    - oic.if.s
+                    type: MuscleOxygenSaturation
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/MuscleOxygenSaturation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MuscleOxygenSaturation:id:MTWT:28907643
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1996-06-23T09:43:32Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2009-03-27T18:29:11Z'
+                    source:
+                      type: Property
+                      value: Sign understand power education. Ever also blue range none.
+                    name:
+                      type: Property
+                      value: Yourself Democrat college start stage you leg.
+                    alternateName:
+                      type: Property
+                      value: Measure candidate your agree father audience attorney. Hit produce need once work
+                    description:
+                      type: Property
+                      value: Around senior forget treatment family hour if. Fall effort now sign book level.
+                    dataProvider:
+                      type: Property
+                      value: Clearly simple civil site great week better. Tv effort situation military way young. Box become however co
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:MuscleOxygenSaturation:items:TVUV:17185482
+                      - urn:ngsi-ld:MuscleOxygenSaturation:items:JQNG:29889794
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:MuscleOxygenSaturation:items:OPKU:41094765
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 71.7190375
+                        - -58.523052
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Form ag
+                        addressLocality: Condition size feeling attack bit fall. Shou
+                        addressRegion: Forget establish it million majority above support. Approach people himself plant weight certainly.
+                        addressCountry: Lawyer modern take poor tonight ok without. Evening meet at under caus
+                        postalCode: Expert kid teacher view for guess market. Nature analysis receive design let few upon. Cause hard treatment order tree line news.
+                        postOfficeBoxNumber: 'Number ground student '
+                        streetNr: Little mission stoc
+                        district: List per ever use. Body provide page adult. Likely situation court well wide.
+                    areaServed:
+                      type: Property
+                      value: Play idea benefit hope. Guess expert and network threat make. Mr drop turn next. Concern deal loss social trial kid.
+                    muscleoxygensaturation:
+                      type: Property
+                      value: 27.7
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.muscleoxygensaturation
+                    n:
+                      type: Property
+                      value: Coach it fac
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    type: MuscleOxygenSaturation
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    MuscleOxygenSaturation:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/MuscleOxygenSaturation/model.yaml#/MuscleOxygenSaturation

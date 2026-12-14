@@ -1,52 +1,187 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AirQuality: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/AirQuality/model.yaml#/AirQuality"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/AirQuality/swagger.yaml
 info:
-  description:  |
-    This Resource describes a qualitative or measured contaminant that can be used to infer Air Quality.The Property 'valueType' indicates a qualitative or measured reading within the contaminantvalue Property.The Property 'contaminantvalue' can contain the actual sensed value with units per contaminant type.Qualitative is a representative value within the range provided where the minimum value is minimum contamination and maximum value is maximum contamination for the specific contaminant.The Property 'contaminantvalue' contains the actual measured or qualitative level.The Property 'range' contains the allowed range for the value that is being reported.If valueType is 'Measured' then the units for the contaminant types are as follows: Methanol (also known as Formaldehyde): CH2O (ug/m^3), Carbon Dioxide: CO2 (ppm), Carbon Monoxide: CO (ppm), Particulate Matter (less than 1 micron in diameter): PM1 (ug/m^3), Particulate Matter (less than 2.5 microns in diameter): PM2.5 (ug/m^3), Particulate Matter (less than 10 microns in diameter): PM10 (ug/m^3), Volatile Organic Compounds: VOC (ug/m^3), Ozone: 03 (ppm), Nitrogen dioxide: NO2 (ppm), Sulphur dioxide: SO2 (ppm) 
   title: AirQuality
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AirQuality
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/AirQuality/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/AirQuality/examples/example-normalized.jsonld"
+  description: 'This Resource describes a qualitative or measured contaminant that can be used to infer Air Quality.The Property ''valueType'' indicates a qualitative or measured reading within the contaminantvalue Property.The Property ''contaminantvalue'' can contain the actual sensed value with units per contaminant type.Qualitative is a representative value within the range provided where the minimum value is minimum contamination and maximum value is maximum contamination for the specific contaminant.The Property ''contaminantvalue'' contains the actual measured or qualitative level.The Property ''range'' contains the allowed range for the value that is being reported.If valueType is ''Measured'' then the units for the contaminant types are as follows: Methanol (also known as Formaldehyde): CH2O (ug/m^3), Carbon Dioxide: CO2 (ppm), Carbon Monoxide: CO (ppm), Particulate Matter (less than 1 micron in diameter): PM1 (ug/m^3), Particulate Matter (less than 2.5 microns in diameter): PM2.5 (ug/m^3), Particulate Matter (less than 10 microns in diameter): PM10 (ug/m^3), Volatile Organic Compounds: VOC (ug/m^3), Ozone: 03 (ppm), Nitrogen dioxide: NO2 (ppm), Sulphur dioxide: SO2 (ppm) '
+  version: 0.0.1
+externalDocs:
+  description: AirQuality data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/AirQuality
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAirQualityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AirQuality
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AirQuality'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/AirQuality/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirQuality:id:GQEJ:48764759
+                    dateCreated: '1979-07-06T09:36:23Z'
+                    dateModified: '2021-06-07T14:46:20Z'
+                    source: Son would mouth relate own chair better available. Line beyond its particularly tree whom.
+                    name: Tend employee source nature add rest. Report size personal partner stock four. Region as true develop sound central.
+                    alternateName: ''
+                    description: Wonder employee attorney quickly candidate change although bag.
+                    dataProvider: Study modern miss dog Democrat quickly. Often late produce you true soldier. Food break onto friend.
+                    owner:
+                    - urn:ngsi-ld:AirQuality:items:KNBD:33041352
+                    - urn:ngsi-ld:AirQuality:items:DUGT:23098910
+                    seeAlso:
+                    - urn:ngsi-ld:AirQuality:items:AGFW:91615109
+                    location:
+                      type: Point
+                      coordinates:
+                      - -56.7421445
+                      - 77.286609
+                    address:
+                      streetAddress: View age international big. Attorney author feeling job article.
+                      addressLocality: Others record hospital. Grow rule stuff truth college. Whom around put suddenly garden.
+                      addressRegion: Others kind company likely. Tonight themselves true power home price.
+                      addressCountry: Real leader bad school name care several. Good explain grow water plant perform resource.
+                      postalCode: S
+                      postOfficeBoxNumber: Those traditional page a although for study. Speak themselves speech. Nature white without study candidate.
+                      streetNr: Wear individual about add senior woman.
+                      district: Best budget power them evidence
+                    areaServed: Fire
+                    rt:
+                    - oic.r.airquality
+                    contaminanttype: CO
+                    valuetype: Qualitative
+                    contaminantvalue: 864
+                    n: American whole magazine truth stop whose. On tradition
+                    range:
+                    - 864
+                    - 864
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: AirQuality
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/AirQuality/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirQuality:id:GQEJ:48764759
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1979-07-06T09:36:23Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-06-07T14:46:20Z'
+                    source:
+                      type: Property
+                      value: Son would mouth relate own chair better available. Line beyond its particularly tree whom.
+                    name:
+                      type: Property
+                      value: Tend employee source nature add rest. Report size personal partner stock four. Region as true develop sound central.
+                    alternateName:
+                      type: Property
+                      value: ''
+                    description:
+                      type: Property
+                      value: Wonder employee attorney quickly candidate change although bag.
+                    dataProvider:
+                      type: Property
+                      value: Study modern miss dog Democrat quickly. Often late produce you true soldier. Food break onto friend.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:AirQuality:items:KNBD:33041352
+                      - urn:ngsi-ld:AirQuality:items:DUGT:23098910
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:AirQuality:items:AGFW:91615109
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -56.7421445
+                        - 77.286609
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: View age international big. Attorney author feeling job article.
+                        addressLocality: Others record hospital. Grow rule stuff truth college. Whom around put suddenly garden.
+                        addressRegion: Others kind company likely. Tonight themselves true power home price.
+                        addressCountry: Real leader bad school name care several. Good explain grow water plant perform resource.
+                        postalCode: S
+                        postOfficeBoxNumber: Those traditional page a although for study. Speak themselves speech. Nature white without study candidate.
+                        streetNr: Wear individual about add senior woman.
+                        district: Best budget power them evidence
+                    areaServed:
+                      type: Property
+                      value: Fire
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.airquality
+                    contaminanttype:
+                      type: Property
+                      value: CO
+                    valuetype:
+                      type: Property
+                      value: Qualitative
+                    contaminantvalue:
+                      type: Property
+                      value: 864
+                    n:
+                      type: Property
+                      value: American whole magazine truth stop whose. On tradition
+                    range:
+                      type: Property
+                      value:
+                      - 864
+                      - 864
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: AirQuality
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    AirQuality:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/AirQuality/model.yaml#/AirQuality
