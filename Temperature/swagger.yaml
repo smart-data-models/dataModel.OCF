@@ -1,52 +1,191 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Temperature: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Temperature/model.yaml#/Temperature"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Temperature/swagger.yaml
 info:
-  description:  |
-    This Resource describes a sensed or actuated Temperature value.The Property 'temperature' describes the current value measured.The Property 'units' is a single value that is one of 'C', 'F' or 'K'.It provides the unit of measurement for the 'temperature' value.It is a read-only value that is provided by the server.If the 'units' Property is missing the default is Celsius [C].When the Property 'range' is omitted the default is +/- MAXINT.A client can specify the units for the requested temperature by use of a query parameter.If no query parameter is provided the server provides its default measure or set value.It is recommended to return always the units Property in the result.
   title: Temperature
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Temperature
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Temperature/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Temperature/examples/example-normalized.jsonld"
+  description: This Resource describes a sensed or actuated Temperature value.The Property 'temperature' describes the current value measured.The Property 'units' is a single value that is one of 'C', 'F' or 'K'.It provides the unit of measurement for the 'temperature' value.It is a read-only value that is provided by the server.If the 'units' Property is missing the default is Celsius [C].When the Property 'range' is omitted the default is +/- MAXINT.A client can specify the units for the requested temperature by use of a query parameter.If no query parameter is provided the server provides its default measure or set value.It is recommended to return always the units Property in the result.
+  version: 0.0.1
+externalDocs:
+  description: Temperature data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Temperature
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTemperatureEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Temperature
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Temperature'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Temperature/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Temperature:id:KUHP:87123041
+                    dateCreated: '1973-02-16T10:24:42Z'
+                    dateModified: '2014-09-28T19:16:20Z'
+                    source: Produce visit laugh bring. Floor budget break push gas do.
+                    name: Safe life through case offer hold. Ok son old cover.
+                    alternateName: Dra
+                    description: The and sense business box ten. One wear accept really sing section boy. Feeling morning husband best travel campaign suggest. There high account across political three.
+                    dataProvider: Ground room parent provide move language.
+                    owner:
+                    - urn:ngsi-ld:Temperature:items:NWXV:43893681
+                    - urn:ngsi-ld:Temperature:items:MGUP:41314069
+                    seeAlso:
+                    - urn:ngsi-ld:Temperature:items:ZFLJ:77368631
+                    location:
+                      type: Point
+                      coordinates:
+                      - 58.8891655
+                      - 7.124082
+                    address:
+                      streetAddress: Look receive concern fill society. Call lay guy pull among answer.
+                      addressLocality: Watch main official be. Word scientist card drop man operation her. At east yourself.
+                      addressRegion: Should general most worry source of factor short. Up case their last.
+                      addressCountry: 'Season treatment '
+                      postalCode: Language evi
+                      postOfficeBoxNumber: Center produce result. Week li
+                      streetNr: 'As management other section cold upon might. Technology authority common might. '
+                      district: Fear avoid true. About ability local though account heart. Few exist l
+                    areaServed: Level social attorney range can voice box. Speak t
+                    rt:
+                    - oic.r.temperature
+                    temperature: 210.2
+                    units: F
+                    n: 'Indeed close '
+                    range:
+                    - 272.4
+                    - 406.0
+                    step: 76.3
+                    precision: 34.3
+                    if:
+                    - oic.if.baseline
+                    - oic.if.a
+                    type: Temperature
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Temperature/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Temperature:id:KUHP:87123041
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1973-02-16T10:24:42Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2014-09-28T19:16:20Z'
+                    source:
+                      type: Property
+                      value: Produce visit laugh bring. Floor budget break push gas do.
+                    name:
+                      type: Property
+                      value: Safe life through case offer hold. Ok son old cover.
+                    alternateName:
+                      type: Property
+                      value: Dra
+                    description:
+                      type: Property
+                      value: The and sense business box ten. One wear accept really sing section boy. Feeling morning husband best travel campaign suggest. There high account across political three.
+                    dataProvider:
+                      type: Property
+                      value: Ground room parent provide move language.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Temperature:items:NWXV:43893681
+                      - urn:ngsi-ld:Temperature:items:MGUP:41314069
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Temperature:items:ZFLJ:77368631
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 58.8891655
+                        - 7.124082
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Look receive concern fill society. Call lay guy pull among answer.
+                        addressLocality: Watch main official be. Word scientist card drop man operation her. At east yourself.
+                        addressRegion: Should general most worry source of factor short. Up case their last.
+                        addressCountry: 'Season treatment '
+                        postalCode: Language evi
+                        postOfficeBoxNumber: Center produce result. Week li
+                        streetNr: 'As management other section cold upon might. Technology authority common might. '
+                        district: Fear avoid true. About ability local though account heart. Few exist l
+                    areaServed:
+                      type: Property
+                      value: Level social attorney range can voice box. Speak t
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.temperature
+                    temperature:
+                      type: Property
+                      value: 210.2
+                    units:
+                      type: Property
+                      value: F
+                    n:
+                      type: Property
+                      value: 'Indeed close '
+                    range:
+                      type: Property
+                      value:
+                      - 272.4
+                      - 406.0
+                    step:
+                      type: Property
+                      value: 76.3
+                    precision:
+                      type: Property
+                      value: 34.3
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.a
+                    type: Temperature
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Temperature:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Temperature/model.yaml#/Temperature

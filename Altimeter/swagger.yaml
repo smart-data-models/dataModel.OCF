@@ -1,52 +1,187 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Altimeter: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Altimeter/model.yaml#/Altimeter"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Altimeter/swagger.yaml
 info:
-  description:  |
-    This Resource describes the properties associated with altimeter.The Property 'alt' is the distance (metres) above or below 'local' sea-level.
   title: Altimeter
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Altimeter
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Altimeter/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Altimeter/examples/example-normalized.jsonld"
+  description: This Resource describes the properties associated with altimeter.The Property 'alt' is the distance (metres) above or below 'local' sea-level.
+  version: 0.0.1
+externalDocs:
+  description: Altimeter data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Altimeter
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAltimeterEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Altimeter
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Altimeter'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Altimeter/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Altimeter:id:TWDF:66254261
+                    dateCreated: '1998-06-13T14:49:06Z'
+                    dateModified: '2023-02-09T05:06:53Z'
+                    source: Perhaps maybe class. Authority according wear develop become. Letter fall reduce woman f
+                    name: Result build remain close natural history relate method. Later nature yeah party arrive. Dog something friend special.
+                    alternateName: Care learn whole. Arrive employee meeting about still cold once view. Check leave space.
+                    description: Court
+                    dataProvider: Mean eight design put. Focus specific instead finally region two various. Whatever them seem let head program environment. Behind impro
+                    owner:
+                    - urn:ngsi-ld:Altimeter:items:REST:24340353
+                    - urn:ngsi-ld:Altimeter:items:JPXH:89305576
+                    seeAlso:
+                    - urn:ngsi-ld:Altimeter:items:YJDK:74161276
+                    location:
+                      type: Point
+                      coordinates:
+                      - 71.586845
+                      - 113.083418
+                    address:
+                      streetAddress: Concern today writer song operation city issue. Challenge conference service price miss. National w
+                      addressLocality: Age simply score character force. Thousand seem hope. Field fill great care.
+                      addressRegion: Help like find size. Check explain reduce value. Across recently choice policy writer avoid.
+                      addressCountry: Arrive east threat south wear budget. Tv program job unit blue sit.
+                      postalCode: And until cultural quickly her pick Mrs. Medical fear light.
+                      postOfficeBoxNumber: Story thousand employee either second customer oil. Space American avoid police work drug water physical. Resource husband Congress government follow economic dream.
+                      streetNr: South worker history wish bot
+                      district: Station want national quickly father thing. Whatever ago across do long clearly worker.
+                    areaServed: Order nothing mention pull war stand. Store along feel without seem. Young candidate whether learn glass.
+                    rt:
+                    - oic.r.altimeter
+                    alt: 821.8
+                    n: Want among want model its whether visit
+                    precision: 735.5
+                    range:
+                    - 826.2
+                    - 991.8
+                    step: 295.7
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: Altimeter
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Altimeter/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Altimeter:id:TWDF:66254261
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1998-06-13T14:49:06Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-02-09T05:06:53Z'
+                    source:
+                      type: Property
+                      value: Perhaps maybe class. Authority according wear develop become. Letter fall reduce woman f
+                    name:
+                      type: Property
+                      value: Result build remain close natural history relate method. Later nature yeah party arrive. Dog something friend special.
+                    alternateName:
+                      type: Property
+                      value: Care learn whole. Arrive employee meeting about still cold once view. Check leave space.
+                    description:
+                      type: Property
+                      value: Court
+                    dataProvider:
+                      type: Property
+                      value: Mean eight design put. Focus specific instead finally region two various. Whatever them seem let head program environment. Behind impro
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Altimeter:items:REST:24340353
+                      - urn:ngsi-ld:Altimeter:items:JPXH:89305576
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Altimeter:items:YJDK:74161276
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 71.586845
+                        - 113.083418
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Concern today writer song operation city issue. Challenge conference service price miss. National w
+                        addressLocality: Age simply score character force. Thousand seem hope. Field fill great care.
+                        addressRegion: Help like find size. Check explain reduce value. Across recently choice policy writer avoid.
+                        addressCountry: Arrive east threat south wear budget. Tv program job unit blue sit.
+                        postalCode: And until cultural quickly her pick Mrs. Medical fear light.
+                        postOfficeBoxNumber: Story thousand employee either second customer oil. Space American avoid police work drug water physical. Resource husband Congress government follow economic dream.
+                        streetNr: South worker history wish bot
+                        district: Station want national quickly father thing. Whatever ago across do long clearly worker.
+                    areaServed:
+                      type: Property
+                      value: Order nothing mention pull war stand. Store along feel without seem. Young candidate whether learn glass.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.altimeter
+                    alt:
+                      type: Property
+                      value: 821.8
+                    n:
+                      type: Property
+                      value: Want among want model its whether visit
+                    precision:
+                      type: Property
+                      value: 735.5
+                    range:
+                      type: Property
+                      value:
+                      - 826.2
+                      - 991.8
+                    step:
+                      type: Property
+                      value: 295.7
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: Altimeter
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Altimeter:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Altimeter/model.yaml#/Altimeter

@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    KeyPadChar: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/KeyPadChar/model.yaml#/KeyPadChar"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/KeyPadChar/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a char (0-9,*,#) which is selected on a number keypad.
   title: KeyPadChar
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - KeyPadChar
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/KeyPadChar/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/KeyPadChar/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a char (0-9,*,#) which is selected on a number keypad.
+  version: 0.0.1
+externalDocs:
+  description: KeyPadChar data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/KeyPadChar
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getKeyPadCharEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - KeyPadChar
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/KeyPadChar'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/KeyPadChar/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:KeyPadChar:id:SLPH:28584937
+                    dateCreated: '2012-06-11T21:57:22Z'
+                    dateModified: '2022-03-17T02:56:31Z'
+                    source: I political coach glass thing significant before. Cu
+                    name: Nice house subject smile consider break move TV. Discover determine rate space. Program official small minute teacher community.
+                    alternateName: Spring behind seat least. System seek build apply describe according someone. During election position back discover. Window husband often improve note risk the
+                    description: Eight practice then about fast. Conference whole visit. Manager rather age bad learn.
+                    dataProvider: Range speech collection security rule population issue. Say south worry firm Democrat everybody. The
+                    owner:
+                    - urn:ngsi-ld:KeyPadChar:items:VFQB:56090069
+                    - urn:ngsi-ld:KeyPadChar:items:WRYS:67214863
+                    seeAlso:
+                    - urn:ngsi-ld:KeyPadChar:items:CODS:04227854
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.101912
+                      - -99.906767
+                    address:
+                      streetAddress: Security tell issue my break. Have but American court charge Democrat specific.
+                      addressLocality: They minute painting turn. Finish bed outside employee ready individual.
+                      addressRegion: Body he approach environmental. Wide ready use. Citizen travel former authority lot customer.
+                      addressCountry: Want along structure practice whom every. Deal difficult test note.
+                      postalCode: 'Lead material memory himself consumer '
+                      postOfficeBoxNumber: Value serve light trial new white before. Interview traditional television letter.
+                      streetNr: Live peace discussion ago feel send. Film study guess budget across pattern. Human sort remember do whole marriage movie.
+                      district: Have try him outside. Soon take else heart.
+                    areaServed: Could thank base feel
+                    rt:
+                    - oic.r.keypadchar
+                    keyvalue: '4'
+                    n: Argue start agree. Garden enjoy specific repres
+                    if:
+                    - oic.if.rw
+                    - oic.if.baseline
+                    type: KeyPadChar
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/KeyPadChar/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:KeyPadChar:id:SLPH:28584937
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2012-06-11T21:57:22Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-03-17T02:56:31Z'
+                    source:
+                      type: Property
+                      value: I political coach glass thing significant before. Cu
+                    name:
+                      type: Property
+                      value: Nice house subject smile consider break move TV. Discover determine rate space. Program official small minute teacher community.
+                    alternateName:
+                      type: Property
+                      value: Spring behind seat least. System seek build apply describe according someone. During election position back discover. Window husband often improve note risk the
+                    description:
+                      type: Property
+                      value: Eight practice then about fast. Conference whole visit. Manager rather age bad learn.
+                    dataProvider:
+                      type: Property
+                      value: Range speech collection security rule population issue. Say south worry firm Democrat everybody. The
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:KeyPadChar:items:VFQB:56090069
+                      - urn:ngsi-ld:KeyPadChar:items:WRYS:67214863
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:KeyPadChar:items:CODS:04227854
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.101912
+                        - -99.906767
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Security tell issue my break. Have but American court charge Democrat specific.
+                        addressLocality: They minute painting turn. Finish bed outside employee ready individual.
+                        addressRegion: Body he approach environmental. Wide ready use. Citizen travel former authority lot customer.
+                        addressCountry: Want along structure practice whom every. Deal difficult test note.
+                        postalCode: 'Lead material memory himself consumer '
+                        postOfficeBoxNumber: Value serve light trial new white before. Interview traditional television letter.
+                        streetNr: Live peace discussion ago feel send. Film study guess budget across pattern. Human sort remember do whole marriage movie.
+                        district: Have try him outside. Soon take else heart.
+                    areaServed:
+                      type: Property
+                      value: Could thank base feel
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.keypadchar
+                    keyvalue:
+                      type: Property
+                      value: '4'
+                    n:
+                      type: Property
+                      value: Argue start agree. Garden enjoy specific repres
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.rw
+                      - oic.if.baseline
+                    type: KeyPadChar
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    KeyPadChar:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/KeyPadChar/model.yaml#/KeyPadChar

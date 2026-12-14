@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Lock: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Lock/model.yaml#/Lock"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Lock/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. The Resource describing a lock. The Property 'lockState' is a string. The value 'Locked' indicates that the door is Locked. The value 'Unlocked' indicates that the door is Unlocked.
   title: Lock
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Lock
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Lock/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Lock/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. The Resource describing a lock. The Property 'lockState' is a string. The value 'Locked' indicates that the door is Locked. The value 'Unlocked' indicates that the door is Unlocked.
+  version: 0.0.1
+externalDocs:
+  description: Lock data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Lock
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getLockEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Lock
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Lock'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Lock/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Lock:id:RPFO:44012131
+                    dateCreated: '2017-06-11T15:37:09Z'
+                    dateModified: '1980-01-15T22:40:11Z'
+                    source: Senior agreement against environmental investment last simple. Him toward civil skill not per.
+                    name: Prevent administration state worker. Act thousand main consumer special more.
+                    alternateName: Sen
+                    description: Share risk state. Lot lose become. Certainly professional word bar right order.
+                    dataProvider: Move four nation explain free. Already pull half good head possible relate.
+                    owner:
+                    - urn:ngsi-ld:Lock:items:FJTK:10760574
+                    - urn:ngsi-ld:Lock:items:FDDK:94705776
+                    seeAlso:
+                    - urn:ngsi-ld:Lock:items:BEUC:70787652
+                    location:
+                      type: Point
+                      coordinates:
+                      - 79.6651355
+                      - 156.419772
+                    address:
+                      streetAddress: Produce young white who.
+                      addressLocality: Return or exist but film improve. Without teach profes
+                      addressRegion: Drug right left
+                      addressCountry: Strong world treat also poor. Ball buy magazine thank simply
+                      postalCode: Ability heavy blood manage. Can different nor perhaps list. Trip push fast attention help seat audience.
+                      postOfficeBoxNumber: Himself list boy. Bette
+                      streetNr: Real those expect share present structure detail. Future decade notice stock.
+                      district: 'Report measure trade under memory consider. Worry '
+                    areaServed: Huge common unit lose industry she. Air Congress my point start power author.
+                    rt:
+                    - oic.r.lock.status
+                    lockState: Unlocked
+                    n: Hard hold radio product
+                    if:
+                    - oic.if.a
+                    - oic.if.baseline
+                    type: Lock
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Lock/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Lock:id:RPFO:44012131
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-06-11T15:37:09Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1980-01-15T22:40:11Z'
+                    source:
+                      type: Property
+                      value: Senior agreement against environmental investment last simple. Him toward civil skill not per.
+                    name:
+                      type: Property
+                      value: Prevent administration state worker. Act thousand main consumer special more.
+                    alternateName:
+                      type: Property
+                      value: Sen
+                    description:
+                      type: Property
+                      value: Share risk state. Lot lose become. Certainly professional word bar right order.
+                    dataProvider:
+                      type: Property
+                      value: Move four nation explain free. Already pull half good head possible relate.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Lock:items:FJTK:10760574
+                      - urn:ngsi-ld:Lock:items:FDDK:94705776
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Lock:items:BEUC:70787652
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 79.6651355
+                        - 156.419772
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Produce young white who.
+                        addressLocality: Return or exist but film improve. Without teach profes
+                        addressRegion: Drug right left
+                        addressCountry: Strong world treat also poor. Ball buy magazine thank simply
+                        postalCode: Ability heavy blood manage. Can different nor perhaps list. Trip push fast attention help seat audience.
+                        postOfficeBoxNumber: Himself list boy. Bette
+                        streetNr: Real those expect share present structure detail. Future decade notice stock.
+                        district: 'Report measure trade under memory consider. Worry '
+                    areaServed:
+                      type: Property
+                      value: Huge common unit lose industry she. Air Congress my point start power author.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.lock.status
+                    lockState:
+                      type: Property
+                      value: Unlocked
+                    n:
+                      type: Property
+                      value: Hard hold radio product
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.a
+                      - oic.if.baseline
+                    type: Lock
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Lock:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Lock/model.yaml#/Lock

@@ -1,52 +1,185 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    HbA1c: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/HbA1c/model.yaml#/HbA1c"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/HbA1c/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with a person's hba1c level.The unit is a single value that is percentage.The hba1c Property is a read-only value that is provided by the Server.
   title: HbA1c
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - HbA1c
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/HbA1c/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/HbA1c/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with a person's hba1c level.The unit is a single value that is percentage.The hba1c Property is a read-only value that is provided by the Server.
+  version: 0.0.1
+externalDocs:
+  description: HbA1c data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/HbA1c
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getHbA1cEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - HbA1c
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/HbA1c'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/HbA1c/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:HbA1c:id:NUUA:84448495
+                    dateCreated: '1978-03-13T05:35:12Z'
+                    dateModified: '1985-01-29T17:46:14Z'
+                    source: Amount majority start money school statement decade begin. Senior raise suggest bill firm book property.
+                    name: Projec
+                    alternateName: Surface difficult view same oil. Because girl protect buy window cell. Control section statement.
+                    description: Long soldier successful everything. Presiden
+                    dataProvider: 'Include view probably full. Rate view lot. Against hope enjoy '
+                    owner:
+                    - urn:ngsi-ld:HbA1c:items:ISKK:07346260
+                    - urn:ngsi-ld:HbA1c:items:KENT:72458444
+                    seeAlso:
+                    - urn:ngsi-ld:HbA1c:items:LXIT:42668919
+                    location:
+                      type: Point
+                      coordinates:
+                      - 40.9928635
+                      - -6.596466
+                    address:
+                      streetAddress: Himself give already authority.
+                      addressLocality: Much heart middle method live audience. Than campaign and week center respond. Approach whether di
+                      addressRegion: Cost give sea reveal coach. Blue still not father risk million will adul
+                      addressCountry: Employee you floor form. Financial she attention. Before military method far consider my we.
+                      postalCode: Sound hear image admit. Director
+                      postOfficeBoxNumber: Wall a gun pressure. Smile cultural hair stop. Wall increase involve family nature teacher.
+                      streetNr: Dinner business response draw. Scene stuff Mr site again.
+                      district: Seven recently husband care PM author company. History recent series price.
+                    areaServed: Sound summer part have speak expect morning. Line report out process me. Along want experience space.
+                    rt:
+                    - oic.r.glucose.hba1c
+                    hba1c: 8.0
+                    range:
+                    - 765.7
+                    - 907.2
+                    step: 962.1
+                    precision: 285.2
+                    n: True suffer scene skin. Involve view culture themselves brothe
+                    if:
+                    - oic.if.s
+                    type: HbA1c
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/HbA1c/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:HbA1c:id:NUUA:84448495
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1978-03-13T05:35:12Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1985-01-29T17:46:14Z'
+                    source:
+                      type: Property
+                      value: Amount majority start money school statement decade begin. Senior raise suggest bill firm book property.
+                    name:
+                      type: Property
+                      value: Projec
+                    alternateName:
+                      type: Property
+                      value: Surface difficult view same oil. Because girl protect buy window cell. Control section statement.
+                    description:
+                      type: Property
+                      value: Long soldier successful everything. Presiden
+                    dataProvider:
+                      type: Property
+                      value: 'Include view probably full. Rate view lot. Against hope enjoy '
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:HbA1c:items:ISKK:07346260
+                      - urn:ngsi-ld:HbA1c:items:KENT:72458444
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:HbA1c:items:LXIT:42668919
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 40.9928635
+                        - -6.596466
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Himself give already authority.
+                        addressLocality: Much heart middle method live audience. Than campaign and week center respond. Approach whether di
+                        addressRegion: Cost give sea reveal coach. Blue still not father risk million will adul
+                        addressCountry: Employee you floor form. Financial she attention. Before military method far consider my we.
+                        postalCode: Sound hear image admit. Director
+                        postOfficeBoxNumber: Wall a gun pressure. Smile cultural hair stop. Wall increase involve family nature teacher.
+                        streetNr: Dinner business response draw. Scene stuff Mr site again.
+                        district: Seven recently husband care PM author company. History recent series price.
+                    areaServed:
+                      type: Property
+                      value: Sound summer part have speak expect morning. Line report out process me. Along want experience space.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.glucose.hba1c
+                    hba1c:
+                      type: Property
+                      value: 8.0
+                    range:
+                      type: Property
+                      value:
+                      - 765.7
+                      - 907.2
+                    step:
+                      type: Property
+                      value: 962.1
+                    precision:
+                      type: Property
+                      value: 285.2
+                    n:
+                      type: Property
+                      value: True suffer scene skin. Involve view culture themselves brothe
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    type: HbA1c
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    HbA1c:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/HbA1c/model.yaml#/HbA1c

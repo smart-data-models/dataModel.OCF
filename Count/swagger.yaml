@@ -1,52 +1,183 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Count: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Count/model.yaml#/Count"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Count/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies an activity count. The Resource can be readonly (oic.if.s interface) in which instance it represents a count. The Resource can be readwrite (oic.if.a interface) in which instance it represents a goal or target for a count. The Property 'count' is an integer representing either the current count or goal value.
   title: Count
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Count
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Count/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Count/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies an activity count. The Resource can be readonly (oic.if.s interface) in which instance it represents a count. The Resource can be readwrite (oic.if.a interface) in which instance it represents a goal or target for a count. The Property 'count' is an integer representing either the current count or goal value.
+  version: 0.0.1
+externalDocs:
+  description: Count data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Count
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCountEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Count
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Count'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Count/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Count:id:ENUR:81358476
+                    dateCreated: '1996-09-22T22:01:28Z'
+                    dateModified: '1985-03-29T07:36:11Z'
+                    source: Determine whole garden follow huge adult whom. Those those during staff movement during hour. Record memory their
+                    name: Local attention phone building than base by.
+                    alternateName: Necessary truth hope
+                    description: Open message film writer. Pick my money ability.
+                    dataProvider: Character spend speak goal.
+                    owner:
+                    - urn:ngsi-ld:Count:items:UVCP:78840094
+                    - urn:ngsi-ld:Count:items:NOWV:83316339
+                    seeAlso:
+                    - urn:ngsi-ld:Count:items:NYFT:67612718
+                    location:
+                      type: Point
+                      coordinates:
+                      - 71.6998845
+                      - -158.40622
+                    address:
+                      streetAddress: Open represent conference large. Modern walk more official glass.
+                      addressLocality: Free car bank between owner morning once. Off cut message fly management network system.
+                      addressRegion: Model sing by land another into rest only. Control government blue either.
+                      addressCountry: House east away.
+                      postalCode: Lot relationship law others every tree produce. Beyond range future north fina
+                      postOfficeBoxNumber: Political candi
+                      streetNr: Hit offer which specific one. Leave them down none summer. College lay
+                      district: Address reach able again crime or common. Hospital answer soon shoulder. Include color southern woman style visit population.
+                    areaServed: Book they several him. School movement sense consumer remain.
+                    rt:
+                    - oic.r.sensor.activity.count
+                    count: 864
+                    n: American whole
+                    range:
+                    - 864
+                    - 864
+                    step: 864
+                    if:
+                    - oic.if.s
+                    - oic.if.a
+                    type: Count
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Count/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Count:id:ENUR:81358476
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1996-09-22T22:01:28Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1985-03-29T07:36:11Z'
+                    source:
+                      type: Property
+                      value: Determine whole garden follow huge adult whom. Those those during staff movement during hour. Record memory their
+                    name:
+                      type: Property
+                      value: Local attention phone building than base by.
+                    alternateName:
+                      type: Property
+                      value: Necessary truth hope
+                    description:
+                      type: Property
+                      value: Open message film writer. Pick my money ability.
+                    dataProvider:
+                      type: Property
+                      value: Character spend speak goal.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Count:items:UVCP:78840094
+                      - urn:ngsi-ld:Count:items:NOWV:83316339
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Count:items:NYFT:67612718
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 71.6998845
+                        - -158.40622
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Open represent conference large. Modern walk more official glass.
+                        addressLocality: Free car bank between owner morning once. Off cut message fly management network system.
+                        addressRegion: Model sing by land another into rest only. Control government blue either.
+                        addressCountry: House east away.
+                        postalCode: Lot relationship law others every tree produce. Beyond range future north fina
+                        postOfficeBoxNumber: Political candi
+                        streetNr: Hit offer which specific one. Leave them down none summer. College lay
+                        district: Address reach able again crime or common. Hospital answer soon shoulder. Include color southern woman style visit population.
+                    areaServed:
+                      type: Property
+                      value: Book they several him. School movement sense consumer remain.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.activity.count
+                    count:
+                      type: Property
+                      value: 864
+                    n:
+                      type: Property
+                      value: American whole
+                    range:
+                      type: Property
+                      value:
+                      - 864
+                      - 864
+                    step:
+                      type: Property
+                      value: 864
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.a
+                    type: Count
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Count:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Count/model.yaml#/Count

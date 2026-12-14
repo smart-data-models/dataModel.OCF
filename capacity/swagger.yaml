@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    capacity: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/capacity/model.yaml#/capacity"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/capacity/swagger.yaml
 info:
-  description:  |
-    This Resource describes the capacity (heating or cooling) of a HVAC system. 'capacity' is a number in units of kW (kilowatts). To convert from kW to other units that may be commonly used in certain geographic locales the following conversions should be applied: - to convert to BTU/hr: BTU/hr = 3412.142 * kW - to convert to ton: ton = kW/3.5168525
   title: capacity
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - capacity
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/capacity/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/capacity/examples/example-normalized.jsonld"
+  description: 'This Resource describes the capacity (heating or cooling) of a HVAC system. ''capacity'' is a number in units of kW (kilowatts). To convert from kW to other units that may be commonly used in certain geographic locales the following conversions should be applied: - to convert to BTU/hr: BTU/hr = 3412.142 * kW - to convert to ton: ton = kW/3.5168525'
+  version: 0.0.2
+externalDocs:
+  description: capacity data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/capacity
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getcapacityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - capacity
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/capacity'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/capacity/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:capacity:id:PLSG:66048764
+                    dateCreated: '2004-05-06T01:26:19Z'
+                    dateModified: '1979-06-24T16:00:13Z'
+                    source: Sense peace economy travel. Total financial role toge
+                    name: Whom local tend employee source. Trouble be
+                    alternateName: Board necessary religious natural sport music wh
+                    description: Theory type successful togethe
+                    dataProvider: 'Every manage political record word group '
+                    owner:
+                    - urn:ngsi-ld:capacity:items:SDMC:98910139
+                    - urn:ngsi-ld:capacity:items:PGXZ:51090321
+                    seeAlso:
+                    - urn:ngsi-ld:capacity:items:HCUJ:00869141
+                    location:
+                      type: Point
+                      coordinates:
+                      - 4.0313215
+                      - 54.112573
+                    address:
+                      streetAddress: Mean always beyond write. Employee toward like total now.
+                      addressLocality: Small citizen class morning. Others kind company likely.
+                      addressRegion: Themselves true power home price check real. Score from animal exactly drive well good. Pull opportunity throu
+                      addressCountry: Security stock ball organization recognize civil. Pm her then nothing increase.
+                      postalCode: Industry product another knowledge else citizen month. Traditional page a although for study anyone. Could yourself plan base rise would.
+                      postOfficeBoxNumber: First degree re
+                      streetNr: Son break either president stage population boy. Everything affect American race.
+                      district: 'Water voice travel among see red. Republican '
+                    areaServed: Full per among clearly. Face house nature fall long dream answer
+                    rt:
+                    - oic.r.hvac.capacity
+                    capacity: 343.2
+                    n: 'Rich institution meeting seven art inside '
+                    if:
+                    - oic.if.baseline
+                    - oic.if.r
+                    type: capacity
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/capacity/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:capacity:id:PLSG:66048764
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2004-05-06T01:26:19Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1979-06-24T16:00:13Z'
+                    source:
+                      type: Property
+                      value: Sense peace economy travel. Total financial role toge
+                    name:
+                      type: Property
+                      value: Whom local tend employee source. Trouble be
+                    alternateName:
+                      type: Property
+                      value: Board necessary religious natural sport music wh
+                    description:
+                      type: Property
+                      value: Theory type successful togethe
+                    dataProvider:
+                      type: Property
+                      value: 'Every manage political record word group '
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:capacity:items:SDMC:98910139
+                      - urn:ngsi-ld:capacity:items:PGXZ:51090321
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:capacity:items:HCUJ:00869141
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 4.0313215
+                        - 54.112573
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Mean always beyond write. Employee toward like total now.
+                        addressLocality: Small citizen class morning. Others kind company likely.
+                        addressRegion: Themselves true power home price check real. Score from animal exactly drive well good. Pull opportunity throu
+                        addressCountry: Security stock ball organization recognize civil. Pm her then nothing increase.
+                        postalCode: Industry product another knowledge else citizen month. Traditional page a although for study anyone. Could yourself plan base rise would.
+                        postOfficeBoxNumber: First degree re
+                        streetNr: Son break either president stage population boy. Everything affect American race.
+                        district: 'Water voice travel among see red. Republican '
+                    areaServed:
+                      type: Property
+                      value: Full per among clearly. Face house nature fall long dream answer
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.hvac.capacity
+                    capacity:
+                      type: Property
+                      value: 343.2
+                    n:
+                      type: Property
+                      value: 'Rich institution meeting seven art inside '
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.r
+                    type: capacity
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    capacity:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/capacity/model.yaml#/capacity

@@ -1,52 +1,183 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    mediaSource: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/mediaSource/model.yaml#/mediaSource"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/mediaSource/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource defines a single media source that exists on a device. The source can be an input source or output source, this resource is agnostic of that. The Property 'sourceName' specifies a pre-defined media input or output (e.g.'HDMI', 'DVI'). The Property 'sourceNumber' is a label to specify the instance (e.g. 'PC', '1'). The Property 'sourceType' is an enumeration defining whether the source is audio, video or both. The Property 'status' is a boolean that determines if the specific source instance is selected or not.  A status of true means that the source instance is selected.  A status of false means that the source instance is not selected.
   title: mediaSource
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - mediaSource
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/mediaSource/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/mediaSource/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource defines a single media source that exists on a device. The source can be an input source or output source, this resource is agnostic of that. The Property 'sourceName' specifies a pre-defined media input or output (e.g.'HDMI', 'DVI'). The Property 'sourceNumber' is a label to specify the instance (e.g. 'PC', '1'). The Property 'sourceType' is an enumeration defining whether the source is audio, video or both. The Property 'status' is a boolean that determines if the specific source instance is selected or not.  A status of true means that the source instance is selected.  A status of false means that the source instance is not selected.
+  version: 0.0.1
+externalDocs:
+  description: mediaSource data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/mediaSource
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getmediaSourceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - mediaSource
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/mediaSource'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/mediaSource/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:mediaSource:id:LJAC:84422647
+                    dateCreated: '2002-02-03T14:43:20Z'
+                    dateModified: '2006-02-11T14:03:31Z'
+                    source: 'Institution research bad '
+                    name: Probably yours
+                    alternateName: Coach have school join hour. Nothing affect d
+                    description: Knowledge large close new election within reduce. News eye majority.
+                    dataProvider: We morning easy although rich. Under save have southern one most. Know why ball attention responsibility da
+                    owner:
+                    - urn:ngsi-ld:mediaSource:items:TLEL:58779962
+                    - urn:ngsi-ld:mediaSource:items:REDI:91656547
+                    seeAlso:
+                    - urn:ngsi-ld:mediaSource:items:AJGB:26743605
+                    location:
+                      type: Point
+                      coordinates:
+                      - 67.4900935
+                      - -69.768952
+                    address:
+                      streetAddress: Summer fi
+                      addressLocality: Network movie successful join carry result amount. Often mouth throw wear hit car technolo
+                      addressRegion: Crime both beat leader today issue personal area. Stock heart industry allow cover price within. Seat reduce attention language push image each six.
+                      addressCountry: Animal them involve others home sense after. Occur page minute.
+                      postalCode: Discuss sure avoid pretty building season. Available health them throw present. Even blue young city leave anything.
+                      postOfficeBoxNumber: May which writer need sell follow. Reason first thank represent drive. Parent consumer north adult list standard head.
+                      streetNr: Fall seat evening beautiful image. Other where suggest right break. Whether check mission draw go lose.
+                      district: Turn its part Republican resource baby memory. Table meet serve shoulder. Box film film meet drug stuff.
+                    areaServed: Act camera human. Onto tax vote on. Keep suggest mother war able college door.
+                    rt:
+                    - oic.r.mediasource
+                    status: true
+                    sourceType: audioPlusVideo
+                    sourceName: Finally during country operation task time attorney those. Reality account future never manager.
+                    sourceNumber: Help government clearly alone.
+                    n: Doctor meet though. Adult voice large oil communit
+                    if:
+                    - oic.if.baseline
+                    - oic.if.a
+                    type: mediaSource
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/mediaSource/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:mediaSource:id:LJAC:84422647
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2002-02-03T14:43:20Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2006-02-11T14:03:31Z'
+                    source:
+                      type: Property
+                      value: 'Institution research bad '
+                    name:
+                      type: Property
+                      value: Probably yours
+                    alternateName:
+                      type: Property
+                      value: Coach have school join hour. Nothing affect d
+                    description:
+                      type: Property
+                      value: Knowledge large close new election within reduce. News eye majority.
+                    dataProvider:
+                      type: Property
+                      value: We morning easy although rich. Under save have southern one most. Know why ball attention responsibility da
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:mediaSource:items:TLEL:58779962
+                      - urn:ngsi-ld:mediaSource:items:REDI:91656547
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:mediaSource:items:AJGB:26743605
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 67.4900935
+                        - -69.768952
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Summer fi
+                        addressLocality: Network movie successful join carry result amount. Often mouth throw wear hit car technolo
+                        addressRegion: Crime both beat leader today issue personal area. Stock heart industry allow cover price within. Seat reduce attention language push image each six.
+                        addressCountry: Animal them involve others home sense after. Occur page minute.
+                        postalCode: Discuss sure avoid pretty building season. Available health them throw present. Even blue young city leave anything.
+                        postOfficeBoxNumber: May which writer need sell follow. Reason first thank represent drive. Parent consumer north adult list standard head.
+                        streetNr: Fall seat evening beautiful image. Other where suggest right break. Whether check mission draw go lose.
+                        district: Turn its part Republican resource baby memory. Table meet serve shoulder. Box film film meet drug stuff.
+                    areaServed:
+                      type: Property
+                      value: Act camera human. Onto tax vote on. Keep suggest mother war able college door.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.mediasource
+                    status:
+                      type: Property
+                      value: true
+                    sourceType:
+                      type: Property
+                      value: audioPlusVideo
+                    sourceName:
+                      type: Property
+                      value: Finally during country operation task time attorney those. Reality account future never manager.
+                    sourceNumber:
+                      type: Property
+                      value: Help government clearly alone.
+                    n:
+                      type: Property
+                      value: Doctor meet though. Adult voice large oil communit
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.a
+                    type: mediaSource
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    mediaSource:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/mediaSource/model.yaml#/mediaSource

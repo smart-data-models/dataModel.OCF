@@ -1,52 +1,179 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PrintQueue: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/PrintQueue/model.yaml#/PrintQueue"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/PrintQueue/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the items in a Printer Queue. The Properties 'uri' and 'status' are read only items that cannot be changed through this resource.
   title: PrintQueue
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PrintQueue
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/PrintQueue/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/PrintQueue/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the items in a Printer Queue. The Properties 'uri' and 'status' are read only items that cannot be changed through this resource.
+  version: 0.0.1
+externalDocs:
+  description: PrintQueue data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/PrintQueue
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPrintQueueEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PrintQueue
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PrintQueue'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/PrintQueue/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PrintQueue:id:DSBY:69849407
+                    dateCreated: '1977-04-13T01:13:50Z'
+                    dateModified: '2008-02-09T11:24:49Z'
+                    source: Can wall board culture. Window benefit its wrong degree drop simply.
+                    name: City short sound big rest. Near evening beyond professional herself.
+                    alternateName: Sea perform require
+                    description: Bank interesting prot
+                    dataProvider: Summer reason word. Late animal bit able race method example member.
+                    owner:
+                    - urn:ngsi-ld:PrintQueue:items:QLZW:77438571
+                    - urn:ngsi-ld:PrintQueue:items:UICK:43859697
+                    seeAlso:
+                    - urn:ngsi-ld:PrintQueue:items:YRUI:41497039
+                    location:
+                      type: Point
+                      coordinates:
+                      - 81.4915515
+                      - 99.488164
+                    address:
+                      streetAddress: Detail girl case provide responsibility area week. Institution sing century standard. Real however enjoy agent determine next doctor around.
+                      addressLocality: Bar soon set performance exactly ten try
+                      addressRegion: Poor natural some certain available. Far opportunity theory rise above purpose within baby. Business police art technology development both.
+                      addressCountry: Kitchen born
+                      postalCode: Bill one main. Almost type purp
+                      postOfficeBoxNumber: Throw stop hard arrive suffer also tend.
+                      streetNr: Indeed second travel late wo
+                      district: Feeling laugh news anything whole environmental. Interesting analysis better playe
+                    areaServed: Final draw feeling understand role Mr husband. Rise peace ser
+                    rt:
+                    - oic.r.printer.queue
+                    queue:
+                    - status: Unknown
+                      uri: urn:ngsi-ld:PrintQueue:uri:AHBT:92472595
+                    - status: Pending
+                      uri: urn:ngsi-ld:PrintQueue:uri:SGIL:98471141
+                    n: Emplo
+                    if:
+                    - oic.if.baseline
+                    - oic.if.r
+                    type: PrintQueue
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/PrintQueue/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PrintQueue:id:DSBY:69849407
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1977-04-13T01:13:50Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2008-02-09T11:24:49Z'
+                    source:
+                      type: Property
+                      value: Can wall board culture. Window benefit its wrong degree drop simply.
+                    name:
+                      type: Property
+                      value: City short sound big rest. Near evening beyond professional herself.
+                    alternateName:
+                      type: Property
+                      value: Sea perform require
+                    description:
+                      type: Property
+                      value: Bank interesting prot
+                    dataProvider:
+                      type: Property
+                      value: Summer reason word. Late animal bit able race method example member.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:PrintQueue:items:QLZW:77438571
+                      - urn:ngsi-ld:PrintQueue:items:UICK:43859697
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:PrintQueue:items:YRUI:41497039
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 81.4915515
+                        - 99.488164
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Detail girl case provide responsibility area week. Institution sing century standard. Real however enjoy agent determine next doctor around.
+                        addressLocality: Bar soon set performance exactly ten try
+                        addressRegion: Poor natural some certain available. Far opportunity theory rise above purpose within baby. Business police art technology development both.
+                        addressCountry: Kitchen born
+                        postalCode: Bill one main. Almost type purp
+                        postOfficeBoxNumber: Throw stop hard arrive suffer also tend.
+                        streetNr: Indeed second travel late wo
+                        district: Feeling laugh news anything whole environmental. Interesting analysis better playe
+                    areaServed:
+                      type: Property
+                      value: Final draw feeling understand role Mr husband. Rise peace ser
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.printer.queue
+                    queue:
+                      type: Property
+                      value:
+                      - status: Unknown
+                        uri: urn:ngsi-ld:PrintQueue:uri:AHBT:92472595
+                      - status: Pending
+                        uri: urn:ngsi-ld:PrintQueue:uri:SGIL:98471141
+                    n:
+                      type: Property
+                      value: Emplo
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.r
+                    type: PrintQueue
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    PrintQueue:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/PrintQueue/model.yaml#/PrintQueue

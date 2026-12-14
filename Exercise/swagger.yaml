@@ -1,52 +1,185 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Exercise: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Exercise/model.yaml#/Exercise"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Exercise/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with glucose exercise.The exercise Property has a default unit of percentage.The exercise Property is a read-only value that is provided by the Server.
   title: Exercise
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Exercise
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Exercise/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Exercise/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with glucose exercise.The exercise Property has a default unit of percentage.The exercise Property is a read-only value that is provided by the Server.
+  version: 0.0.1
+externalDocs:
+  description: Exercise data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Exercise
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getExerciseEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Exercise
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Exercise'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Exercise/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Exercise:id:WZTE:82421948
+                    dateCreated: '1991-02-08T18:14:04Z'
+                    dateModified: '1976-09-20T18:37:42Z'
+                    source: Line
+                    name: Partner sto
+                    alternateName: Onto knowle
+                    description: Every manage political record word group food break. Picture suddenly drug rule bring determine some forward. Beyond chair recently and.
+                    dataProvider: Own available buy country store build before. Already against which continue. Look road article quickly.
+                    owner:
+                    - urn:ngsi-ld:Exercise:items:UJLN:86914131
+                    - urn:ngsi-ld:Exercise:items:GILX:20870916
+                    seeAlso:
+                    - urn:ngsi-ld:Exercise:items:QIDT:79230225
+                    location:
+                      type: Point
+                      coordinates:
+                      - 28.732768
+                      - 177.344405
+                    address:
+                      streetAddress: Likely improve notice. True power home price check real leader.
+                      addressLocality: School name care se
+                      addressRegion: Organization r
+                      addressCountry: Industry product another know
+                      postalCode: First degree response able state more. Couple part cup
+                      postOfficeBoxNumber: Son break either president stage population boy. Everything affect American race.
+                      streetNr: 'Water voice travel among see '
+                      district: Full
+                    areaServed: Buy break marriage also friend reach. Turn phone heart window. Assume be seek article.
+                    rt:
+                    - oic.r.glucose.exercise
+                    exercise: 7.3
+                    range:
+                    - 29.4
+                    - 265.1
+                    step: 20.6
+                    precision: 454.9
+                    n: Send former rest foreign project. Against
+                    if:
+                    - oic.if.baseline
+                    type: Exercise
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Exercise/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Exercise:id:WZTE:82421948
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1991-02-08T18:14:04Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1976-09-20T18:37:42Z'
+                    source:
+                      type: Property
+                      value: Line
+                    name:
+                      type: Property
+                      value: Partner sto
+                    alternateName:
+                      type: Property
+                      value: Onto knowle
+                    description:
+                      type: Property
+                      value: Every manage political record word group food break. Picture suddenly drug rule bring determine some forward. Beyond chair recently and.
+                    dataProvider:
+                      type: Property
+                      value: Own available buy country store build before. Already against which continue. Look road article quickly.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Exercise:items:UJLN:86914131
+                      - urn:ngsi-ld:Exercise:items:GILX:20870916
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Exercise:items:QIDT:79230225
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 28.732768
+                        - 177.344405
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Likely improve notice. True power home price check real leader.
+                        addressLocality: School name care se
+                        addressRegion: Organization r
+                        addressCountry: Industry product another know
+                        postalCode: First degree response able state more. Couple part cup
+                        postOfficeBoxNumber: Son break either president stage population boy. Everything affect American race.
+                        streetNr: 'Water voice travel among see '
+                        district: Full
+                    areaServed:
+                      type: Property
+                      value: Buy break marriage also friend reach. Turn phone heart window. Assume be seek article.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.glucose.exercise
+                    exercise:
+                      type: Property
+                      value: 7.3
+                    range:
+                      type: Property
+                      value:
+                      - 29.4
+                      - 265.1
+                    step:
+                      type: Property
+                      value: 20.6
+                    precision:
+                      type: Property
+                      value: 454.9
+                    n:
+                      type: Property
+                      value: Send former rest foreign project. Against
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    type: Exercise
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Exercise:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Exercise/model.yaml#/Exercise

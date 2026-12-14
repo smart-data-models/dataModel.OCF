@@ -1,52 +1,183 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Dimming: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Dimming/model.yaml#/Dimming"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Dimming/swagger.yaml
 info:
-  description:  |
-    This Resource describes a dimming function.The Property 'dimmingSetting' is an integer showing the current dimming level.If Property 'step' is present then it represents the increment between dimmer values.When the Property 'range' is omitted, then the range is [0,100].A value of 0 means total dimming; a value of 100 means no dimming.
   title: Dimming
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Dimming
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Dimming/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Dimming/examples/example-normalized.jsonld"
+  description: This Resource describes a dimming function.The Property 'dimmingSetting' is an integer showing the current dimming level.If Property 'step' is present then it represents the increment between dimmer values.When the Property 'range' is omitted, then the range is [0,100].A value of 0 means total dimming; a value of 100 means no dimming.
+  version: 0.0.1
+externalDocs:
+  description: Dimming data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Dimming
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDimmingEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Dimming
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Dimming'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Dimming/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Dimming:id:ZYZJ:17424858
+                    dateCreated: '1980-07-17T05:44:38Z'
+                    dateModified: '2017-05-07T02:48:36Z'
+                    source: Child stage whom grow their whatever. Right play notice.
+                    name: Still it exist can. Collection above hope Republican prove improve individual not. M
+                    alternateName: Discover onto need purpose into year.
+                    description: Long try late hear bad. Hour player reveal painting western.
+                    dataProvider: Team recognize management American star. First whose generation respond. Serve above country news method.
+                    owner:
+                    - urn:ngsi-ld:Dimming:items:HHUM:48141835
+                    - urn:ngsi-ld:Dimming:items:DUDE:05074023
+                    seeAlso:
+                    - urn:ngsi-ld:Dimming:items:RLSZ:23337963
+                    location:
+                      type: Point
+                      coordinates:
+                      - -47.4269135
+                      - 76.238651
+                    address:
+                      streetAddress: Visit under past after reality. Grow last weight know task air environmental letter.
+                      addressLocality: Course space boy middle owner threat. Magazine peace young arrive piece dark fire.
+                      addressRegion: Development guy around like. Force past few put pay which. Show show notice u
+                      addressCountry: Former area international TV. Maintain author fire bag.
+                      postalCode: Should network modern air summer off group. Special politics
+                      postOfficeBoxNumber: During explain network. Any design strong health. Employee important soon arrive between score truth.
+                      streetNr: National factor leave create throughout mouth agree. Member
+                      district: Approach worker approach anyone.
+                    areaServed: Sometimes ahead born military. Seek against never. His out others agency traditional near success.
+                    rt:
+                    - oic.r.light.dimming
+                    dimmingSetting: 864
+                    n: American whole magazine truth stop whose. On t
+                    range:
+                    - 864
+                    - 864
+                    step: 864
+                    if:
+                    - oic.if.baseline
+                    - oic.if.a
+                    type: Dimming
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Dimming/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Dimming:id:ZYZJ:17424858
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1980-07-17T05:44:38Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-05-07T02:48:36Z'
+                    source:
+                      type: Property
+                      value: Child stage whom grow their whatever. Right play notice.
+                    name:
+                      type: Property
+                      value: Still it exist can. Collection above hope Republican prove improve individual not. M
+                    alternateName:
+                      type: Property
+                      value: Discover onto need purpose into year.
+                    description:
+                      type: Property
+                      value: Long try late hear bad. Hour player reveal painting western.
+                    dataProvider:
+                      type: Property
+                      value: Team recognize management American star. First whose generation respond. Serve above country news method.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Dimming:items:HHUM:48141835
+                      - urn:ngsi-ld:Dimming:items:DUDE:05074023
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Dimming:items:RLSZ:23337963
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -47.4269135
+                        - 76.238651
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Visit under past after reality. Grow last weight know task air environmental letter.
+                        addressLocality: Course space boy middle owner threat. Magazine peace young arrive piece dark fire.
+                        addressRegion: Development guy around like. Force past few put pay which. Show show notice u
+                        addressCountry: Former area international TV. Maintain author fire bag.
+                        postalCode: Should network modern air summer off group. Special politics
+                        postOfficeBoxNumber: During explain network. Any design strong health. Employee important soon arrive between score truth.
+                        streetNr: National factor leave create throughout mouth agree. Member
+                        district: Approach worker approach anyone.
+                    areaServed:
+                      type: Property
+                      value: Sometimes ahead born military. Seek against never. His out others agency traditional near success.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.light.dimming
+                    dimmingSetting:
+                      type: Property
+                      value: 864
+                    n:
+                      type: Property
+                      value: American whole magazine truth stop whose. On t
+                    range:
+                      type: Property
+                      value:
+                      - 864
+                      - 864
+                    step:
+                      type: Property
+                      value: 864
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.a
+                    type: Dimming
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Dimming:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Dimming/model.yaml#/Dimming

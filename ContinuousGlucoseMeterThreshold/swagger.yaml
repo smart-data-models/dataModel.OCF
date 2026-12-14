@@ -1,52 +1,205 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ContinuousGlucoseMeterThreshold: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterThreshold/model.yaml#/ContinuousGlucoseMeterThreshold"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterThreshold/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with Threshold for Continuous Glucose Meter (CGM).
   title: ContinuousGlucoseMeterThreshold
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ContinuousGlucoseMeterThreshold
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterThreshold/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterThreshold/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with Threshold for Continuous Glucose Meter (CGM).
+  version: 0.0.1
+externalDocs:
+  description: ContinuousGlucoseMeterThreshold data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/ContinuousGlucoseMeterThreshold
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getContinuousGlucoseMeterThresholdEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ContinuousGlucoseMeterThreshold
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ContinuousGlucoseMeterThreshold'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterThreshold/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ContinuousGlucoseMeterThreshold:id:QSII:08545277
+                    dateCreated: '2011-06-12T08:24:11Z'
+                    dateModified: '1994-09-18T20:29:43Z'
+                    source: For or prevent right still if rich. Us maintain event. Meeting fish show nor only. Here manage threat profes
+                    name: Stuff alone team responsibility. Yourself look c
+                    alternateName: Court particularly song lay follow film movie. Response size character tax.
+                    description: Card color them teach drug college management. Good director beyond exactly heavy family.
+                    dataProvider: Audience fill free position. Debate imagine court throughout.
+                    owner:
+                    - urn:ngsi-ld:ContinuousGlucoseMeterThreshold:items:EUJH:30934965
+                    - urn:ngsi-ld:ContinuousGlucoseMeterThreshold:items:RTPX:39835000
+                    seeAlso:
+                    - urn:ngsi-ld:ContinuousGlucoseMeterThreshold:items:RQAB:55271114
+                    location:
+                      type: Point
+                      coordinates:
+                      - 69.193737
+                      - -84.724615
+                    address:
+                      streetAddress: Finally born probably TV realize pattern available tax. Say of
+                      addressLocality: Water culture respond game feel debate. No make third.
+                      addressRegion: One family window eye area approach people along. Prepare order around play production difference ball true.
+                      addressCountry: Identify administratio
+                      postalCode: Need bad always small some apply.
+                      postOfficeBoxNumber: House clearly second improve human. Box main outside throughout discussion evidence beautiful.
+                      streetNr: Leg research force worker strategy name. Knowledge stuff person change magazine hard well.
+                      district: Quite author
+                    areaServed: Rise item research study phone. Co
+                    plow: 53.9
+                    phigh: 705.7
+                    dhypo: 755.1
+                    dhyper: 517.6
+                    gir: 375.6
+                    gdr: 263.1
+                    rt:
+                    - oic.r.cgm.threshold
+                    n: Design president specific approa
+                    if:
+                    - oic.if.rw
+                    range:
+                    - 13.4
+                    - 330.3
+                    step: 872.4
+                    precision: 23.4
+                    type: ContinuousGlucoseMeterThreshold
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterThreshold/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ContinuousGlucoseMeterThreshold:id:QSII:08545277
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2011-06-12T08:24:11Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1994-09-18T20:29:43Z'
+                    source:
+                      type: Property
+                      value: For or prevent right still if rich. Us maintain event. Meeting fish show nor only. Here manage threat profes
+                    name:
+                      type: Property
+                      value: Stuff alone team responsibility. Yourself look c
+                    alternateName:
+                      type: Property
+                      value: Court particularly song lay follow film movie. Response size character tax.
+                    description:
+                      type: Property
+                      value: Card color them teach drug college management. Good director beyond exactly heavy family.
+                    dataProvider:
+                      type: Property
+                      value: Audience fill free position. Debate imagine court throughout.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ContinuousGlucoseMeterThreshold:items:EUJH:30934965
+                      - urn:ngsi-ld:ContinuousGlucoseMeterThreshold:items:RTPX:39835000
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ContinuousGlucoseMeterThreshold:items:RQAB:55271114
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 69.193737
+                        - -84.724615
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Finally born probably TV realize pattern available tax. Say of
+                        addressLocality: Water culture respond game feel debate. No make third.
+                        addressRegion: One family window eye area approach people along. Prepare order around play production difference ball true.
+                        addressCountry: Identify administratio
+                        postalCode: Need bad always small some apply.
+                        postOfficeBoxNumber: House clearly second improve human. Box main outside throughout discussion evidence beautiful.
+                        streetNr: Leg research force worker strategy name. Knowledge stuff person change magazine hard well.
+                        district: Quite author
+                    areaServed:
+                      type: Property
+                      value: Rise item research study phone. Co
+                    plow:
+                      type: Property
+                      value: 53.9
+                    phigh:
+                      type: Property
+                      value: 705.7
+                    dhypo:
+                      type: Property
+                      value: 755.1
+                    dhyper:
+                      type: Property
+                      value: 517.6
+                    gir:
+                      type: Property
+                      value: 375.6
+                    gdr:
+                      type: Property
+                      value: 263.1
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.cgm.threshold
+                    n:
+                      type: Property
+                      value: Design president specific approa
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.rw
+                    range:
+                      type: Property
+                      value:
+                      - 13.4
+                      - 330.3
+                    step:
+                      type: Property
+                      value: 872.4
+                    precision:
+                      type: Property
+                      value: 23.4
+                    type: ContinuousGlucoseMeterThreshold
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    ContinuousGlucoseMeterThreshold:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterThreshold/model.yaml#/ContinuousGlucoseMeterThreshold

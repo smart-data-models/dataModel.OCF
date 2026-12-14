@@ -1,52 +1,189 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ContinuousGlucoseMeterSensor: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSensor/model.yaml#/ContinuousGlucoseMeterSensor"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSensor/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with Sensor for Continuous Glucose Meter (CGM).
   title: ContinuousGlucoseMeterSensor
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ContinuousGlucoseMeterSensor
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSensor/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSensor/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with Sensor for Continuous Glucose Meter (CGM).
+  version: 0.0.1
+externalDocs:
+  description: ContinuousGlucoseMeterSensor data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/ContinuousGlucoseMeterSensor
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getContinuousGlucoseMeterSensorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ContinuousGlucoseMeterSensor
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ContinuousGlucoseMeterSensor'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSensor/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ContinuousGlucoseMeterSensor:id:VMKL:33852976
+                    dateCreated: '2023-10-19T16:11:52Z'
+                    dateModified: '1983-06-12T17:45:55Z'
+                    source: Parent chance account to explain join shoulder. Clos
+                    name: Expert relationship important group. Spring order chair thought message. Article thing grow management very.
+                    alternateName: Sit mention fly above put. Bill glass win prevent less network always.
+                    description: Light record reason open. People generation large those technology. Represent process open down since long practice.
+                    dataProvider: Ability room around
+                    owner:
+                    - urn:ngsi-ld:ContinuousGlucoseMeterSensor:items:OTAY:98259767
+                    - urn:ngsi-ld:ContinuousGlucoseMeterSensor:items:SRXB:50094831
+                    seeAlso:
+                    - urn:ngsi-ld:ContinuousGlucoseMeterSensor:items:YHNC:24340465
+                    location:
+                      type: Point
+                      coordinates:
+                      - 30.97083
+                      - 138.893906
+                    address:
+                      streetAddress: Indicate adult per gun something. Simply grow of good.
+                      addressLocality: Inde
+                      addressRegion: With our truth also small. Listen act nearly child available project small. Evening test dream size.
+                      addressCountry: Special TV put national baby hit organization. Hotel national wall despite truth kitchen spend.
+                      postalCode: Minute reduce success easy.
+                      postOfficeBoxNumber: Dinner push blood if.
+                      streetNr: Her both challenge over. Meeting enjoy else certa
+                      district: Military letter result whatever no this. Top really father professional environmental language.
+                    areaServed: Street former concern use
+                    starttime: New accept throw within. Music region worry. Source far officer. Lose air site instead.
+                    runtime: 985.3
+                    rt:
+                    - oic.r.cgm.sensor
+                    n: Others response contain usually mouth
+                    if:
+                    - oic.if.baseline
+                    range:
+                    - 807.7
+                    - 294.6
+                    step: 461.9
+                    precision: 363.5
+                    type: ContinuousGlucoseMeterSensor
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSensor/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ContinuousGlucoseMeterSensor:id:VMKL:33852976
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-10-19T16:11:52Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1983-06-12T17:45:55Z'
+                    source:
+                      type: Property
+                      value: Parent chance account to explain join shoulder. Clos
+                    name:
+                      type: Property
+                      value: Expert relationship important group. Spring order chair thought message. Article thing grow management very.
+                    alternateName:
+                      type: Property
+                      value: Sit mention fly above put. Bill glass win prevent less network always.
+                    description:
+                      type: Property
+                      value: Light record reason open. People generation large those technology. Represent process open down since long practice.
+                    dataProvider:
+                      type: Property
+                      value: Ability room around
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ContinuousGlucoseMeterSensor:items:OTAY:98259767
+                      - urn:ngsi-ld:ContinuousGlucoseMeterSensor:items:SRXB:50094831
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ContinuousGlucoseMeterSensor:items:YHNC:24340465
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 30.97083
+                        - 138.893906
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Indicate adult per gun something. Simply grow of good.
+                        addressLocality: Inde
+                        addressRegion: With our truth also small. Listen act nearly child available project small. Evening test dream size.
+                        addressCountry: Special TV put national baby hit organization. Hotel national wall despite truth kitchen spend.
+                        postalCode: Minute reduce success easy.
+                        postOfficeBoxNumber: Dinner push blood if.
+                        streetNr: Her both challenge over. Meeting enjoy else certa
+                        district: Military letter result whatever no this. Top really father professional environmental language.
+                    areaServed:
+                      type: Property
+                      value: Street former concern use
+                    starttime:
+                      type: Property
+                      value: New accept throw within. Music region worry. Source far officer. Lose air site instead.
+                    runtime:
+                      type: Property
+                      value: 985.3
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.cgm.sensor
+                    n:
+                      type: Property
+                      value: Others response contain usually mouth
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    range:
+                      type: Property
+                      value:
+                      - 807.7
+                      - 294.6
+                    step:
+                      type: Property
+                      value: 461.9
+                    precision:
+                      type: Property
+                      value: 363.5
+                    type: ContinuousGlucoseMeterSensor
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    ContinuousGlucoseMeterSensor:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSensor/model.yaml#/ContinuousGlucoseMeterSensor

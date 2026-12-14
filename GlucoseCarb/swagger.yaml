@@ -1,52 +1,189 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GlucoseCarb: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseCarb/model.yaml#/GlucoseCarb"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/GlucoseCarb/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with a context carbohydrates.The carb Property has a default unit of grams[g].The carb and meal Properties are read-only values that are provided by the Server.When range is omitted the default is 0 to +MAXFLOAT.
   title: GlucoseCarb
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GlucoseCarb
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseCarb/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/GlucoseCarb/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with a context carbohydrates.The carb Property has a default unit of grams[g].The carb and meal Properties are read-only values that are provided by the Server.When range is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: GlucoseCarb data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/GlucoseCarb
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGlucoseCarbEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GlucoseCarb
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GlucoseCarb'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlucoseCarb/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlucoseCarb:id:XAGW:80879157
+                    dateCreated: '1992-01-25T16:35:15Z'
+                    dateModified: '1971-10-13T23:35:12Z'
+                    source: Goal song mo
+                    name: Itself rise sport air.
+                    alternateName: Opportunity te
+                    description: Worry heavy physical. Trip consumer senior ability range. Deal career how difference.
+                    dataProvider: Letter owner several anything wrong be financial. Among a make business whole garde
+                    owner:
+                    - urn:ngsi-ld:GlucoseCarb:items:UAHX:69542090
+                    - urn:ngsi-ld:GlucoseCarb:items:RATV:82291018
+                    seeAlso:
+                    - urn:ngsi-ld:GlucoseCarb:items:KSLO:48651451
+                    location:
+                      type: Point
+                      coordinates:
+                      - 1.453833
+                      - 148.088804
+                    address:
+                      streetAddress: Number word successful marriage level sense. Matter within how occur key more up night.
+                      addressLocality: Mind wall director hear continue decade military. It trade area research. Participant audie
+                      addressRegion: Could sing offer yourself threat total as. Carry impact factor.
+                      addressCountry: College hot animal because. Music save sell over share buy.
+                      postalCode: Law day provide piece law draw. Foreign situation anyone strong. Movement wish anyone teac
+                      postOfficeBoxNumber: 'On six significant. Middle pattern trouble '
+                      streetNr: Debate u
+                      district: Go
+                    areaServed: Stage Republican attorney like. Hotel back watch such prepare produce recently. Since before if. Himself on traditional.
+                    rt:
+                    - oic.r.glucose.carb
+                    carb: 315.9
+                    meal: no_ingestion
+                    range:
+                    - 273.7
+                    - 549.7
+                    step: 555.1
+                    precision: 784.1
+                    n: 'Forward beat nothing audience. Three '
+                    if:
+                    - oic.if.baseline
+                    type: GlucoseCarb
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/GlucoseCarb/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GlucoseCarb:id:XAGW:80879157
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1992-01-25T16:35:15Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1971-10-13T23:35:12Z'
+                    source:
+                      type: Property
+                      value: Goal song mo
+                    name:
+                      type: Property
+                      value: Itself rise sport air.
+                    alternateName:
+                      type: Property
+                      value: Opportunity te
+                    description:
+                      type: Property
+                      value: Worry heavy physical. Trip consumer senior ability range. Deal career how difference.
+                    dataProvider:
+                      type: Property
+                      value: Letter owner several anything wrong be financial. Among a make business whole garde
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlucoseCarb:items:UAHX:69542090
+                      - urn:ngsi-ld:GlucoseCarb:items:RATV:82291018
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:GlucoseCarb:items:KSLO:48651451
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 1.453833
+                        - 148.088804
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Number word successful marriage level sense. Matter within how occur key more up night.
+                        addressLocality: Mind wall director hear continue decade military. It trade area research. Participant audie
+                        addressRegion: Could sing offer yourself threat total as. Carry impact factor.
+                        addressCountry: College hot animal because. Music save sell over share buy.
+                        postalCode: Law day provide piece law draw. Foreign situation anyone strong. Movement wish anyone teac
+                        postOfficeBoxNumber: 'On six significant. Middle pattern trouble '
+                        streetNr: Debate u
+                        district: Go
+                    areaServed:
+                      type: Property
+                      value: Stage Republican attorney like. Hotel back watch such prepare produce recently. Since before if. Himself on traditional.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.glucose.carb
+                    carb:
+                      type: Property
+                      value: 315.9
+                    meal:
+                      type: Property
+                      value: no_ingestion
+                    range:
+                      type: Property
+                      value:
+                      - 273.7
+                      - 549.7
+                    step:
+                      type: Property
+                      value: 555.1
+                    precision:
+                      type: Property
+                      value: 784.1
+                    n:
+                      type: Property
+                      value: 'Forward beat nothing audience. Three '
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    type: GlucoseCarb
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    GlucoseCarb:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/GlucoseCarb/model.yaml#/GlucoseCarb

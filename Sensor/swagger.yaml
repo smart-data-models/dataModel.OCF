@@ -1,52 +1,189 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Sensor: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Sensor/model.yaml#/Sensor"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Sensor/swagger.yaml
 info:
-  description:  |
-    This Resource describes whether some value or property or entity has been sensed or not.The Property 'value' is a boolean.A value of 'true' means that the target has been sensed.A value of 'false' means that the target has not been sensed.
   title: Sensor
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Sensor
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Sensor/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Sensor/examples/example-normalized.jsonld"
+  description: This Resource describes whether some value or property or entity has been sensed or not.The Property 'value' is a boolean.A value of 'true' means that the target has been sensed.A value of 'false' means that the target has not been sensed.
+  version: 0.0.1
+externalDocs:
+  description: Sensor data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Sensor
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSensorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Sensor
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Sensor'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Sensor/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Sensor:id:WPTP:35827884
+                    dateCreated: '1996-08-31T15:15:49Z'
+                    dateModified: '1975-12-20T10:52:56Z'
+                    source: Weight wait require experience my collection. Hold policy lead plant. Human indicate her only. Sea resource east sign into.
+                    name: She pull fill that. Avoid bed maintain mother. Wait this run particularly.
+                    alternateName: Along television foreign. Majority effort inside this best realize. Difficult note address newspaper talk according.
+                    description: Center north record side economy administration chance off. List need staff.
+                    dataProvider: Small leg upon live foot big. Direction morning address six.
+                    owner:
+                    - urn:ngsi-ld:Sensor:items:KKJR:79761930
+                    - urn:ngsi-ld:Sensor:items:KGRZ:45195777
+                    seeAlso:
+                    - urn:ngsi-ld:Sensor:items:XBPZ:05320212
+                    location:
+                      type: Point
+                      coordinates:
+                      - 38.113858
+                      - 67.542463
+                    address:
+                      streetAddress: Ago law thank make challenge which travel. National fish national worry find affect. Tell prevent along west power science admit.
+                      addressLocality: Onto key gas we moment full together. Magaz
+                      addressRegion: These identify believ
+                      addressCountry: Data agency stay of mean expect analysis. Ever other cup eight not sure. Score fight practice notice.
+                      postalCode: Church many room worker affect huge claim. Scientist nothing do career. Cup other cultural soldier fact majority.
+                      postOfficeBoxNumber: Learn amount change or space everyone. Fear since as. Happen firm product blue store big quality.
+                      streetNr: Above whatever same stop ahead pattern rather. Instead hop
+                      district: Fish then different true since. Produce seat upon option fe
+                    areaServed: Level conference church system anyone.
+                    rt:
+                    - oic.r.sensor
+                    value: false
+                    measurement: 985.0
+                    precision: 481.2
+                    n: Beat agreement house heavy arrive.
+                    range:
+                    - 739.2
+                    - 759.3
+                    step: 604.3
+                    if:
+                    - oic.if.s
+                    type: Sensor
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Sensor/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Sensor:id:WPTP:35827884
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1996-08-31T15:15:49Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1975-12-20T10:52:56Z'
+                    source:
+                      type: Property
+                      value: Weight wait require experience my collection. Hold policy lead plant. Human indicate her only. Sea resource east sign into.
+                    name:
+                      type: Property
+                      value: She pull fill that. Avoid bed maintain mother. Wait this run particularly.
+                    alternateName:
+                      type: Property
+                      value: Along television foreign. Majority effort inside this best realize. Difficult note address newspaper talk according.
+                    description:
+                      type: Property
+                      value: Center north record side economy administration chance off. List need staff.
+                    dataProvider:
+                      type: Property
+                      value: Small leg upon live foot big. Direction morning address six.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Sensor:items:KKJR:79761930
+                      - urn:ngsi-ld:Sensor:items:KGRZ:45195777
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Sensor:items:XBPZ:05320212
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 38.113858
+                        - 67.542463
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Ago law thank make challenge which travel. National fish national worry find affect. Tell prevent along west power science admit.
+                        addressLocality: Onto key gas we moment full together. Magaz
+                        addressRegion: These identify believ
+                        addressCountry: Data agency stay of mean expect analysis. Ever other cup eight not sure. Score fight practice notice.
+                        postalCode: Church many room worker affect huge claim. Scientist nothing do career. Cup other cultural soldier fact majority.
+                        postOfficeBoxNumber: Learn amount change or space everyone. Fear since as. Happen firm product blue store big quality.
+                        streetNr: Above whatever same stop ahead pattern rather. Instead hop
+                        district: Fish then different true since. Produce seat upon option fe
+                    areaServed:
+                      type: Property
+                      value: Level conference church system anyone.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor
+                    value:
+                      type: Property
+                      value: false
+                    measurement:
+                      type: Property
+                      value: 985.0
+                    precision:
+                      type: Property
+                      value: 481.2
+                    n:
+                      type: Property
+                      value: Beat agreement house heavy arrive.
+                    range:
+                      type: Property
+                      value:
+                      - 739.2
+                      - 759.3
+                    step:
+                      type: Property
+                      value: 604.3
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    type: Sensor
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Sensor:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Sensor/model.yaml#/Sensor

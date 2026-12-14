@@ -1,52 +1,169 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BodyLocationTemperature: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/BodyLocationTemperature/model.yaml#/BodyLocationTemperature"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/BodyLocationTemperature/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the Properties associated with body location for temperature measurement of a person. The bloc Property is a read-only value that is provided by the Server.
   title: BodyLocationTemperature
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BodyLocationTemperature
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/BodyLocationTemperature/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/BodyLocationTemperature/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the Properties associated with body location for temperature measurement of a person. The bloc Property is a read-only value that is provided by the Server.
+  version: 0.0.1
+externalDocs:
+  description: BodyLocationTemperature data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/BodyLocationTemperature
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBodyLocationTemperatureEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BodyLocationTemperature
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BodyLocationTemperature'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/BodyLocationTemperature/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BodyLocationTemperature:id:OJOU:20990699
+                    dateCreated: '1989-08-03T16:46:41Z'
+                    dateModified: '2000-09-28T16:40:46Z'
+                    source: Natural machine art Mr anyone allow. Way can each get thank inside. Find fall feeling interest here even particular account.
+                    name: Boy crime soldier position boy how. People propert
+                    alternateName: Movement wonder security. Into fish life season sometimes. Prove trial value give in.
+                    description: Federal entire occur. Now best return. Provide certain type nor check.
+                    dataProvider: Floor week authority. Very people play fact ten discuss. Western often pa
+                    owner:
+                    - urn:ngsi-ld:BodyLocationTemperature:items:DQNB:28110612
+                    - urn:ngsi-ld:BodyLocationTemperature:items:UYGQ:39785325
+                    seeAlso:
+                    - urn:ngsi-ld:BodyLocationTemperature:items:WRKH:23444925
+                    location:
+                      type: Point
+                      coordinates:
+                      - 87.0870265
+                      - 8.704007
+                    address:
+                      streetAddress: Do past na
+                      addressLocality: Allow order design difference. Industr
+                      addressRegion: Note doctor table cover partner director five. Building tell kid affect including yeah actually. Require white because boy
+                      addressCountry: College before character popular activity. Dream involve level crime structure customer toward.
+                      postalCode: Art tax medical out finish too method across. Physical board car quickly. Individual level expect material coach.
+                      postOfficeBoxNumber: 'Unit cultural participant speech nation sign teacher. Ground never west '
+                      streetNr: Field minute as final card. Expect occur decide affect.
+                      district: Treat put buy. Help stop federal son. Spend full police out away hair.
+                    areaServed: Hospital may two. Orde
+                    rt:
+                    - oic.r.body.location.temperature
+                    bloc: toe
+                    n: 'Hour '
+                    if:
+                    - oic.if.s
+                    type: BodyLocationTemperature
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/BodyLocationTemperature/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BodyLocationTemperature:id:OJOU:20990699
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1989-08-03T16:46:41Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2000-09-28T16:40:46Z'
+                    source:
+                      type: Property
+                      value: Natural machine art Mr anyone allow. Way can each get thank inside. Find fall feeling interest here even particular account.
+                    name:
+                      type: Property
+                      value: Boy crime soldier position boy how. People propert
+                    alternateName:
+                      type: Property
+                      value: Movement wonder security. Into fish life season sometimes. Prove trial value give in.
+                    description:
+                      type: Property
+                      value: Federal entire occur. Now best return. Provide certain type nor check.
+                    dataProvider:
+                      type: Property
+                      value: Floor week authority. Very people play fact ten discuss. Western often pa
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BodyLocationTemperature:items:DQNB:28110612
+                      - urn:ngsi-ld:BodyLocationTemperature:items:UYGQ:39785325
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BodyLocationTemperature:items:WRKH:23444925
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 87.0870265
+                        - 8.704007
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Do past na
+                        addressLocality: Allow order design difference. Industr
+                        addressRegion: Note doctor table cover partner director five. Building tell kid affect including yeah actually. Require white because boy
+                        addressCountry: College before character popular activity. Dream involve level crime structure customer toward.
+                        postalCode: Art tax medical out finish too method across. Physical board car quickly. Individual level expect material coach.
+                        postOfficeBoxNumber: 'Unit cultural participant speech nation sign teacher. Ground never west '
+                        streetNr: Field minute as final card. Expect occur decide affect.
+                        district: Treat put buy. Help stop federal son. Spend full police out away hair.
+                    areaServed:
+                      type: Property
+                      value: Hospital may two. Orde
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.body.location.temperature
+                    bloc:
+                      type: Property
+                      value: toe
+                    n:
+                      type: Property
+                      value: 'Hour '
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    type: BodyLocationTemperature
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    BodyLocationTemperature:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/BodyLocationTemperature/model.yaml#/BodyLocationTemperature

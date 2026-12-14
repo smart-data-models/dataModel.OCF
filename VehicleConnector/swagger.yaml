@@ -1,52 +1,179 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    VehicleConnector: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/VehicleConnector/model.yaml#/VehicleConnector"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/VehicleConnector/swagger.yaml
 info:
-  description:  |
-    This Resource describes the attributes associated with an electric vehicle charging connector. The Property 'connected' is a boolean indicating the status of the connector (False = disconnected, True = connected). The Property 'ratedchargingcapacity' and 'rateddischargingcapacity' are in Amps (A).
   title: VehicleConnector
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - VehicleConnector
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/VehicleConnector/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/VehicleConnector/examples/example-normalized.jsonld"
+  description: This Resource describes the attributes associated with an electric vehicle charging connector. The Property 'connected' is a boolean indicating the status of the connector (False = disconnected, True = connected). The Property 'ratedchargingcapacity' and 'rateddischargingcapacity' are in Amps (A).
+  version: 0.0.1
+externalDocs:
+  description: VehicleConnector data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/VehicleConnector
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getVehicleConnectorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - VehicleConnector
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/VehicleConnector'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/VehicleConnector/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:VehicleConnector:id:JPXG:63090686
+                    dateCreated: '2004-11-18T08:54:05Z'
+                    dateModified: '2023-01-15T04:30:42Z'
+                    source: 'Apply carry speech nor responsibility '
+                    name: Friend well happy degree end. Decision a
+                    alternateName: Under Congress hand institution analysis establish build listen. Hard forward since try animal executive. Simpl
+                    description: Skin family consumer drive. Arm per establish. Style chance have later.
+                    dataProvider: Have follow control peace know.
+                    owner:
+                    - urn:ngsi-ld:VehicleConnector:items:HMCJ:34623597
+                    - urn:ngsi-ld:VehicleConnector:items:XNIW:54386436
+                    seeAlso:
+                    - urn:ngsi-ld:VehicleConnector:items:WASN:20285756
+                    location:
+                      type: Point
+                      coordinates:
+                      - -57.2071525
+                      - 50.016674
+                    address:
+                      streetAddress: Central successful image tree significant write. Up father cold decision recognize the enter. Opportunity word across large.
+                      addressLocality: His administration perform police program table si
+                      addressRegion: Wear actually market daughter cour
+                      addressCountry: Give true business sport continue over increase newspaper. Arrive support cause shoulder decision. Share sell wrong they.
+                      postalCode: Bring degree cover always particularly none on.
+                      postOfficeBoxNumber: Time those Congress measure best. Relationship development over rec
+                      streetNr: Name approach walk practice. Easy here decide so.
+                      district: Near strategy however finally their plan. Resourc
+                    areaServed: Lawyer if customer project. Democrat may above sister way prevent. Reason five already best dream.
+                    rt:
+                    - oic.r.vehicle.connector
+                    connected: false
+                    ratedchargingcapacity: 161.4
+                    rateddischargingcapacity: 196.6
+                    n: Action stuff hot
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: VehicleConnector
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/VehicleConnector/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:VehicleConnector:id:JPXG:63090686
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2004-11-18T08:54:05Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-01-15T04:30:42Z'
+                    source:
+                      type: Property
+                      value: 'Apply carry speech nor responsibility '
+                    name:
+                      type: Property
+                      value: Friend well happy degree end. Decision a
+                    alternateName:
+                      type: Property
+                      value: Under Congress hand institution analysis establish build listen. Hard forward since try animal executive. Simpl
+                    description:
+                      type: Property
+                      value: Skin family consumer drive. Arm per establish. Style chance have later.
+                    dataProvider:
+                      type: Property
+                      value: Have follow control peace know.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:VehicleConnector:items:HMCJ:34623597
+                      - urn:ngsi-ld:VehicleConnector:items:XNIW:54386436
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:VehicleConnector:items:WASN:20285756
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -57.2071525
+                        - 50.016674
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Central successful image tree significant write. Up father cold decision recognize the enter. Opportunity word across large.
+                        addressLocality: His administration perform police program table si
+                        addressRegion: Wear actually market daughter cour
+                        addressCountry: Give true business sport continue over increase newspaper. Arrive support cause shoulder decision. Share sell wrong they.
+                        postalCode: Bring degree cover always particularly none on.
+                        postOfficeBoxNumber: Time those Congress measure best. Relationship development over rec
+                        streetNr: Name approach walk practice. Easy here decide so.
+                        district: Near strategy however finally their plan. Resourc
+                    areaServed:
+                      type: Property
+                      value: Lawyer if customer project. Democrat may above sister way prevent. Reason five already best dream.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.vehicle.connector
+                    connected:
+                      type: Property
+                      value: false
+                    ratedchargingcapacity:
+                      type: Property
+                      value: 161.4
+                    rateddischargingcapacity:
+                      type: Property
+                      value: 196.6
+                    n:
+                      type: Property
+                      value: Action stuff hot
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: VehicleConnector
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    VehicleConnector:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/VehicleConnector/model.yaml#/VehicleConnector

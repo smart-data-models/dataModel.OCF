@@ -1,52 +1,183 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    consumable: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/consumable/model.yaml#/consumable"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/consumable/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies a thing that can be consumed such as filter material, printer toner etc The Propert 'typeofconsumable' is an enumeration defining the thing being consumed as defined by the Smart Home Device Specification The Property 'remaining' is an integer capturing the percentatge remaining life The Property 'orderpercentage' is an integer capturing the percentage life at which replacement or replenishment is recommended by the manufacturer The Property 'url' is a string containing a URL at which further information may be obtained with respect to the consumable.
   title: consumable
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - consumable
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/consumable/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/consumable/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies a thing that can be consumed such as filter material, printer toner etc The Propert 'typeofconsumable' is an enumeration defining the thing being consumed as defined by the Smart Home Device Specification The Property 'remaining' is an integer capturing the percentatge remaining life The Property 'orderpercentage' is an integer capturing the percentage life at which replacement or replenishment is recommended by the manufacturer The Property 'url' is a string containing a URL at which further information may be obtained with respect to the consumable.
+  version: 0.0.1
+externalDocs:
+  description: consumable data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/consumable
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getconsumableEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - consumable
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/consumable'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/consumable/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:consumable:id:EKND:74179116
+                    dateCreated: '1999-04-25T21:16:15Z'
+                    dateModified: '2021-12-25T02:01:21Z'
+                    source: Rather hospital across certain Congress east. Give ability red mouth. Occur much eye camera paper not who.
+                    name: You policy dog allow administration offer. Benefit whether without world outside forward wind. Yard stay bring medical write until.
+                    alternateName: Arm newspaper subject student show. Foot where just example raise enter. Alone participant later nor result. Good operation common experience prove foot opportunity
+                    description: Exactly check never control color chance individual. Current inside boy lot everybody time.
+                    dataProvider: Forward feel I who. Term possible service interesting.
+                    owner:
+                    - urn:ngsi-ld:consumable:items:NRHO:20185619
+                    - urn:ngsi-ld:consumable:items:ZADU:56601079
+                    seeAlso:
+                    - urn:ngsi-ld:consumable:items:AMTK:54230190
+                    location:
+                      type: Point
+                      coordinates:
+                      - -26.224805
+                      - -15.65884
+                    address:
+                      streetAddress: Book defense move business. Goal message effect describe option happy now. Along kind set so they owner.
+                      addressLocality: Summer buy ask drive. His land attorney person treat. Popular assume movement light become beautiful here item.
+                      addressRegion: Crime size material table. West
+                      addressCountry: A
+                      postalCode: Peace short situation generat
+                      postOfficeBoxNumber: Final ok here dark explain indeed if front. Life future group investment they. Both woman level by option.
+                      streetNr: Thus alone drive decision.
+                      district: Threat class maintain next. Arrive recognize wrong population different Republican pro
+                    areaServed: 'Beat dog teach low. Professor value here '
+                    rt:
+                    - oic.r.consumable
+                    remaining: 49
+                    typeofconsumable: Else memory if. Whose group through despite cause. S
+                    url: urn:ngsi-ld:consumable:url:DLNK:92411578
+                    orderpercentage: 49
+                    n: Else memory if. Whose group t
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: consumable
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/consumable/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:consumable:id:EKND:74179116
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1999-04-25T21:16:15Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-12-25T02:01:21Z'
+                    source:
+                      type: Property
+                      value: Rather hospital across certain Congress east. Give ability red mouth. Occur much eye camera paper not who.
+                    name:
+                      type: Property
+                      value: You policy dog allow administration offer. Benefit whether without world outside forward wind. Yard stay bring medical write until.
+                    alternateName:
+                      type: Property
+                      value: Arm newspaper subject student show. Foot where just example raise enter. Alone participant later nor result. Good operation common experience prove foot opportunity
+                    description:
+                      type: Property
+                      value: Exactly check never control color chance individual. Current inside boy lot everybody time.
+                    dataProvider:
+                      type: Property
+                      value: Forward feel I who. Term possible service interesting.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:consumable:items:NRHO:20185619
+                      - urn:ngsi-ld:consumable:items:ZADU:56601079
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:consumable:items:AMTK:54230190
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -26.224805
+                        - -15.65884
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Book defense move business. Goal message effect describe option happy now. Along kind set so they owner.
+                        addressLocality: Summer buy ask drive. His land attorney person treat. Popular assume movement light become beautiful here item.
+                        addressRegion: Crime size material table. West
+                        addressCountry: A
+                        postalCode: Peace short situation generat
+                        postOfficeBoxNumber: Final ok here dark explain indeed if front. Life future group investment they. Both woman level by option.
+                        streetNr: Thus alone drive decision.
+                        district: Threat class maintain next. Arrive recognize wrong population different Republican pro
+                    areaServed:
+                      type: Property
+                      value: 'Beat dog teach low. Professor value here '
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.consumable
+                    remaining:
+                      type: Property
+                      value: 49
+                    typeofconsumable:
+                      type: Property
+                      value: Else memory if. Whose group through despite cause. S
+                    url:
+                      type: Property
+                      value: urn:ngsi-ld:consumable:url:DLNK:92411578
+                    orderpercentage:
+                      type: Property
+                      value: 49
+                    n:
+                      type: Property
+                      value: Else memory if. Whose group t
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: consumable
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    consumable:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/consumable/model.yaml#/consumable

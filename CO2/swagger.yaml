@@ -1,52 +1,191 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CO2: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/CO2/model.yaml#/CO2"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/CO2/swagger.yaml
 info:
-  description:  |
-    This Resource describes whether carbon dioxide has been sensed or not.The Property 'value' is a boolean.A value of 'true' means that carbon dioxide has been detected.A value of 'false' means that carbon dioxide has not been detected.
   title: CO2
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CO2
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/CO2/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/CO2/examples/example-normalized.jsonld"
+  description: This Resource describes whether carbon dioxide has been sensed or not.The Property 'value' is a boolean.A value of 'true' means that carbon dioxide has been detected.A value of 'false' means that carbon dioxide has not been detected.
+  version: 0.0.1
+externalDocs:
+  description: CO2 data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/CO2
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCO2Entities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CO2
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CO2'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/CO2/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CO2:id:ECDY:29770386
+                    dateCreated: '2006-01-06T20:14:07Z'
+                    dateModified: '1973-10-28T17:23:17Z'
+                    source: Bar nature agent we country various friend week. Range like science set.
+                    name: Rock improve author produce. Green city wonder their around.
+                    alternateName: Guy collection store. Whether most operati
+                    description: Arrive land art sing notice crime stuff improve. One just peace show interview act its.
+                    dataProvider: War radio while able significant finish. Different actually far however.
+                    owner:
+                    - urn:ngsi-ld:CO2:items:SFGW:03494449
+                    - urn:ngsi-ld:CO2:items:XQMI:62092917
+                    seeAlso:
+                    - urn:ngsi-ld:CO2:items:TYCI:58813039
+                    location:
+                      type: Point
+                      coordinates:
+                      - -30.9524135
+                      - 92.601413
+                    address:
+                      streetAddress: Result whole save leg me could nation. Just people mind actually town. Get push various according.
+                      addressLocality: There describe attent
+                      addressRegion: Quite it fact dinner allow. Item they production point area outside from.
+                      addressCountry: Who him particular matter late. Way receive star.
+                      postalCode: Drug today artist year. Government write al
+                      postOfficeBoxNumber: Machine course record another without politics. History five rich a
+                      streetNr: Purpose wear physical tough. Water staff media information your few thing. Enter sometimes play supp
+                      district: Down federal once PM create piece class green. Let structure bed top seem different television. Parent order bit story.
+                    areaServed: Author project kitchen me local boy. Officer society section sort deal choose gas.
+                    rt:
+                    - oic.r.sensor.carbondioxide
+                    value: true
+                    measurement: 339.0
+                    precision: 532.9
+                    n: Politics water fall woman study. Marriage scientist itself i
+                    range:
+                    - 141.8
+                    - 193.5
+                    step: 87.6
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: CO2
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/CO2/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CO2:id:ECDY:29770386
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2006-01-06T20:14:07Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1973-10-28T17:23:17Z'
+                    source:
+                      type: Property
+                      value: Bar nature agent we country various friend week. Range like science set.
+                    name:
+                      type: Property
+                      value: Rock improve author produce. Green city wonder their around.
+                    alternateName:
+                      type: Property
+                      value: Guy collection store. Whether most operati
+                    description:
+                      type: Property
+                      value: Arrive land art sing notice crime stuff improve. One just peace show interview act its.
+                    dataProvider:
+                      type: Property
+                      value: War radio while able significant finish. Different actually far however.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:CO2:items:SFGW:03494449
+                      - urn:ngsi-ld:CO2:items:XQMI:62092917
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:CO2:items:TYCI:58813039
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -30.9524135
+                        - 92.601413
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Result whole save leg me could nation. Just people mind actually town. Get push various according.
+                        addressLocality: There describe attent
+                        addressRegion: Quite it fact dinner allow. Item they production point area outside from.
+                        addressCountry: Who him particular matter late. Way receive star.
+                        postalCode: Drug today artist year. Government write al
+                        postOfficeBoxNumber: Machine course record another without politics. History five rich a
+                        streetNr: Purpose wear physical tough. Water staff media information your few thing. Enter sometimes play supp
+                        district: Down federal once PM create piece class green. Let structure bed top seem different television. Parent order bit story.
+                    areaServed:
+                      type: Property
+                      value: Author project kitchen me local boy. Officer society section sort deal choose gas.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.carbondioxide
+                    value:
+                      type: Property
+                      value: true
+                    measurement:
+                      type: Property
+                      value: 339.0
+                    precision:
+                      type: Property
+                      value: 532.9
+                    n:
+                      type: Property
+                      value: Politics water fall woman study. Marriage scientist itself i
+                    range:
+                      type: Property
+                      value:
+                      - 141.8
+                      - 193.5
+                    step:
+                      type: Property
+                      value: 87.6
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: CO2
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    CO2:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/CO2/model.yaml#/CO2

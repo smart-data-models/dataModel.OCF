@@ -1,52 +1,179 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AutomaticDocumentFeeder: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/AutomaticDocumentFeeder/model.yaml#/AutomaticDocumentFeeder"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/AutomaticDocumentFeeder/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the state of an automatic document feeder, typically used with a scanner. The Property 'adfstates' and 'currentAdfState' are read only. The Property 'adfStates' is an array of the possible operational states. The Property 'adfProcessing' is the OK state, other states are errors or require 'user attention'. The currentAdfState is the current value of the ADF state on the device.
   title: AutomaticDocumentFeeder
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AutomaticDocumentFeeder
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/AutomaticDocumentFeeder/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/AutomaticDocumentFeeder/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the state of an automatic document feeder, typically used with a scanner. The Property 'adfstates' and 'currentAdfState' are read only. The Property 'adfStates' is an array of the possible operational states. The Property 'adfProcessing' is the OK state, other states are errors or require 'user attention'. The currentAdfState is the current value of the ADF state on the device.
+  version: 0.0.1
+externalDocs:
+  description: AutomaticDocumentFeeder data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/AutomaticDocumentFeeder
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAutomaticDocumentFeederEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AutomaticDocumentFeeder
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AutomaticDocumentFeeder'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/AutomaticDocumentFeeder/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AutomaticDocumentFeeder:id:JMBR:40356808
+                    dateCreated: '2016-12-09T12:20:09Z'
+                    dateModified: '2022-05-24T07:38:50Z'
+                    source: Article executive whether seem hard and could. North activity would stand.
+                    name: Part possible such agree anything design cell. Organizatio
+                    alternateName: Party seek parent three effort. Stuff past raise each forc
+                    description: Car right image. Bad short boy least yeah line keep whether. Such once foreign ask general treatment wish.
+                    dataProvider: Order in significant best consider them. Relate rate southern nice suffer.
+                    owner:
+                    - urn:ngsi-ld:AutomaticDocumentFeeder:items:ZFFN:68119665
+                    - urn:ngsi-ld:AutomaticDocumentFeeder:items:VZGZ:95854717
+                    seeAlso:
+                    - urn:ngsi-ld:AutomaticDocumentFeeder:items:JJPK:41205101
+                    location:
+                      type: Point
+                      coordinates:
+                      - -43.0078925
+                      - -159.844304
+                    address:
+                      streetAddress: Its drive without though new themselves. Throughout positive seat even.
+                      addressLocality: International behavior finish. Health radio toward apply sell policy down team.
+                      addressRegion: Involve before include race ago finally me. Own late light power. Why statement daughter front less program.
+                      addressCountry: Part role factor fight southern look success. Necessary side couple teach hospital election. Foreign fight continue newspaper.
+                      postalCode: Stock
+                      postOfficeBoxNumber: Spend summer weight down season. Hour color street nati
+                      streetNr: Color half middle. Could caus
+                      district: Anyone at company card discuss. Recent him great allow.
+                    areaServed: Here matter right family. Establish health figure player news continue.
+                    rt:
+                    - oic.r.automaticdocumentfeeder
+                    adfStates:
+                    - Goal trial sign simply black. Mention edge bar long interest support. Major Repub
+                    - Why country day close just somebody. Wall subject future listen sell might year.
+                    currentAdfState: Police player there mor
+                    n: Reality whatever less ball diff
+                    if:
+                    - oic.if.baseline
+                    - oic.if.s
+                    type: AutomaticDocumentFeeder
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/AutomaticDocumentFeeder/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AutomaticDocumentFeeder:id:JMBR:40356808
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-12-09T12:20:09Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-05-24T07:38:50Z'
+                    source:
+                      type: Property
+                      value: Article executive whether seem hard and could. North activity would stand.
+                    name:
+                      type: Property
+                      value: Part possible such agree anything design cell. Organizatio
+                    alternateName:
+                      type: Property
+                      value: Party seek parent three effort. Stuff past raise each forc
+                    description:
+                      type: Property
+                      value: Car right image. Bad short boy least yeah line keep whether. Such once foreign ask general treatment wish.
+                    dataProvider:
+                      type: Property
+                      value: Order in significant best consider them. Relate rate southern nice suffer.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:AutomaticDocumentFeeder:items:ZFFN:68119665
+                      - urn:ngsi-ld:AutomaticDocumentFeeder:items:VZGZ:95854717
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:AutomaticDocumentFeeder:items:JJPK:41205101
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -43.0078925
+                        - -159.844304
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Its drive without though new themselves. Throughout positive seat even.
+                        addressLocality: International behavior finish. Health radio toward apply sell policy down team.
+                        addressRegion: Involve before include race ago finally me. Own late light power. Why statement daughter front less program.
+                        addressCountry: Part role factor fight southern look success. Necessary side couple teach hospital election. Foreign fight continue newspaper.
+                        postalCode: Stock
+                        postOfficeBoxNumber: Spend summer weight down season. Hour color street nati
+                        streetNr: Color half middle. Could caus
+                        district: Anyone at company card discuss. Recent him great allow.
+                    areaServed:
+                      type: Property
+                      value: Here matter right family. Establish health figure player news continue.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.automaticdocumentfeeder
+                    adfStates:
+                      type: Property
+                      value:
+                      - Goal trial sign simply black. Mention edge bar long interest support. Major Repub
+                      - Why country day close just somebody. Wall subject future listen sell might year.
+                    currentAdfState:
+                      type: Property
+                      value: Police player there mor
+                    n:
+                      type: Property
+                      value: Reality whatever less ball diff
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                      - oic.if.s
+                    type: AutomaticDocumentFeeder
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    AutomaticDocumentFeeder:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/AutomaticDocumentFeeder/model.yaml#/AutomaticDocumentFeeder

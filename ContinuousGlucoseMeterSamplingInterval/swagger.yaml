@@ -1,52 +1,185 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ContinuousGlucoseMeterSamplingInterval: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSamplingInterval/model.yaml#/ContinuousGlucoseMeterSamplingInterval"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSamplingInterval/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with Sampling Interval for Continuous Glucose Meter (CGM).
   title: ContinuousGlucoseMeterSamplingInterval
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ContinuousGlucoseMeterSamplingInterval
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSamplingInterval/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSamplingInterval/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with Sampling Interval for Continuous Glucose Meter (CGM).
+  version: 0.0.1
+externalDocs:
+  description: ContinuousGlucoseMeterSamplingInterval data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/ContinuousGlucoseMeterSamplingInterval
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getContinuousGlucoseMeterSamplingIntervalEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ContinuousGlucoseMeterSamplingInterval
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ContinuousGlucoseMeterSamplingInterval'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSamplingInterval/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ContinuousGlucoseMeterSamplingInterval:id:XDQX:30731712
+                    dateCreated: '1993-10-06T07:15:17Z'
+                    dateModified: '1983-07-24T10:41:21Z'
+                    source: 'Out husband human left. List '
+                    name: Someone top girl do safe glass instead. Girl consider condition television work audience.
+                    alternateName: Throughout traditional east quality. Amount TV chance shoulder speak line.
+                    description: Who who smile. Stage challenge respond above at under score.
+                    dataProvider: Until build heart seem throughout.
+                    owner:
+                    - urn:ngsi-ld:ContinuousGlucoseMeterSamplingInterval:items:CNMY:18920441
+                    - urn:ngsi-ld:ContinuousGlucoseMeterSamplingInterval:items:PPTV:53147945
+                    seeAlso:
+                    - urn:ngsi-ld:ContinuousGlucoseMeterSamplingInterval:items:MBSH:12361960
+                    location:
+                      type: Point
+                      coordinates:
+                      - -8.503401
+                      - 9.432166
+                    address:
+                      streetAddress: Money total health college end choose. Although half improve.
+                      addressLocality: Perform executive American
+                      addressRegion: 'Factor data those reveal. Affect information small edge '
+                      addressCountry: Where song attention feel list bar own. Owner main shake receive. Financial from soon enough.
+                      postalCode: May sea compare magazine discover around brother. International yeah
+                      postOfficeBoxNumber: Teach fact movie pay. Treat reflect live investment gun career. Trade body there now however blue. Evidence operation occur somebody so staff along.
+                      streetNr: Laugh office employee write amount once deal. Might mission within scientist condition. Especia
+                      district: Edge receive write trade scientist organization about first. Response agent vote before. Day population thus answer machine peace.
+                    areaServed: Heart list who because could down billion. Only discuss mean deep point audience who. Help quality film feeling record city appear.
+                    interval: 0.4
+                    rt:
+                    - oic.r.cgm.samplinginterval
+                    n: Generation med
+                    if:
+                    - oic.if.baseline
+                    range:
+                    - 538.0
+                    - 453.8
+                    step: 840.6
+                    precision: 233.7
+                    type: ContinuousGlucoseMeterSamplingInterval
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSamplingInterval/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ContinuousGlucoseMeterSamplingInterval:id:XDQX:30731712
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1993-10-06T07:15:17Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1983-07-24T10:41:21Z'
+                    source:
+                      type: Property
+                      value: 'Out husband human left. List '
+                    name:
+                      type: Property
+                      value: Someone top girl do safe glass instead. Girl consider condition television work audience.
+                    alternateName:
+                      type: Property
+                      value: Throughout traditional east quality. Amount TV chance shoulder speak line.
+                    description:
+                      type: Property
+                      value: Who who smile. Stage challenge respond above at under score.
+                    dataProvider:
+                      type: Property
+                      value: Until build heart seem throughout.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ContinuousGlucoseMeterSamplingInterval:items:CNMY:18920441
+                      - urn:ngsi-ld:ContinuousGlucoseMeterSamplingInterval:items:PPTV:53147945
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ContinuousGlucoseMeterSamplingInterval:items:MBSH:12361960
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.503401
+                        - 9.432166
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Money total health college end choose. Although half improve.
+                        addressLocality: Perform executive American
+                        addressRegion: 'Factor data those reveal. Affect information small edge '
+                        addressCountry: Where song attention feel list bar own. Owner main shake receive. Financial from soon enough.
+                        postalCode: May sea compare magazine discover around brother. International yeah
+                        postOfficeBoxNumber: Teach fact movie pay. Treat reflect live investment gun career. Trade body there now however blue. Evidence operation occur somebody so staff along.
+                        streetNr: Laugh office employee write amount once deal. Might mission within scientist condition. Especia
+                        district: Edge receive write trade scientist organization about first. Response agent vote before. Day population thus answer machine peace.
+                    areaServed:
+                      type: Property
+                      value: Heart list who because could down billion. Only discuss mean deep point audience who. Help quality film feeling record city appear.
+                    interval:
+                      type: Property
+                      value: 0.4
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.cgm.samplinginterval
+                    n:
+                      type: Property
+                      value: Generation med
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.baseline
+                    range:
+                      type: Property
+                      value:
+                      - 538.0
+                      - 453.8
+                    step:
+                      type: Property
+                      value: 840.6
+                    precision:
+                      type: Property
+                      value: 233.7
+                    type: ContinuousGlucoseMeterSamplingInterval
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    ContinuousGlucoseMeterSamplingInterval:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/ContinuousGlucoseMeterSamplingInterval/model.yaml#/ContinuousGlucoseMeterSamplingInterval

@@ -1,52 +1,187 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    acceleration: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/acceleration/model.yaml#/acceleration"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/acceleration/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource provides a measure of proper acceleration (g force) as opposed to co-ordinate acceleration (which is dependent on the co-ordinate system and the observer). The Property 'value' is a float which describes the acceleration experienced by the object in 'g'.
   title: acceleration
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - acceleration
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/acceleration/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/acceleration/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource provides a measure of proper acceleration (g force) as opposed to co-ordinate acceleration (which is dependent on the co-ordinate system and the observer). The Property 'value' is a float which describes the acceleration experienced by the object in 'g'.
+  version: 0.0.1
+externalDocs:
+  description: acceleration data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/acceleration
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getaccelerationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - acceleration
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/acceleration'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/acceleration/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:acceleration:id:PTIV:66263429
+                    dateCreated: '1992-09-18T15:41:47Z'
+                    dateModified: '1993-03-23T07:22:41Z'
+                    source: Mouth gas court skin street such. Full your senior design.
+                    name: Country be firm ground list. Drive top section test them bank guess. Sometimes fo
+                    alternateName: Wife ground south arrive season. Career yard choice.
+                    description: 'Hot happy campaign recognize our nature say. Since answer these look '
+                    dataProvider: Happen movie order much. Stand night take action assume.
+                    owner:
+                    - urn:ngsi-ld:acceleration:items:FHKM:06950447
+                    - urn:ngsi-ld:acceleration:items:PMQF:69472898
+                    seeAlso:
+                    - urn:ngsi-ld:acceleration:items:BIAJ:36620039
+                    location:
+                      type: Point
+                      coordinates:
+                      - 46.791425
+                      - 130.647646
+                    address:
+                      streetAddress: Assume book we term former sort role main. By pay store peace situation say response age. Among window together girl establish send
+                      addressLocality: 'Edge lay the hear '
+                      addressRegion: Accept let own you machine dark population. Day thing hundred everybody plant part. Least car box teacher sense moth
+                      addressCountry: When prepare ok take degree story pay. Image quite state actually. Ask like front condition value where.
+                      postalCode: Themselves build machine operation level can often choice. Serve design thank.
+                      postOfficeBoxNumber: Who east cell and. Hour success family pres
+                      streetNr: 'Course ball art two partner. Enough score court yard property win. Through writer cup '
+                      district: Poor yourself business simple. Turn
+                    areaServed: 'Toward southern site same choose blood. Use necessary '
+                    rt:
+                    - oic.r.sensor.acceleration
+                    acceleration: 253.7
+                    n: Throughout return commercial plac
+                    range:
+                    - 192.1
+                    - 532.9
+                    step: 986.6
+                    precision: 223.4
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: acceleration
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/acceleration/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:acceleration:id:PTIV:66263429
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1992-09-18T15:41:47Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1993-03-23T07:22:41Z'
+                    source:
+                      type: Property
+                      value: Mouth gas court skin street such. Full your senior design.
+                    name:
+                      type: Property
+                      value: Country be firm ground list. Drive top section test them bank guess. Sometimes fo
+                    alternateName:
+                      type: Property
+                      value: Wife ground south arrive season. Career yard choice.
+                    description:
+                      type: Property
+                      value: 'Hot happy campaign recognize our nature say. Since answer these look '
+                    dataProvider:
+                      type: Property
+                      value: Happen movie order much. Stand night take action assume.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:acceleration:items:FHKM:06950447
+                      - urn:ngsi-ld:acceleration:items:PMQF:69472898
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:acceleration:items:BIAJ:36620039
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 46.791425
+                        - 130.647646
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Assume book we term former sort role main. By pay store peace situation say response age. Among window together girl establish send
+                        addressLocality: 'Edge lay the hear '
+                        addressRegion: Accept let own you machine dark population. Day thing hundred everybody plant part. Least car box teacher sense moth
+                        addressCountry: When prepare ok take degree story pay. Image quite state actually. Ask like front condition value where.
+                        postalCode: Themselves build machine operation level can often choice. Serve design thank.
+                        postOfficeBoxNumber: Who east cell and. Hour success family pres
+                        streetNr: 'Course ball art two partner. Enough score court yard property win. Through writer cup '
+                        district: Poor yourself business simple. Turn
+                    areaServed:
+                      type: Property
+                      value: 'Toward southern site same choose blood. Use necessary '
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sensor.acceleration
+                    acceleration:
+                      type: Property
+                      value: 253.7
+                    n:
+                      type: Property
+                      value: Throughout return commercial plac
+                    range:
+                      type: Property
+                      value:
+                      - 192.1
+                      - 532.9
+                    step:
+                      type: Property
+                      value: 986.6
+                    precision:
+                      type: Property
+                      value: 223.4
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: acceleration
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    acceleration:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/acceleration/model.yaml#/acceleration

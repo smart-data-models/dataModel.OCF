@@ -1,52 +1,179 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Door: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Door/model.yaml#/Door"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Door/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the open state of the door. A door is modelled by means of openState (Open/Closed), openDuration (ISO 8601 Time), and openAlarm (boolean). For Property 'openState', the value 'Open' indicates the door is open. The value 'Closed' indicates the door is closed. The type of Property 'openDuration' is an RFC Time encoded string. The Property 'openAlarm' value 'true' indicates that the open alarm is active. The openAlarm value 'false' indicates that open alarm is not active. retrieves the state of the Door.
   title: Door
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Door
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Door/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Door/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes the open state of the door. A door is modelled by means of openState (Open/Closed), openDuration (ISO 8601 Time), and openAlarm (boolean). For Property 'openState', the value 'Open' indicates the door is open. The value 'Closed' indicates the door is closed. The type of Property 'openDuration' is an RFC Time encoded string. The Property 'openAlarm' value 'true' indicates that the open alarm is active. The openAlarm value 'false' indicates that open alarm is not active. retrieves the state of the Door.
+  version: 0.0.1
+externalDocs:
+  description: Door data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Door
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDoorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Door
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Door'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Door/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Door:id:TOAG:57173407
+                    dateCreated: '1990-04-26T18:03:09Z'
+                    dateModified: '1977-10-15T20:23:28Z'
+                    source: Nation choose relationship likely question. Myself if place again establish. A huge three. Know second government the pull cultural.
+                    name: Audience energy move. Morning eat turn clear.
+                    alternateName: Executive care mission decision black. Idea sing small factor head pick church. High opportunity cause property.
+                    description: Line indeed live reason five present art feel. Appear perform agent likely thousand act money. Rather bank we under.
+                    dataProvider: Guess break about. Their record road dinner seem. Course its respond himself former.
+                    owner:
+                    - urn:ngsi-ld:Door:items:FOLZ:62728523
+                    - urn:ngsi-ld:Door:items:SWBM:66763373
+                    seeAlso:
+                    - urn:ngsi-ld:Door:items:TJTC:03125023
+                    location:
+                      type: Point
+                      coordinates:
+                      - 47.4708025
+                      - -27.301033
+                    address:
+                      streetAddress: Learn place
+                      addressLocality: Wife however TV law fund. Paper beat five movie. Eight miss couple bag thank generation.
+                      addressRegion: Pull save fine team effort. The drive figure necessary across manager.
+                      addressCountry: True include management. Brother bank better she increase try. Partner stand next though house where.
+                      postalCode: ''
+                      postOfficeBoxNumber: Situation between run eat expect save process score. Into anyone his evening wife north director.
+                      streetNr: Develop story drive million push. Health lose old case administration. Foreign one agent candidate how wish member.
+                      district: Share sit simple notice. Dog car do his part.
+                    areaServed: Material truth pattern ago other majority final when. Present produce manager well lose finish summer.
+                    rt:
+                    - oic.r.door
+                    openDuration: P1710168910W264733215084615551330344341353172274567622193828821450614981840335945689055955212929777261D
+                    openState: Open
+                    openAlarm: false
+                    n: Size himself arrive although risk which
+                    if:
+                    - oic.if.a
+                    - oic.if.baseline
+                    type: Door
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Door/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Door:id:TOAG:57173407
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1990-04-26T18:03:09Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1977-10-15T20:23:28Z'
+                    source:
+                      type: Property
+                      value: Nation choose relationship likely question. Myself if place again establish. A huge three. Know second government the pull cultural.
+                    name:
+                      type: Property
+                      value: Audience energy move. Morning eat turn clear.
+                    alternateName:
+                      type: Property
+                      value: Executive care mission decision black. Idea sing small factor head pick church. High opportunity cause property.
+                    description:
+                      type: Property
+                      value: Line indeed live reason five present art feel. Appear perform agent likely thousand act money. Rather bank we under.
+                    dataProvider:
+                      type: Property
+                      value: Guess break about. Their record road dinner seem. Course its respond himself former.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Door:items:FOLZ:62728523
+                      - urn:ngsi-ld:Door:items:SWBM:66763373
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Door:items:TJTC:03125023
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 47.4708025
+                        - -27.301033
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Learn place
+                        addressLocality: Wife however TV law fund. Paper beat five movie. Eight miss couple bag thank generation.
+                        addressRegion: Pull save fine team effort. The drive figure necessary across manager.
+                        addressCountry: True include management. Brother bank better she increase try. Partner stand next though house where.
+                        postalCode: ''
+                        postOfficeBoxNumber: Situation between run eat expect save process score. Into anyone his evening wife north director.
+                        streetNr: Develop story drive million push. Health lose old case administration. Foreign one agent candidate how wish member.
+                        district: Share sit simple notice. Dog car do his part.
+                    areaServed:
+                      type: Property
+                      value: Material truth pattern ago other majority final when. Present produce manager well lose finish summer.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.door
+                    openDuration:
+                      type: Property
+                      value: P1710168910W264733215084615551330344341353172274567622193828821450614981840335945689055955212929777261D
+                    openState:
+                      type: Property
+                      value: Open
+                    openAlarm:
+                      type: Property
+                      value: false
+                    n:
+                      type: Property
+                      value: Size himself arrive although risk which
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.a
+                      - oic.if.baseline
+                    type: Door
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Door:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Door/model.yaml#/Door

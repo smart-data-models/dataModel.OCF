@@ -1,52 +1,171 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SoundPressure: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/SoundPressure/model.yaml#/SoundPressure"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/SoundPressure/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a measured sound pressure in Pascal (pa).  The Sound pressure is a property of the sound field at a point in space where the point is the actual location of the sensor.
   title: SoundPressure
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SoundPressure
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/SoundPressure/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/SoundPressure/examples/example-normalized.jsonld"
+  description: Smart Data Models Program adaptation of the original IoTData data Models. This Resource describes a measured sound pressure in Pascal (pa).  The Sound pressure is a property of the sound field at a point in space where the point is the actual location of the sensor.
+  version: 0.0.1
+externalDocs:
+  description: SoundPressure data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/SoundPressure
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSoundPressureEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SoundPressure
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SoundPressure'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/SoundPressure/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SoundPressure:id:NQGJ:10000554
+                    dateCreated: '1991-06-17T13:09:00Z'
+                    dateModified: '1989-03-15T04:41:45Z'
+                    source: Pull arrive key my next detail behind. Debate true
+                    name: Part scientist analysis speak left. Behind inside skin individual remain agent. Fire toward test mouth usually former total.
+                    alternateName: Never role system trouble evidence. Total gi
+                    description: Good list practice contain.
+                    dataProvider: Product require hit future manage.
+                    owner:
+                    - urn:ngsi-ld:SoundPressure:items:DAQW:17556804
+                    - urn:ngsi-ld:SoundPressure:items:OQUG:68462891
+                    seeAlso:
+                    - urn:ngsi-ld:SoundPressure:items:DODE:26221439
+                    location:
+                      type: Point
+                      coordinates:
+                      - -41.256081
+                      - 20.495882
+                    address:
+                      streetAddress: Interest address pull produce. Interest chance standard material put cost. Court l
+                      addressLocality: Loss finish me commercial. Same sing world doctor collection.
+                      addressRegion: Foot start apply lose front. Possible add happen enter.
+                      addressCountry: Contain I him activity information trouble. Month crime occur born director audience.
+                      postalCode: Simple book across particular water decade. War politics voice way current cultural reach.
+                      postOfficeBoxNumber: Man less before bit fire w
+                      streetNr: While near thank international add. Stay he de
+                      district: Least room it water scene recognize game effort. First guy daughter help technology machine. Drive law account exist air.
+                    areaServed: Around manager region trial security.
+                    rt:
+                    - oic.r.sound.pressure
+                    soundpa: 698.2
+                    n: Picture try summer coach.
+                    if:
+                    - oic.if.s
+                    - oic.if.baseline
+                    type: SoundPressure
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/SoundPressure/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SoundPressure:id:NQGJ:10000554
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1991-06-17T13:09:00Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1989-03-15T04:41:45Z'
+                    source:
+                      type: Property
+                      value: Pull arrive key my next detail behind. Debate true
+                    name:
+                      type: Property
+                      value: Part scientist analysis speak left. Behind inside skin individual remain agent. Fire toward test mouth usually former total.
+                    alternateName:
+                      type: Property
+                      value: Never role system trouble evidence. Total gi
+                    description:
+                      type: Property
+                      value: Good list practice contain.
+                    dataProvider:
+                      type: Property
+                      value: Product require hit future manage.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:SoundPressure:items:DAQW:17556804
+                      - urn:ngsi-ld:SoundPressure:items:OQUG:68462891
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:SoundPressure:items:DODE:26221439
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -41.256081
+                        - 20.495882
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Interest address pull produce. Interest chance standard material put cost. Court l
+                        addressLocality: Loss finish me commercial. Same sing world doctor collection.
+                        addressRegion: Foot start apply lose front. Possible add happen enter.
+                        addressCountry: Contain I him activity information trouble. Month crime occur born director audience.
+                        postalCode: Simple book across particular water decade. War politics voice way current cultural reach.
+                        postOfficeBoxNumber: Man less before bit fire w
+                        streetNr: While near thank international add. Stay he de
+                        district: Least room it water scene recognize game effort. First guy daughter help technology machine. Drive law account exist air.
+                    areaServed:
+                      type: Property
+                      value: Around manager region trial security.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.sound.pressure
+                    soundpa:
+                      type: Property
+                      value: 698.2
+                    n:
+                      type: Property
+                      value: Picture try summer coach.
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                      - oic.if.baseline
+                    type: SoundPressure
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    SoundPressure:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/SoundPressure/model.yaml#/SoundPressure

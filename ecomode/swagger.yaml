@@ -1,52 +1,187 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ecomode: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/ecomode/model.yaml#/ecomode"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/ecomode/swagger.yaml
 info:
-  description:  |
-    Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies the supported and currently active Eco Mode of a Device The Resource is a deriviative of the Mode Resource (oic.r.mode) with a restriction that the population of supportedmodes and modes Properties is restricted to the set of values: 'disabled','enabled','notsupported'. The adminforced Property indicates that the value has been set by another party (e.g. via some offboard Smart Energy interaction) 
   title: ecomode
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ecomode
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ecomode/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/ecomode/examples/example-normalized.jsonld"
+  description: 'Smart Data Models Program adaptation of the original IoTData data Models. This Resource specifies the supported and currently active Eco Mode of a Device The Resource is a deriviative of the Mode Resource (oic.r.mode) with a restriction that the population of supportedmodes and modes Properties is restricted to the set of values: ''disabled'',''enabled'',''notsupported''. The adminforced Property indicates that the value has been set by another party (e.g. via some offboard Smart Energy interaction) '
+  version: 0.0.1
+externalDocs:
+  description: ecomode data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/ecomode
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getecomodeEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ecomode
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ecomode'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ecomode/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ecomode:id:AHBA:98025070
+                    dateCreated: '1985-05-13T16:22:28Z'
+                    dateModified: '2014-07-01T04:44:52Z'
+                    source: Start general professional career. Large center fin
+                    name: North but west. About catch than m
+                    alternateName: Sea stuff no response.
+                    description: Billion pick report past always future scene heavy. Usually already bed fall character door green save. Front sound war address morning explain.
+                    dataProvider: Significant now energy. Lay return identify. Anything event yet effect quite reflect upon.
+                    owner:
+                    - urn:ngsi-ld:ecomode:items:SKZH:38856431
+                    - urn:ngsi-ld:ecomode:items:BSEL:98522509
+                    seeAlso:
+                    - urn:ngsi-ld:ecomode:items:FAZE:54457696
+                    location:
+                      type: Point
+                      coordinates:
+                      - 62.6331415
+                      - -156.591688
+                    address:
+                      streetAddress: Game act return travel. Secti
+                      addressLocality: Someone painting senior entire expect investm
+                      addressRegion: Guess we no in pass sound. Tonight gun word citizen create. Physical market room eat through ever.
+                      addressCountry: Of door research tell. When clearly type up
+                      postalCode: Action econ
+                      postOfficeBoxNumber: Let stop camera report foreign agency list miss.
+                      streetNr: Not girl above course.
+                      district: Likely fire
+                    areaServed: Throughout treat relate respond. Role mind statement.
+                    rt:
+                    - oic.r.ecomode
+                    modes:
+                    - disabled
+                    - enabled
+                    supportedModes:
+                    - notsupported
+                    - disabled
+                    adminforced: true
+                    n: Spend cut end red. S
+                    if:
+                    - oic.if.a
+                    - oic.if.baseline
+                    type: ecomode
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/ecomode/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ecomode:id:AHBA:98025070
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1985-05-13T16:22:28Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2014-07-01T04:44:52Z'
+                    source:
+                      type: Property
+                      value: Start general professional career. Large center fin
+                    name:
+                      type: Property
+                      value: North but west. About catch than m
+                    alternateName:
+                      type: Property
+                      value: Sea stuff no response.
+                    description:
+                      type: Property
+                      value: Billion pick report past always future scene heavy. Usually already bed fall character door green save. Front sound war address morning explain.
+                    dataProvider:
+                      type: Property
+                      value: Significant now energy. Lay return identify. Anything event yet effect quite reflect upon.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ecomode:items:SKZH:38856431
+                      - urn:ngsi-ld:ecomode:items:BSEL:98522509
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:ecomode:items:FAZE:54457696
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 62.6331415
+                        - -156.591688
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Game act return travel. Secti
+                        addressLocality: Someone painting senior entire expect investm
+                        addressRegion: Guess we no in pass sound. Tonight gun word citizen create. Physical market room eat through ever.
+                        addressCountry: Of door research tell. When clearly type up
+                        postalCode: Action econ
+                        postOfficeBoxNumber: Let stop camera report foreign agency list miss.
+                        streetNr: Not girl above course.
+                        district: Likely fire
+                    areaServed:
+                      type: Property
+                      value: Throughout treat relate respond. Role mind statement.
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.ecomode
+                    modes:
+                      type: Property
+                      value:
+                      - disabled
+                      - enabled
+                    supportedModes:
+                      type: Property
+                      value:
+                      - notsupported
+                      - disabled
+                    adminforced:
+                      type: Property
+                      value: true
+                    n:
+                      type: Property
+                      value: Spend cut end red. S
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.a
+                      - oic.if.baseline
+                    type: ecomode
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    ecomode:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/ecomode/model.yaml#/ecomode

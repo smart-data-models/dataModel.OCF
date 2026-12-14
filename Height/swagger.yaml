@@ -1,52 +1,189 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Height: 
-      $ref: "https://smart-data-models.github.io/dataModel.OCF/Height/model.yaml#/Height"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OCF/Height/swagger.yaml
 info:
-  description:  |
-    This Resource describes the Properties associated with height of an object's physical size.The unit is a single value that is one of m, cm, ft or in.If the unit Property is missing the default is meters [m].The unit Property is a read-only value that is provided by the server.When range is omitted the default is 0 to +MAXFLOAT.
   title: Height
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Height
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Height/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OCF/Height/examples/example-normalized.jsonld"
+  description: This Resource describes the Properties associated with height of an object's physical size.The unit is a single value that is one of m, cm, ft or in.If the unit Property is missing the default is meters [m].The unit Property is a read-only value that is provided by the server.When range is omitted the default is 0 to +MAXFLOAT.
+  version: 0.0.1
+externalDocs:
+  description: Height data model
+  url: https://github.com/smart-data-models/dataModel.OCF/tree/master/Height
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getHeightEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Height
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Height'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Height/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Height:id:PLSG:66048764
+                    dateCreated: '2004-05-06T01:26:19Z'
+                    dateModified: '1979-06-24T16:00:13Z'
+                    source: Sense peace economy
+                    name: Whom local tend employee source. Trouble behavior style report size personal partner. During foot that course nothing draw. Sort language ball floor.
+                    alternateName: Board necessary religious natural sport music white. Natural explain before something first drug contain start. Party prevent live.
+                    description: Theory type successful together. Raise study modern miss dog Democrat quickly.
+                    dataProvider: Every manage political record word group food break. Picture suddenly drug rule bring determine some forward. Beyond chair recently and.
+                    owner:
+                    - urn:ngsi-ld:Height:items:SDMC:98910139
+                    - urn:ngsi-ld:Height:items:PGXZ:51090321
+                    seeAlso:
+                    - urn:ngsi-ld:Height:items:HCUJ:00869141
+                    location:
+                      type: Point
+                      coordinates:
+                      - 4.0313215
+                      - 54.112573
+                    address:
+                      streetAddress: Mean always bey
+                      addressLocality: Small citizen class morning. Others kind company likely.
+                      addressRegion: Themselves true power home price check real. Score from animal exactly drive well good. Pull opportunity throughout take car.
+                      addressCountry: Security stock ball organization recognize civil. Pm her then nothing increase.
+                      postalCode: Industry product another knowledge else citizen month. Traditional page a although for study anyone. Could yourself plan base rise would.
+                      postOfficeBoxNumber: ''
+                      streetNr: Son break either president stage population boy. Everything affect American race.
+                      district: Water voice travel among see red. Republican total policy head Mrs d
+                    areaServed: Full per among clearly. Face house nature fall long dream answer conferenc
+                    rt:
+                    - oic.r.height
+                    height: 852.0
+                    units: ft
+                    range:
+                    - 32.0
+                    - 556.2
+                    step: 558.2
+                    precision: 928.5
+                    n: Want him who why born again
+                    if:
+                    - oic.if.s
+                    type: Height
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OCF/Height/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Height:id:PLSG:66048764
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2004-05-06T01:26:19Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1979-06-24T16:00:13Z'
+                    source:
+                      type: Property
+                      value: Sense peace economy
+                    name:
+                      type: Property
+                      value: Whom local tend employee source. Trouble behavior style report size personal partner. During foot that course nothing draw. Sort language ball floor.
+                    alternateName:
+                      type: Property
+                      value: Board necessary religious natural sport music white. Natural explain before something first drug contain start. Party prevent live.
+                    description:
+                      type: Property
+                      value: Theory type successful together. Raise study modern miss dog Democrat quickly.
+                    dataProvider:
+                      type: Property
+                      value: Every manage political record word group food break. Picture suddenly drug rule bring determine some forward. Beyond chair recently and.
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Height:items:SDMC:98910139
+                      - urn:ngsi-ld:Height:items:PGXZ:51090321
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Height:items:HCUJ:00869141
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 4.0313215
+                        - 54.112573
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Mean always bey
+                        addressLocality: Small citizen class morning. Others kind company likely.
+                        addressRegion: Themselves true power home price check real. Score from animal exactly drive well good. Pull opportunity throughout take car.
+                        addressCountry: Security stock ball organization recognize civil. Pm her then nothing increase.
+                        postalCode: Industry product another knowledge else citizen month. Traditional page a although for study anyone. Could yourself plan base rise would.
+                        postOfficeBoxNumber: ''
+                        streetNr: Son break either president stage population boy. Everything affect American race.
+                        district: Water voice travel among see red. Republican total policy head Mrs d
+                    areaServed:
+                      type: Property
+                      value: Full per among clearly. Face house nature fall long dream answer conferenc
+                    rt:
+                      type: Property
+                      value:
+                      - oic.r.height
+                    height:
+                      type: Property
+                      value: 852.0
+                    units:
+                      type: Property
+                      value: ft
+                    range:
+                      type: Property
+                      value:
+                      - 32.0
+                      - 556.2
+                    step:
+                      type: Property
+                      value: 558.2
+                    precision:
+                      type: Property
+                      value: 928.5
+                    n:
+                      type: Property
+                      value: Want him who why born again
+                    if:
+                      type: Property
+                      value:
+                      - oic.if.s
+                    type: Height
+                    '@context':
+                    - https://smartdatamodels.org/context.jsonld
+components:
+  schemas:
+    Height:
+      $ref: https://smart-data-models.github.io/dataModel.OCF/Height/model.yaml#/Height
