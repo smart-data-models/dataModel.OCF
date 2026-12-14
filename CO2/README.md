@@ -9,7 +9,7 @@ This Resource describes whether carbon dioxide has been sensed or not.The Proper
 Data Model adapted from the original created by the Open Connectivity Foundation. Original repository in https://github.com/openconnectivityfoundation/IoTDataModels
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OCF/CO2/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OCF/CO2/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.OCF/blob/master/CO2/doc/spec.md)
 
